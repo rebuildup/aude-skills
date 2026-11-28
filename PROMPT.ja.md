@@ -65,6 +65,7 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 | top-level委譲時のharness/provider経路選択と強制 | `parallel-orchestration`、`herdr-runtime`、`templates/agent-routing/` |
 | workerごとの独立runtime、host / provider差の吸収 | `sandbox-runtime` |
 | Worktrunk、Rust / Cargoのbuild cache、frontendに依存しないworktree lifecycle | `worktree-workflow` |
+| ディスク・CPU・ネットワーク・時間の浪費を価値/品質/再現性/変更保全を維持して削減する判断 | `resource-efficiency` |
 | Orcaをfrontendとして併用する場合 | `orca-frontend` |
 | 要求保存・新規実装/追加時の全体整合・アンチケース排除・改善比較 | `system-quality` |
 | 新規実装・追加・変更時の責務・階層・識別子の命名 | `code-naming` |
