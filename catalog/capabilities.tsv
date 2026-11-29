@@ -43,3 +43,4 @@ ideation	single	既存の延長ではない根本的に新しい発想を求め�
 workspace-frontend	multi	worktreeやagent terminalをUIのfrontendで扱う	worktree一覧・agent terminal・diff review等のUI。lifecycleの正本にはしない
 supervisor-authority	single	専用Supervisorを実装Workerと権限分離する	監督の直接実装禁止、限定Broker・read-only/remote権限境界の検証
 system-quality	single	ソフトウェアの初期化・新規実装・機能追加・要求変更・全体再構成を行う	要求保存、追加時の全体整合、アンチケース排除、代替構成と改善関係、保証範囲
+resource-efficiency	single	ディスク・CPU・ネットワーク・時間の浪費を価値/品質/再現性/変更保全を維持して削減したい	ビルド成果物・worktree残置・開発ツールcache・長時間ジョブ・接続性・生成物/メディアの効率化判断。res等の計測ツール非依存
