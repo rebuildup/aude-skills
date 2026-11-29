@@ -1,0 +1,28 @@
+name: chrome-devtools-research-smoke
+on:
+  pull_request:
+    paths:
+      - 'evals/chrome-devtools-mcp/**'
+      - '.github/workflows/chrome-devtools-research-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned research runtime
+        run: |
+          google-chrome --version
+          npm install --prefix "$RUNNER_TEMP/mcp-smoke" --no-audit --no-fund chrome-devtools-mcp@1.14.0
+          node -p "require('$RUNNER_TEMP/mcp-smoke/node_modules/chrome-devtools-mcp/package.json').version"
+      - name: Run live MCP smoke
+        env:
+          MCP_BIN: ${{ runner.temp }}/mcp-smoke/node_modules/.bin/chrome-devtools-mcp
+        run: timeout 180s node evals/chrome-devtools-mcp/a11y-smoke.mjs
