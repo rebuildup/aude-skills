@@ -25,4 +25,4 @@ jobs:
       - name: Run live MCP smoke
         env:
           MCP_BIN: ${{ runner.temp }}/mcp-smoke/node_modules/.bin/chrome-devtools-mcp
-        run: timeout 180s node evals/chrome-devtools-mcp/a11y-smoke.mjs
+        run: timeout 180s node evals/chrome-devtools-mcp/a11y-smoke.mts
