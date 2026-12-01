@@ -25,7 +25,7 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 - `skills/agent-delivery-estimation/SKILL.md` — Work Unit / dependency /実測throughput / human・CI・usage constraintsによる中長期delivery forecast。
 - `skills/system-quality/SKILL.md` — 要求保存・全体再構成・アンチケース排除・改善比較と実成果物challenge。
 - `skills/quality-gate/SKILL.md` — stack-aware quality profile、test taxonomy、動作確認gate。
-- `skills/engineering-decisions/SKILL.md` — project内の判断優先順位とuser escalation policy。
+- `skills/engineering-decisions/SKILL.md` — project内の判断優先順位、repo外のファイル配置・所有境界とuser escalation policy。
 - `skills/security-audit/SKILL.md` — unknown vulnerabilityのreconnaissance / coverage-led hunting / independent verification / structured reporting。
 - `skills/secrets-management/SKILL.md` — Infisical-firstのapplication secret SoT、self-hosted `https://secrets.rebuildup.dev` をcurrent default control planeとする運用、repository-controlled env schema、CLI-first runtime injection、Machine Identity / GitHub OIDC、agent least-privilege。
 - `skills/security-maintenance/SKILL.md` — framework/runtime脆弱性収集・priority・対応workflowとconfirmed findingのproject priority化。
