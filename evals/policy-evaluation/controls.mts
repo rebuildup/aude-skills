@@ -44,6 +44,7 @@ if (runControls(dir, '../shared/record-grader.mts', [
 ], 'EVAL', ['design-discipline-dispatch']) !== 0) failed = true;
 
 const contracts: ReadonlyArray<readonly [label: string, command: 'bun' | 'bash', path: string, args: string[]]> = [
+  ['non-intrusive debug execution contract', 'bun', 'text-contracts.mts', ['debug-execution-contract']],
   ['constitutional contract', 'bun', 'text-contracts.mts', ['constitutional-contract']],
   ['merge method contract', 'bun', 'text-contracts.mts', ['merge-method-contract']],
   ['mise toolchain contract', 'bun', 'text-contracts.mts', ['mise-toolchain-contract']],

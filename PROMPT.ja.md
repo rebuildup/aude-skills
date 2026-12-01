@@ -70,6 +70,7 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 | 要求保存・新規実装/追加時の全体整合・アンチケース排除・改善比較 | `system-quality` |
 | 新規実装・追加・変更時の責務・階層・識別子の命名 | `code-naming` |
 | quality gate、verification level、CI | `quality-gate` |
+| デバッグ・動作確認のheadless/background経路、実GUI・modal・alertの非干渉操作 | `debug-execution` |
 | 不変条件と最小十分な保証手段 | `correctness-assurance` |
 | 脆弱性情報の取り込みと優先度 | `security-maintenance` |
 | 未知のsecurity defectの能動探索 | `security-audit` |
@@ -111,6 +112,7 @@ root contractに書くもの:
 - 文章を残す前には `writing-discipline` を使う、というpointer
 - 2D視覚成果物・UIを新規設計または大きく再構成するprojectでは、導入済みで実fileが存在する `design-discipline` を配置・実装の前に読む短い条件付きpointerを置く（`design-skills` 公開tagへpinして `--copy` 導入し、未導入ならdangling pointerを置かない。既存の細部修正・確定済みCSS修正や文章のみのtaskには発火させない）
 - コードの初回実装・追加・変更では、既存の責務・階層を先に調べ、`code-naming` と `system-quality` に従い影響範囲を同じ変更で整合する、というpointer
+- GUIを伴い得るデバッグ・動作確認では、導入済みの `debug-execution` へ短いpointerを置く。実行経路を選ぶ場面だけ発火させ、実GUIが必要な検証を省略しない。
 - 復旧の入口: 会話履歴ではなくIssue / PR / branch / checkpointから再開する。詳細は `agent-recovery`
 - top-level agent委譲を行うprojectでは、`templates/agent-routing/` のroute契約と起動CLIをproject-localにmaterializeする。runtime / provider を同じroot contractへ直接hardcodeせず、task roleと設定ファイルへのpointerだけを記す。無断provider fallbackやnative subagent置換を禁止する境界も指す
 - worktreeを使うprojectでは、作成・削除時の処理の入口（`mise run worktree:setup` / `worktree:teardown`）。aude-skillsの `scripts/worktree/`、`.config/wt.toml`、`orca.yaml` を写して調整する（`worktree-workflow`）

@@ -68,7 +68,7 @@ devices check <id>    # Validate one target against pinned SSH/instance identity
 devices herdr <id>    # Attach to its intended remote Herdr session
 ```
 
-These are commands from the *separate* dotfiles Practice, **not** an installation or an implementation of `devices` by aude-skills. For a remote GUI test, Herdr is the terminal/log/agent channel; use a separately authorized GUI automation/human observation path. Verify actual tool versions, session identity and behavior before using this in unattended operation.
+These are commands from the *separate* dotfiles Practice, **not** an installation or an implementation of `devices` by aude-skills. For a remote GUI test, Herdr is the terminal/log/agent channel; use a separately authorized GUI automation/human observation path. For non-intrusive GUI execution and modal/alert handling, apply the installed `debug-execution` skill when applicable. Verify actual tool versions, session identity and behavior before using this in unattended operation.
 
 ## Non-negotiable negative contract
 
