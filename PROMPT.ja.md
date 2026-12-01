@@ -53,7 +53,7 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 
 | 領域 | 正本 |
 | --- | --- |
-| 実装判断の優先順位、userへ返す判断と返さない判断、設計・ADR・tool選定 | `engineering-decisions` |
+| 実装判断の優先順位、userへ返す判断と返さない判断、設計・ADR・tool選定、repo外の配置・所有境界 | `engineering-decisions` |
 | 非自明なfeature / architecture / product designの実装前整理 | `design-refinement` |
 | Issue / ticket branch / PR lifecycle / stacked PR / release PR / `main` 保護 / merge method | `github-delivery`、profile |
 | release planning（標準profileではLinear） | profile、`linear-release-control` |
