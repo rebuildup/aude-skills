@@ -75,3 +75,4 @@ orchestration	stablyai/orca	skills/orchestration/SKILL.md	supervisor-runtime	alt
 orca-per-workspace-env	stablyai/orca	skills/orca-per-workspace-env/SKILL.md	execution-isolation	alternative	auto	MIT	skimmed	38131048	2026-10-17	workspaceごとのVM / container / SSH hostをOrcaが作る。sandbox-runtimeの担当を置き換えるかは比較してから決める
 supervisor-boundary	rebuildup/aude-skills	skills/supervisor-boundary/SKILL.md	supervisor-authority	default	auto	MIT	read	self	2026-11-02	専用Supervisorの実行権限を分離する正本（Claude hookは参考実装）
 system-quality	rebuildup/aude-skills	skills/system-quality/SKILL.md	system-quality	default	auto	MIT	read	self	2026-11-17	要求保存と全体改善を接続し、実成果物challengeを同梱
+resource-efficiency	rebuildup/aude-skills	skills/resource-efficiency/SKILL.md	resource-efficiency	default	auto	MIT	read	self	2026-11-28	ディスク・CPU・時間の浪費を価値/品質/再現性/変更保全を維持して削減する判断原則。res#18 REQ-SKL対応
