@@ -602,9 +602,31 @@
         "repo外のファイル配置・所有境界"
       ]
     ],
-    "routes": [],
-    "forbid": [],
+    "routes": [
+      [
+        "PROMPT.ja.md",
+        "repo外の配置・所有境界",
+        "engineering-decisions"
+      ],
+      [
+        "docs/policy-overview.md",
+        "repo外のファイル配置・所有境界",
+        "engineering-decisions"
+      ]
+    ],
+    "forbid": [
+      [
+        "skills/engineering-decisions/SKILL.md",
+        "(?:~/(?:work|Desktop)(?:/|\\b)|/Users/[^/\\s]+|/home/[^/\\s]+|[A-Z]:\\\\Users\\\\[^\\\\\\s]+)",
+        "i",
+        "Personal host path leaked into portable placement policy"
+      ]
+    ],
     "matches": [],
-    "files": []
+    "files": [
+      "skills/engineering-decisions/SKILL.md",
+      "PROMPT.ja.md",
+      "docs/policy-overview.md"
+    ]
   }
 }
