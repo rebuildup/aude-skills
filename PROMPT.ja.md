@@ -106,7 +106,7 @@ root contractに書くもの:
 - source / workの正本: released state（`main`）、active release branch、Issue、secret providerがそれぞれどこか
 - bootstrapとvalidationの入口になるcommand（`mise install`、test / lint / buildのentry point等）
 - 作業開始の約束: Issue番号だけのbranch → 最初のmeaningful commit → push → すぐPR、という流れ。詳細は `github-delivery` へのpointerにする
-- userへ判断を返す条件は `engineering-decisions` にある、というpointer
+- userへ判断を返す条件は `engineering-decisions` にある、というpointer（repo外のファイル配置・所有境界も含む）
 - 文章を残す前には `writing-discipline` を使う、というpointer
 - 2D視覚成果物・UIを新規設計または大きく再構成するprojectでは、導入済みで実fileが存在する `design-discipline` を配置・実装の前に読む短い条件付きpointerを置く（`design-skills` 公開tagへpinして `--copy` 導入し、未導入ならdangling pointerを置かない。既存の細部修正・確定済みCSS修正や文章のみのtaskには発火させない）
 - コードの初回実装・追加・変更では、既存の責務・階層を先に調べ、`code-naming` と `system-quality` に従い影響範囲を同じ変更で整合する、というpointer
