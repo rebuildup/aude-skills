@@ -562,5 +562,49 @@
     "files": [
       "evals/policy-evaluation/design-discipline-dispatch-scenario.md"
     ]
+  },
+  "file-placement-ownership": {
+    "contains": [
+      [
+        "skills/engineering-decisions/SKILL.md",
+        "恒久rootを勝手に新設しない"
+      ],
+      [
+        "skills/engineering-decisions/SKILL.md",
+        "権限・所有は非破壊確認"
+      ],
+      [
+        "skills/engineering-decisions/SKILL.md",
+        "他session/user資産を無断で移動・削除・上書きしない"
+      ],
+      [
+        "skills/engineering-decisions/SKILL.md",
+        "固定pathや一律承認を要求せず"
+      ],
+      [
+        "skills/engineering-decisions/SKILL.md",
+        "../onboarding/SKILL.md"
+      ],
+      [
+        "skills/engineering-decisions/SKILL.md",
+        "../worktree-workflow/SKILL.md"
+      ],
+      [
+        "skills/engineering-decisions/SKILL.md",
+        "../sandbox-runtime/SKILL.md"
+      ],
+      [
+        "PROMPT.ja.md",
+        "repo外の配置・所有境界"
+      ],
+      [
+        "docs/policy-overview.md",
+        "repo外のファイル配置・所有境界"
+      ]
+    ],
+    "routes": [],
+    "forbid": [],
+    "matches": [],
+    "files": []
   }
 }
