@@ -7,6 +7,7 @@ quality-gate	single	コードやbuild成果物がある	verification level、gat
 design-before-build	single	非自明なfeature / architecture / product designを扱う	実装前にfactと未決定事項を整理し、必要な質問だけをする
 engineering-decisions	single	always	実装判断の優先順位、userへ返す判断の境界、tool選定
 debugging	single	コードがある	再現できる失敗のloopを作り、原因を特定する
+debug-execution	single	コードのデバッグ・動作確認でGUIや実行経路の選択が必要なproject	非干渉なheadless/background実行、実GUIとmodal/alertの安全な観測・操作経路の選択
 tdd	single	test基盤がある	失敗するtestを先に書く進め方
 code-review	multi	コードがある	diffを基準や仕様と照らして確認する観点
 correctness	single	重要な不変条件を持つ処理がある	不変条件の抽出と最小十分な保証手段の設計

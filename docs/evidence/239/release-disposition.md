@@ -1,0 +1,5 @@
+# Release disposition (#239 / #240)
+
+The maintainer explicitly authorized release of the policy and replaced pre-release physical-machine confirmation with real adoption. This is a policy/documentation release, not an implementation of a Computer Use backend. Independent review of 3e51b3e5 found zero code/document/contract Blocker or Major; deterministic job 142626917987 passed. Final minor fixes and current-SHA deterministic verification remain required. The new skill's first published byte baseline is 3,413 B; existing baselines are unchanged.
+
+Pre-release live OS probes, independent cold trials and standalone Skills CLI installation are NOT_RUN; no success or improvement claim. The 14-case evaluation remains available for targeted investigation. At real adoption verify materialization and actual native capabilities before actions; retain focus/ownership protections, stop on interference and record failures. No new universal GUI test or 56-run gate. Other draft PRs are outside the authorized scope.
