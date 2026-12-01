@@ -32,6 +32,7 @@ modern-web-guidance	GoogleChrome/modern-web-guidance	skills/modern-web-guidance/
 *	rebuildup/design-skills	skills	visual-design	watch	auto	MIT	skimmed	342d709	2026-10-17	82 Skillの網羅型で、descriptionから正しいSkillを選べるか未検証。Inspect→Extract→Translate→Implement→Verifyの核へ再編予定
 motion-system	rebuildup/design-skills	skills/motion-system/SKILL.md	motion-design	default	auto	MIT	skimmed	342d709	2026-10-17	motionの設計語彙と検証観点
 diagnosing-bugs	mattpocock/skills	skills/engineering/diagnosing-bugs/SKILL.md	debugging	default	auto	MIT	read	49dd158	2026-10-17	再現できるfeedback loopを先に作る構成が明快で、環境依存がない
+debug-execution	rebuildup/aude-skills	skills/debug-execution/SKILL.md	debug-execution	default	auto	MIT	read	self	2026-12-01	原因特定とは独立した実行経路と全UI surfaceの保護規律。実機評価は未完
 systematic-debugging	obra/superpowers	skills/systematic-debugging/SKILL.md	debugging	alternative	auto	MIT	skimmed	bb92a77	2026-10-17	仮説先行の手順。diagnosing-bugsと同じ担当なので併用しない
 tdd	cursor/plugins	pstack/skills/tdd/SKILL.md	tdd	default	manual	MIT	read	101b274	2026-10-17	testが安く書ける時だけ先に書き、無理なら最も近い検証で代える。手動起動なのでroot contractからpathでroutingする
 tdd	mattpocock/skills	skills/engineering/tdd/SKILL.md	tdd	alternative	auto	MIT	read	49dd158	2026-10-17	testのseamをuserと事前合意する前提で、自律実行と相性が悪い

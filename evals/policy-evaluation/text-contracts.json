@@ -1,4 +1,99 @@
 {
+  "debug-execution-contract": {
+    "contains": [
+      [
+        "skills/debug-execution/SKILL.md",
+        "Prefer CLI/API, targeted tests, traces and headless/offscreen execution"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "Never silently fall back to foreground input"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "Do not create a VM, extra login session, daemon or automation stack by default"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "main and child windows, popups, menus, sheets, modal dialogs, alerts"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "Register dialog/event observation before triggering"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "bounded out-of-process observation"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "no blanket accept/dismiss"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "Never bypass protected authentication, consent, elevation or security UI"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "No new full GUI/E2E gate for ordinary tickets"
+      ],
+      [
+        "skills/debug-execution/references/gui-surfaces.md",
+        "Electron does not intercept native dialog APIs"
+      ],
+      [
+        "skills/debug-execution/references/gui-surfaces.md",
+        "UIA provider can block on modal"
+      ],
+      [
+        "skills/debug-execution/references/gui-surfaces.md",
+        "no generic dialog dismissal"
+      ]
+    ],
+    "routes": [
+      [
+        "PROMPT.ja.md",
+        "headless/background経路",
+        "debug-execution"
+      ],
+      [
+        "docs/policy-overview.md",
+        "headless/background経路",
+        "debug-execution"
+      ],
+      [
+        "skills/sandbox-runtime/SKILL.md",
+        "modal/alert",
+        "debug-execution"
+      ],
+      [
+        "organization/execution-placement.md",
+        "modal/alert",
+        "debug-execution"
+      ],
+      [
+        "skills/quality-gate/references/verification-stage-placement.md",
+        "modal/alert",
+        "debug-execution"
+      ]
+    ],
+    "forbid": [],
+    "matches": [
+      [
+        "catalog/capabilities.tsv",
+        "(?:^|\\n)debug-execution\\tsingle\\t"
+      ],
+      [
+        "catalog/candidates.tsv",
+        "(?:^|\\n)debug-execution\\trebuildup/aude-skills\\tskills/debug-execution/SKILL\\.md\\tdebug-execution\\tdefault\\tauto\\t"
+      ]
+    ],
+    "files": [
+      "skills/debug-execution/SKILL.md",
+      "skills/debug-execution/references/gui-surfaces.md",
+      "evals/policy-evaluation/debug-execution-scenario.md"
+    ]
+  },
   "mise-toolchain-contract": {
     "contains": [
       [
