@@ -66,6 +66,20 @@ squash merge / rebase mergeは使用しない。branch-local `git rebase` はsta
 
 この境界を越えてworker/subagentがshared durable integration stateへlandingした場合、resultはstale candidateとして扱いreconciliationする。
 
+## Repository settings / post-merge branch deletion
+
+release-driven solo profileの新規初期化・再セットアップでは `delete_branch_on_merge=true` を標準とする。GitHub nativeの自動削除を利用し、同じ目的の定期jobを新設しない。既存の放置branchや過去のmerged branchの一括削除はこの設定変更に含めない。
+
+対象repositoryを明示し、設定変更を含む初期化で権限がある場合は実値を取得し、差分だけを修復して再取得する。例（GitHub CLI、`REPO=owner/name`）:
+
+```sh
+gh api "repos/$REPO" --jq '{delete_branch_on_merge,allow_merge_commit,allow_squash_merge,allow_rebase_merge}'
+gh api -X PATCH "repos/$REPO" -F delete_branch_on_merge=true --jq '.delete_branch_on_merge'
+gh api "repos/$REPO" --jq '.delete_branch_on_merge'
+```
+
+有効化前に、stack dependencyのreconciliationとrelease publicationが削除済みhead refに依存しないことを確認する。必要な変更は同じsetupで行う。個別の保護ruleで削除が阻止された場合は保護を迂回せず、既存のsafe cleanupを用いる。明示されたproject固有の保持要件は記録し、設定差分を報告する。
+
 ## Main protection / release-only integration
 
 GitHub上で保護機能を利用できるrepositoryでは、`main` をbranch protection / rulesetで保護する。
@@ -74,6 +88,7 @@ GitHub上で保護機能を利用できるrepositoryでは、`main` をbranch pr
 
 - `main`変更にはPull Requestを必須とする
 - required approving review countは **0** とし、個人開発で自己approvalを要求しない
+- CODEOWNERS必須review、latest pushへの別人approval、指定reviewer等の追加必須approvalを設定しない。任意reviewとblocking findingsの解消は維持する
 - conversation resolutionを必須とし、未解決review conversationを残したままmergeしない
 - required status checksは **既定で設定しない**。存在しないCI/check名を推測・固定してmergeを停止させない
 - CIが存在する場合はquality evidenceとして確認するが、branch protectionの固定required checkとは分離する
@@ -86,7 +101,11 @@ GitHubの標準branch protection/rulesetではPR head branch patternを直接制
 
 readiness reportでは `ruleset enforced` と `merge-executor policy enforced` を区別する。外部guardがない場合、GitHub UIで任意headからのPR mergeを完全に禁止できるとは報告しない。Agentがmerge APIを呼ぶ直前には必ずbase/headを再取得してpreflightする。
 
-初期化時にrepositoryのmain protection/rulesetとmerge methodを確認する。今回の依頼に設定変更が含まれ、操作権限がある場合は上記baselineへ作成・修復する。調査・提案では現状と差分を報告する。依頼に含まれる変更が権限不足で行えない場合は、その差分をblockerとして報告する。
+初期化・再セットアップ時にrepositoryのmain protection/ruleset、merge method、自動削除を確認する。default/release/ticket branchへ適用される有効なrepository・継承rulesetとclassic branch protectionを調査し、solo profileに反する必須approvalを検出する。
+
+`gh api --paginate "repos/$REPO/rulesets?includes_parents=true"` と各ruleset detail、対象branchのeffective rules及びclassic protection（`repos/$REPO/branches/{branch}/protection`）を確認する。rulesetのpull_request ruleでは `required_approving_review_count=0`、`require_code_owner_review=false`、`require_last_push_approval=false` とし、別途必須reviewerを設定しない。classic protectionのrequired_pull_request_reviewsにも同じ条件を適用する。PR必須・conversation resolution・その他既存の無関係な保護は保持する。
+
+今回の依頼に設定変更が含まれ、操作権限がある場合はrepo-owned設定の該当項目だけを修復し、再取得した実値を証跡にする。継承ruleや明示的なproject固有例外を無断で変更しない。調査・提案では現状と差分を報告する。権限不足やAPIで確認できない設定は未確認・未修復として報告し、成功扱いしない。GitHubのApprove人数はrelease-classのexplicit user authorizationを置換しない。
 
 ## Weekly planning / adaptive release batching
 
@@ -165,7 +184,7 @@ Dependency execution上は必要に応じて `blocked` / `stack-ready` / `integr
 15. explicit release-merge authorizationがなければrelease merge前で停止する。authorizationがある場合だけrelease PRを `merge` methodで `main` へmergeし、merge commit / resulting `main` SHAを確認する。
 16. project-local release contractに従い、version tag / GitHub Release / package / deploy / store artifact等のpublication処理を実行する。release PR mergeだけでrelease completeとしない。
 17. publication artifactをprovider/APIから再取得し、expected version・expected release SHA・draft/prerelease state・artifact availabilityを検証する。publicationが欠落・stale・別SHAならrelease blockerとして閉じるまで継続する。
-18. publication/post-release verification完了後、safeならmerged release branchを削除する。
+18. publication/post-release verificationはmerge SHA/tagを用い、merged release branchの自動削除結果を確認する。残っている場合だけsafe cleanupを行う。
 19. 候補外の未完了ticket/stackは次releaseへ明示的にretarget/rebaseし、dependencyとvalidationをreconcileする。release後はpublication済み `main` を基準に次のrelease trainを開始する。
 
 ## Release publication invariant
@@ -366,13 +385,15 @@ GitHubのclosing keywordはdefault branch向けPRでのみ自動closeに使え�
 
 ### Post-landing reconciliation / branch cleanup
 
+merge前にhead SHA・base・open downstream PRを記録する。GitHubの自動削除によりstacked PRのbaseが自動で変更される場合があるため、merge後にactual refs/PRを再取得し、想定するsurviving baseとcurrent-SHA validationを確認する。自動削除されたheadはmerge記録と到達可能性でreconcileし、branchを復元する必要はない。intermediate landingは引き続きIssue Doneではない。
+
 target release trunk landing後は次を同じticket operationとして実行する。
 
 1. ticket changesがtarget release branchからreachableであることを確認する
 2. linked GitHub Issueをcompletedとして明示closeする
 3. downstream/open PRがlanded ticket branchをbase/headとして使用していないか確認する
 4. dependencyがあればsurviving baseへretarget/rebaseし、affected validationを再実行する
-5. dependencyがなくなったlanded ticket branchをremoteから削除する
+5. 自動削除済みなら完了。残っている場合のみ、dependencyがなくなり追加commitや未統合変更がないlanded ticket branchをremoteから安全に削除する
 
 Issue closeやbranch cleanupを「後で行う任意housekeeping」にしない。削除権限/APIが利用できない場合はcleanup debtをdurableに残してblocker/limitationとして報告するが、黙ってstale branchを正常状態にしない。
 

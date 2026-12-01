@@ -157,7 +157,7 @@ ADR-0008はADR-0004のticket PR base / sprint cadence / PR state lifecycleを拡
 - GitHubの保護機能を利用できるrepositoryでは`main`をprotected branch/rulesetで保護する
 - `main`へのdirect push / direct web edit / force push / deletionを通常運用で禁止する
 - `main`への正規delivery pathは current `release-x-y-z -> main` release PRだけとする
-- required approving review countは0、conversation resolutionは必須、required status checksは既定で空とし、存在しないcheck名を固定しない。merge executorは`base=main`なら`head=current release-*`を要求する
+- required approving review countは0、CODEOWNERS・最新push・指定reviewerによる追加必須Approveは設定せず、conversation resolutionは必須、required status checksは既定で空とし、存在しないcheck名を固定しない。merge executorは`base=main`なら`head=current release-*`を要求する
 - 週次planning checkpoint = 1週間（production publishを強制しない）
 - 1 release train = 1 target semantic version = 1 release integration branch。versionは公開内容/互換性から決定する
 - candidate選択は変更量・公開価値・滞留・実測CI/deploy cost・リスクを用い、freeze/current SHA/validation/承認を分離する
@@ -369,7 +369,7 @@ GitHubの保護機能を利用できる場合、`main`をprotected branch/rulese
 
 current release-driven profileではGitHub Pull Requestをmerge commitでlandします。squash merge / rebase mergeは使用しません。
 
-repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` を標準とし、初期化/readiness reviewで実設定を確認します。設定の作成・修復と差分の報告は [`github-delivery`](./skills/github-delivery/SKILL.md) の権限条件に従います。
+repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true` を標準とし、初期化/readiness reviewで実設定を確認します。自動削除を前提にstacked PRのbaseとrelease publicationをreconcileします。設定の作成・修復と差分の報告は [`github-delivery`](./skills/github-delivery/SKILL.md) の権限条件に従います。
 
 Agent / automationがmerge APIを呼ぶ場合は `merge` methodを明示します。branch-local `git rebase` はPR rebase mergeとは別であり、stack maintenance / conflict解消のため既存policyに従って使用できます。
 

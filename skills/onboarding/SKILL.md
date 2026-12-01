@@ -178,6 +178,7 @@ main
 - release mergeはcurrent interactionでのexplicit authorizationを必須とする
 - public repositoryの`main`はrulesetで保護し、release PR経由でのみ変更する
 - merge commitのみ許容（squash/rebaseは禁止）。repo設定とPR landing methodは`merge`で統一する
+- マージ後のhead branch自動削除とApprove不要の設定は `github-delivery` のrepository baselineに従う
 - Draft -> Ready -> target release-trunk landing -> Issue close / Project Doneの条件
 
 意味のあるreviewerがいないrepositoryでは、形式的な自己reviewerを設定するのではなく、その事実と代替review pathを文書化する。
@@ -210,7 +211,7 @@ docsもquality gateの対象にする。
 - setup pathをfresh environmentで確認
 - GitHub workflow exampleがcurrent delivery policyと一致するか検証
 - public repositoryの`main` protection/rulesetが実際に有効か確認
-- repositoryのPR merge method設定がmerge commit onlyになっているか確認し、変更権限がなければ差分をblocker/limitationとして明示
+- repositoryのPR merge method、自動削除、適用される必須Approve設定を `github-delivery` のbaselineと実値で照合し、設定変更を含む初期化では権限内で修復・read-backする。確認・変更権限がなければ差分をblocker/limitationとして明示
 - recovery pathをfresh agent/sandboxでdrill
 - version-sensitive instructionsをupgrade時にreview
 - conversation / task / execution contextなしで文章単体を理解できるかreader視点でreread

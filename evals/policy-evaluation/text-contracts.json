@@ -452,6 +452,46 @@
       [
         "docs/adr/ADR-0018.md",
         "current release-driven profileでGitHub Pull Requestをlandする場合、標準methodは **merge commit** のみとする。"
+      ],
+      [
+        "organization/profiles/release-driven-solo.md",
+        "delete_branch_on_merge=true"
+      ],
+      [
+        "skills/github-delivery/SKILL.md",
+        "delete_branch_on_merge=true"
+      ],
+      [
+        "skills/github-delivery/SKILL.md",
+        "required_approving_review_count=0"
+      ],
+      [
+        "skills/github-delivery/SKILL.md",
+        "require_code_owner_review=false"
+      ],
+      [
+        "skills/github-delivery/SKILL.md",
+        "require_last_push_approval=false"
+      ],
+      [
+        "skills/github-delivery/SKILL.md",
+        "自動削除済みなら完了"
+      ],
+      [
+        "skills/github-delivery/SKILL.md",
+        "merge SHA/tag"
+      ],
+      [
+        "CONTRIBUTING.md",
+        "delete_branch_on_merge=true"
+      ],
+      [
+        "skills/onboarding/SKILL.md",
+        "必須Approve設定"
+      ],
+      [
+        "docs/adr/ADR-0016.md",
+        "delete_branch_on_merge=true"
       ]
     ],
     "routes": [
@@ -460,6 +500,11 @@
         "merge method",
         "`github-delivery`",
         "profile"
+      ],
+      [
+        "PROMPT.ja.md",
+        "自動削除",
+        "`github-delivery`"
       ]
     ],
     "matches": [
