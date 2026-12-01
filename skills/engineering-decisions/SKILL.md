@@ -141,13 +141,9 @@ ancestor path / namespace / ownerも名前の一部として評価し、上位�
 
 ## 7.1 File placement and ownership
 
-repository外の配置も実装判断として扱う。目的・寿命・所有者を特定し、既存project/worktree規則、user/hostの配置方針、tool固有の管理領域、OS標準のconfig/data/state/cache/tempから用途に合う境界を選ぶ。directory名や存在だけから書込権限・所有権を推測しない。
-
-- 継続開発は明示されたcheckout/worktree規則を優先し、汎用的な恒久workspace rootを独自判断で新設しない。
-- 一時clone・試作・人間への受け渡しは環境の一時配置規則を優先し、機械的な短命生成物はOS tempを候補とする。必要な証跡は所定の永続先へ置く。
-- toolの配備・設定・状態・cacheはそれぞれのownerの規則に従い、開発領域と混在させない。
-- 既存user data・他sessionの作業を無断で移動・削除しない。cleanupは自分が所有し不要になったものに限定する。
-- 固定path allowlistではない。合理的な例外はtask・platform・既存境界から判断し、自明でreversibleな配置をuserへ差し戻さない。sandbox権限を緩和する根拠にもしない。
+repo外も用途・寿命・ownerで配置を決める。repo内は [onboarding](../onboarding/SKILL.md)、checkoutは [worktree-workflow](../worktree-workflow/SKILL.md)、権限は [sandbox-runtime](../sandbox-runtime/SKILL.md) に従う。
+- host/user/tool規則を優先し、恒久rootを勝手に新設しない。規則不明なら可逆な一時領域、恒久配置が重要なら§4。OS標準領域も用途別に使う。
+- 権限・所有は非破壊確認。他session/user資産を無断で移動・削除・上書きしない。固定pathや一律承認を要求せず、sandbox権限を緩和しない。
 
 ## 8. Design-first lifecycle
 
