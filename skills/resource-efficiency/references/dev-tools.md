@@ -56,3 +56,14 @@ mise、パッケージマネージャ、IDE/エディタ、言語ツールチェ
 - **副作用/再生成コスト**: 停止したサービスは再起動が必要。DBなら未flushデータのリスク。
 - **効果確認**: ポート解放とメモリ/CPUの前後比較。
 - **適用禁止条件**: 「おそらく自分のプロセスだろう」で他者のプロセスを止めること。所有が不明なら止めない。
+
+## AIエージェントのセッション・スナップショットストア
+
+- **解決する問題**: OpenCodeの `~/.local/share/opencode/snapshot` 配下のgitリポジトリ群やDevin CLIのsessions DBなど、エージェントがセッションごとに生成する履歴データが蓄積し、GB級になる。製品側に一括GCがない場合がある。
+- **適用条件**: snapshot dir・sessions DB・類似のエージェント履歴dirが肥大している、または定期的な増加が観測されている。
+- **保護対象**: 参照先worktreeが現存するsnapshot（復元可能性の根拠）、進行中・再開予定のセッション記録、sessions DB自体の整合性。
+- **利用ツール**: snapshotは各repoの `git config core.worktree` で参照先pathを確認する。Devin CLIは `devin list` / `devin rm <id>` の製品正式経路を使う。
+- **実行方法**: OpenCode snapshotは `core.worktree` が指すpathの実在を1件ずつ確認し、worktree削除済みで復元不能と確認できたものだけを個別削除する。Devin sessionsは完了済みで再開不要が確認できるものを `devin rm` で個別削除する。一括削除やDB直接操作はしない。
+- **副作用/再生成コスト**: snapshot削除は当該worktreeのopencode復元履歴を失う（worktree自体がない場合は実害なし）。session削除は会話履歴の消失。
+- **効果確認**: 対象dirサイズの前後比較。
+- **適用禁止条件**: 「古そう」「使ってなさそう」だけで消すこと。sessions DBの直接削除・truncate・手動編集。参照先worktree未確認のsnapshot削除。製品に正式な整理機構があるのにDB等を直接いじること。
