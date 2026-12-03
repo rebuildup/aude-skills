@@ -48,19 +48,19 @@ project規模に合わせて最小限に構成する。
 
 - `README.md`: project overview / first entry point
 - `CONTRIBUTING.md`: development workflow / GitHub workflow
-- `docs/architecture.md`: system boundaries / dependency direction / data flow
-- `docs/development.md`: bootstrap / run / test / validation
-- `docs/troubleshooting.md`: recurring failure / diagnosis
-- `docs/release.md`: planning / release batching / deployment
-- `docs/security.md`: security maintenance / reporting when appropriate
-- `docs/recovery.md`: checkpoint / recovery / external side-effect workflow when complexity justifies it
+- [`docs/architecture.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/architecture.md): system boundaries / dependency direction / data flow
+- [`docs/development.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/development.md): bootstrap / run / test / validation
+- [`docs/troubleshooting.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/troubleshooting.md): recurring failure / diagnosis
+- [`docs/release.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/release.md): planning / release batching / deployment
+- [`docs/security.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/security.md): security maintenance / reporting when appropriate
+- [`docs/recovery.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/recovery.md): checkpoint / recovery / external side-effect workflow when complexity justifies it
 - ADR directory
 - design/specification directory
 - project-local Agent Skills
 
 巨大な1 documentへ全て詰め込まない。入口から必要なdetailへprogressive disclosureできるようにする。
 
-documentationは作業contextの保存先ではなくreader-facing artifactとして扱う。新規作成・更新時は `writing-discipline` に従い、Select -> Compose -> Rereadで独立した文章へ整える。
+documentationは作業contextの保存先ではなくreader-facing artifactとして扱う。新規作成・更新時は [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) に従い、Select -> Compose -> Rereadで独立した文章へ整える。
 
 ## 3. README minimum
 
@@ -75,7 +75,7 @@ READMEにはprojectに応じて最低限:
 - canonical validation entry point
 - internal docs index
 - contribution entry point
-- recovery entry point / `agent-recovery` Skillへの導線
+- recovery entry point / [`agent-recovery`](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-recovery/SKILL.md) Skillへの導線
 
 を置く。
 
@@ -205,13 +205,13 @@ fresh agentが以前のchatを読めなくても、次を発見できるよう�
 - current Issue / PR / target release
 - immediate stack predecessor / pinned predecessor SHA when applicable
 - ticket branch / checkpointの見つけ方
-- `agent-recovery` Skill
+- [`agent-recovery`](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-recovery/SKILL.md) Skill
 - current/next validation command
 - active child/subagentの確認方法
 - external side-effect journalの場所
 - recovery時にuserへ確認すべき条件
 
-PR欠落・state driftはdurable Issue/branch/baseから修復。Ready ticketはlanding・Issue close・safe cleanupまで行う。release PRはzero-diff例外以外で保持し、explicit authorizationなしにmergeしない。詳細は`github-delivery`・`agent-recovery`。
+PR欠落・state driftはdurable Issue/branch/baseから修復。Ready ticketはlanding・Issue close・safe cleanupまで行う。release PRはzero-diff例外以外で保持し、explicit authorizationなしにmergeしない。詳細は[`github-delivery`](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md)・[`agent-recovery`](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-recovery/SKILL.md)。
 
 native session resumeの手順だけを書いてrecovery guideとしない。sessionが失われても復旧できるdurable pathを記載する。
 

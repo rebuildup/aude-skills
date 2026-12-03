@@ -9,7 +9,7 @@ Layer: **Practice**
 
 Herdrはaude-skillsのlogical Worker / Supervisor modelを実装するoptional runtime adapterである。
 
-Herdr固有のworkspace / pane / agent stateをorganizational truthへ昇格させない。canonical semanticsは `organization/execution-roles.md`、ADR-0019、`parallel-orchestration`、`agent-recovery` に従う。
+Herdr固有のworkspace / pane / agent stateをorganizational truthへ昇格させない。canonical semanticsは [`organization/execution-roles.md`](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-roles.md)、ADR-0019、[`parallel-orchestration`](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/SKILL.md)、[`agent-recovery`](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-recovery/SKILL.md) に従う。
 
 Supervisor actorがOpenClaw Gateway上のbotの場合も同じである。OpenClawはSupervisorのlifecycle/schedulingを提供するruntime adapterにすぎず、Worker attemptのmaterialize・監督・収集はこのSkillと`agent` launcherの経路を使う。OpenClawのautomation/session/会話履歴をdurable task identityやevidenceの代替にしない。
 
@@ -82,11 +82,11 @@ aude-skills logical capabilityからHerdrへmappingする場合のcurrent shape:
 
 For a configured provider route, `herdr agent start --kind` does not replace the dotfiles `agent <harness> <provider>` launcher. Resolve route first; run that launcher in a Herdr pane. No silent native/paid/provider fallback. Herdr detection is not evidence of model identity or acceptance.
 
-Use `herdr api snapshot` to reuse an unambiguous project workspace and function tab; do not create a workspace per attempt or a tab per function. Default presentation: `Ctrl`, `Work`, `Device`; default four panes per tab, then queue unless a bounded overflow is configured. Never commandeer an existing terminal, steal focus, or destructively replace live layouts. See `organization/execution-functions.md` and `templates/agent-routing/`. Layout does not grant authority or replace mutable resource leases, recovery fencing or safe cleanup.
+Use `herdr api snapshot` to reuse an unambiguous project workspace and function tab; do not create a workspace per attempt or a tab per function. Default presentation: `Ctrl`, `Work`, `Device`; default four panes per tab, then queue unless a bounded overflow is configured. Never commandeer an existing terminal, steal focus, or destructively replace live layouts. See [`organization/execution-functions.md`](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-functions.md) and `templates/agent-routing/`. Layout does not grant authority or replace mutable resource leases, recovery fencing or safe cleanup.
 
 ## Agent-driven Supervisor loop
 
-Herdr-managedなCoordinator / Supervisor agentは、`HERDR_ENV=1` を確認したうえでHerdr CLI/APIからsibling top-level Workerを起動・委譲・回収してよい。fan-out判断は `parallel-orchestration` のadaptive policyに従い、Herdr paneを増やすこと自体を目的にしない。
+Herdr-managedなCoordinator / Supervisor agentは、`HERDR_ENV=1` を確認したうえでHerdr CLI/APIからsibling top-level Workerを起動・委譲・回収してよい。fan-out判断は [`parallel-orchestration`](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/SKILL.md) のadaptive policyに従い、Herdr paneを増やすこと自体を目的にしない。
 
 current command surfaceでは概ね次を使用する。
 
