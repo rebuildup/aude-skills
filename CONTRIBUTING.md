@@ -11,7 +11,7 @@
 3. Practice — replaceable tool/workflow implementation
 4. Skill — context-dependent judgment/playbook
 
-`constitution/CONSTITUTION.md` が最上位です。具体tool/cadence/branch shapeを、広く使っているという理由だけでConstitutionへ昇格させないでください。
+[`constitution/CONSTITUTION.md`](./constitution/CONSTITUTION.md) が最上位です。具体tool/cadence/branch shapeを、広く使っているという理由だけでConstitutionへ昇格させないでください。
 
 current defaultからのdeviationは、それ自体ではfailureではありません。applicable higher-level obligationを同等以上に満たすrefinementなら許容します。
 
@@ -19,15 +19,19 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 ## 基本方針
 
-初期化promptは `PROMPT.ja.md` の1本だけを保守します（ADR-0028）。promptは初期化手順とprofile / Skillへのroutingだけを持ち、詳細ruleを書き写しません。ruleを追加・変更する場合は正本（profile / Skill / ADR）を更新し、promptには必要ならpointerだけを足してください。
+初期化promptは [`PROMPT.ja.md`](./PROMPT.ja.md) の1本だけを保守します（ADR-0028）。promptは初期化手順とprofile / Skillへのroutingだけを持ち、詳細ruleを書き写しません。ruleを追加・変更する場合は正本（profile / Skill / ADR）を更新し、promptには必要ならpointerだけを足してください。
 
 `CODEX_ROLES.ja.md` と `CODEX_ROLES.en.md` もrole policyを変更する場合は同一変更で同期してください。
 
 通常task向けSkillを変更する場合はfull prompt / README / ADRと意味が矛盾しないようにしてください。
 
+## 文書参照
+
+現行のSkill・参考文書・方針・初期化導線から別のSkillや文書を明示的に参照する場合は、標準Markdownリンクを使う。単なる名前を参照経路にしない。独立配布されるSkill間・配布外の文書へは正本のHTTPSリンク、同梱ファイルやrepository内専用の参照には相対リンクを使う。実行コマンド、frontmatter、識別子、例示コードは変更しない。詳細と受入条件は [標準文書参照](docs/specs/standard-document-references.md) を参照。
+
 ## 全体品質
 
-要求変更・設計再構成は `system-quality` を適用する。要求充足、既知欠陥排除、候補間改善、最適性の証拠を分離する。Skillと参照、実行コード、検査・配布・受理経路まで同一変更で整合させる。`bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は実成果物に対する回帰を確認する。
+要求変更・設計再構成は [`system-quality`](./skills/system-quality/SKILL.md) を適用する。要求充足、既知欠陥排除、候補間改善、最適性の証拠を分離する。Skillと参照、実行コード、検査・配布・受理経路まで同一変更で整合させる。`bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は実成果物に対する回帰を確認する。
 
 ## 変更時に確認すること
 
@@ -113,7 +117,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - competitive explorationを多数決でfan-inせず、evidence / measurement / validationで比較しているか
 - concurrent mutable candidateごとに独立ownership boundaryとimmutable result identityがあるか
 - Herdr lifecycle stateをtask completion / result admissionのSoTにしていないか
-- 中長期の工期・release date・agent scaling見積もりが `agent-delivery-estimation` のevidence / unknown handlingに従い、AIの主観値で埋められていないか
+- 中長期の工期・release date・agent scaling見積もりが [`agent-delivery-estimation`](./skills/agent-delivery-estimation/SKILL.md) のevidence / unknown handlingに従い、AIの主観値で埋められていないか
 
 ## Canonical ADRs
 
@@ -226,7 +230,7 @@ release authorizationはidentified release PR/actionへ限定し、別releaseや
 
 ## Verification / quality invariants
 
-`quality-gate` Skillは固定check listではなくproject-specific quality profile compilerです。
+[`quality-gate`](./skills/quality-gate/SKILL.md) Skillは固定check listではなくproject-specific quality profile compilerです。
 
 最低限のverification taxonomy:
 
@@ -253,7 +257,7 @@ validation resultはvalidated SHA/snapshotへpinします。stack rebase/update�
 - latent graderはnegative / regression / positive controlsを区別できなければquality evidenceとして使わない
 - critical must-notをaggregate scoreで相殺しない
 - execution profileは `mechanical / localized / cross-boundary / judgment-heavy` を標準とする
-- execution profileはorchestration/review強度を決め、quality-gateのverification risk taxonomyとは分離する
+- execution profileはorchestration/review強度を決め、[quality-gate](./skills/quality-gate/SKILL.md)のverification risk taxonomyとは分離する
 - cross-boundary / judgment-heavy workではcompleted artifactに対するbuilderと分離したindependent cold reviewを必須とする
 - `cross-boundary` と `judgment-heavy` が重なる場合は、dependency decompositionとevidence/rubric-first executionの両方を適用し、orchestration前にcombined routingを記録する
 - numeric self-ratingをrequired quality signalにしない
@@ -319,31 +323,31 @@ documented commandsは可能な限りfresh sandbox/CIで検証します。
 
 標準Skill:
 
-- `skills/parallel-orchestration/SKILL.md`
-- `skills/herdr-runtime/SKILL.md`
-- `skills/policy-evaluation/SKILL.md`
-- `skills/sandbox-runtime/SKILL.md`
-- `skills/github-delivery/SKILL.md`
-- `skills/agent-delivery-estimation/SKILL.md`
-- `skills/linear-release-control/SKILL.md`
-- `skills/quality-gate/SKILL.md`
-- `skills/engineering-decisions/SKILL.md`
-- `skills/design-refinement/SKILL.md`
-- `writing-discipline`（rebuildup/writing-skillsから導入。`.claude/skills/` の複製は直接編集せず、`bunx skills update` で更新する）
-- `skills/interaction-discipline/SKILL.md`
-- `skills/security-audit/SKILL.md`
-- `skills/secrets-management/SKILL.md`
-- `skills/security-maintenance/SKILL.md`
-- `skills/onboarding/SKILL.md`
-- `skills/agent-recovery/SKILL.md`
-- `skills/correctness-assurance/SKILL.md`
-- `skills/code-naming/SKILL.md`
-- `skills/worktree-workflow/SKILL.md`
-- `skills/skill-selection/SKILL.md`
-- `skills/idea-discovery/SKILL.md`
-- `skills/orca-frontend/SKILL.md`
+- [`skills/parallel-orchestration/SKILL.md`](./skills/parallel-orchestration/SKILL.md)
+- [`skills/herdr-runtime/SKILL.md`](./skills/herdr-runtime/SKILL.md)
+- [`skills/policy-evaluation/SKILL.md`](./skills/policy-evaluation/SKILL.md)
+- [`skills/sandbox-runtime/SKILL.md`](./skills/sandbox-runtime/SKILL.md)
+- [`skills/github-delivery/SKILL.md`](./skills/github-delivery/SKILL.md)
+- [`skills/agent-delivery-estimation/SKILL.md`](./skills/agent-delivery-estimation/SKILL.md)
+- [`skills/linear-release-control/SKILL.md`](./skills/linear-release-control/SKILL.md)
+- [`skills/quality-gate/SKILL.md`](./skills/quality-gate/SKILL.md)
+- [`skills/engineering-decisions/SKILL.md`](./skills/engineering-decisions/SKILL.md)
+- [`skills/design-refinement/SKILL.md`](./skills/design-refinement/SKILL.md)
+- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)（rebuildup/writing-skillsから導入。`.claude/skills/` の複製は直接編集せず、`bunx skills update` で更新する）
+- [`skills/interaction-discipline/SKILL.md`](./skills/interaction-discipline/SKILL.md)
+- [`skills/security-audit/SKILL.md`](./skills/security-audit/SKILL.md)
+- [`skills/secrets-management/SKILL.md`](./skills/secrets-management/SKILL.md)
+- [`skills/security-maintenance/SKILL.md`](./skills/security-maintenance/SKILL.md)
+- [`skills/onboarding/SKILL.md`](./skills/onboarding/SKILL.md)
+- [`skills/agent-recovery/SKILL.md`](./skills/agent-recovery/SKILL.md)
+- [`skills/correctness-assurance/SKILL.md`](./skills/correctness-assurance/SKILL.md)
+- [`skills/code-naming/SKILL.md`](./skills/code-naming/SKILL.md)
+- [`skills/worktree-workflow/SKILL.md`](./skills/worktree-workflow/SKILL.md)
+- [`skills/skill-selection/SKILL.md`](./skills/skill-selection/SKILL.md)
+- [`skills/idea-discovery/SKILL.md`](./skills/idea-discovery/SKILL.md)
+- [`skills/orca-frontend/SKILL.md`](./skills/orca-frontend/SKILL.md)
 
-`catalog/candidates.tsv` は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、`candidates.tsv` にも記録を足してください（`skill-catalog-contract.sh` が検査します）。
+[`catalog/candidates.tsv`](./catalog/candidates.tsv) は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、`candidates.tsv` にも記録を足してください（`skill-catalog-contract.sh` が検査します）。
 
 通常taskでは必要なSkillだけをcontextへ入れます。
 
@@ -481,7 +485,7 @@ current official sourceを確認すべき対象:
 
 変更後は最低限:
 
-- `PROMPT.ja.md` が詳細ruleを複製せず、正本へのroutingだけを持つ
+- [`PROMPT.ja.md`](./PROMPT.ja.md) が詳細ruleを複製せず、正本へのroutingだけを持つ
 - role policy変更時の `CODEX_ROLES.*` 意味同値性
 - full promptと標準Skill群の整合
 - README / CONTRIBUTING / ADR整合
@@ -505,7 +509,7 @@ current official sourceを確認すべき対象:
 - security source/priority policyが一貫
 - security auditのcoverage-led discovery / structured verdict / fresh verifier / remediation handoffが一貫
 - onboarding docs generation/verification policyが一貫
-- persistent reader-facing proseがpre-writeで `writing-discipline` へroutingされ、conversation / execution scaffoldingやrecovery stateを通常本文へserializeしない
+- persistent reader-facing proseがpre-writeで [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) へroutingされ、conversation / execution scaffoldingやrecovery stateを通常本文へserializeしない
 - session loss / parent loss / sandbox lossからdurable recovery pathが存在する
 - execution fencing / side-effect retry policyが一貫
 
