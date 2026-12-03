@@ -18,7 +18,7 @@ worktreeの*操作*（作成・切替・frontend）は [`worktree-workflow`](htt
 
 - **解決する問題**: worktreeごとに独立 `target/` があり、N個のworktreeでN倍の容量を消費する。
 - **適用条件**: worktree数が多く、ディスクが逼迫。各worktreeが同じprofile/featureでビルドする場合は共有も選択肢。
-- **保護対象**: ビルド中のworktree、条件の異なるworktree間での誤共有（`build-artifacts.md` の「target 無条件共有の回避」参照）。
+- **保護対象**: ビルド中のworktree、条件の異なるworktree間での誤共有（[`build-artifacts.md`](build-artifacts.md) の「target 無条件共有の回避」参照）。
 - **利用ツール**: `CARGO_TARGET_DIR`、worktree共通のtarget dir設定、`cargo clean` のworktree単位実行。
 - **実行方法**: まず各worktreeのtargetサイズを測る。不要になったworktreeはworktreeごと削除（targetも一緒に消える）。残すworktree同士で条件が同じならtarget共有を検討、異なるなら独立を維持。
 - **副作用/再生成コスト**: worktree削除＝そのworktreeの全ビルド成果物消失。共有＝ロック競合と条件差リスク。

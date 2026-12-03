@@ -31,7 +31,7 @@ A project may ship an automated screenshot reviewer (e.g., dotfiles `agent revie
 
 - **Local scope (during development):** run it on the changed surfaces/states only, under the same capture conditions as the handoff evidence.
 - **Freeze / release-candidate scope:** run the wider representative matrix the project quality profile defines; do not add a full-matrix run to every small change.
-- **Spec:** reuse the canonical spec shipped with the project's [`visual-review`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/visual-review/SKILL.md) skill (design-skills `skills/visual-review/references/agent-review-spec.md`); do not copy prompts per project or per ticket.
+- **Spec:** reuse the canonical spec shipped with the project's [`visual-review`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/visual-review/SKILL.md) skill (design-skills [`skills/visual-review/references/agent-review-spec.md`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/visual-review/references/agent-review-spec.md)); do not copy prompts per project or per ticket.
 - **Findings:** keep the `[defect]` / `[spec-mismatch]` / `[suggestion]` classes. Suggestions are not defects and must not become fix tickets by themselves.
 - **Verdict:** `approve` covers only the reviewed images and spec for that run. It is not whole-product quality assurance and not human acceptance.
 - **Evidence:** record model ID, spec version (`specSha256`), input images, findings, and quota consumption together with the result JSON.

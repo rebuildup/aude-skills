@@ -1,6 +1,6 @@
 # Domain Candidates & Catalog Reference
 
-このreferenceは `skill-selection` 本文から分離した領域別の優先候補ルール、lock hash仕様、`candidates.tsv` 列定義である。
+このreferenceは [`skill-selection`](../SKILL.md) 本文から分離した領域別の優先候補ルール、lock hash仕様、[`candidates.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/candidates.tsv) 列定義である。
 
 ## 領域別の優先候補と責務分離
 
@@ -23,7 +23,7 @@
 - **version 2（skills CLI 1.9以降）**: CLIの `hashSkillFiles` と同じ byte-wise path sort・`path NUL length NUL content` framing・CRLF正規化（NUL byte を含む binary file は正規化せずそのまま hash）・`metadata.json`/cache dir（`.git`, `__pycache__`, `__pypackages__`）除外のsha256。
 - aude-skillsの `evals/policy-evaluation/vendored-skills-contract.mts` と同じ検査をprojectのquality gateに入れる。修正が必要なら正本へPRを出す。
 
-## `candidates.tsv` の列の値
+## [`candidates.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/candidates.tsv) の列の値
 
 - `status`: `default`（その能力の標準担当）、`alternative`（代替。併用しない）、`reference`（導入せず考え方のみ参照）、`watch`（評価・改善中）、`excluded`（導入しない）
 - `review_depth`: `listed`（存在と説明のみ確認）、`skimmed`（主要部分を読んだ）、`read`（全体を読んだ）、`evaluated`（比較評価まで実施）
