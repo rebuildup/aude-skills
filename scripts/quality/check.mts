@@ -18,6 +18,118 @@ const ignored = new Set([
   ".tmp",
   ".DS_Store",
 ]);
+
+type ReferenceNode = {
+  type: string; url?: string; value?: string; identifier?: string;
+  children?: ReferenceNode[]; position?: { start: { line: number } };
+};
+const normalizedPath = (path: string): string => path.replaceAll("\\", "/");
+const canonicalPrefix = "https://github.com/rebuildup/aude-skills/blob/main/";
+const labelOf = (node: ReferenceNode): string =>
+  node.value ?? (node.children ?? []).map(labelOf).join("");
+function inspectAuthoredReferences(
+  root: string,
+  files: string[],
+  report: (code: string, path: string, detail: string) => void,
+): void {
+  const known = files.flatMap((file) => {
+    const match = /^skills\/([^/]+)\/SKILL\.md$/.exec(normalizedPath(relative(root, file)));
+    return match ? [match[1]] : [];
+  });
+  const names = known.filter((name) => /^[a-z0-9-]+$/.test(name));
+  // Plain "onboarding" is also an activity; exact inline-code names still count.
+  const prosePatterns = names.filter((name) => name.includes("-")).map((name) => [
+    name, new RegExp("(?<![a-zA-Z0-9_./-])" + name + "(?![a-zA-Z0-9_/-]|\\.[a-zA-Z0-9])")
+  ] as const);
+  const headings = new Map<string, Set<string>>();
+  function anchors(target: string): Set<string> {
+    const cached = headings.get(target);
+    if (cached) return cached;
+    const ids = new Set<string>();
+    const duplicates = new Map<string, number>();
+    const destination = readFileSync(target, "utf8");
+    function visit(node: ReferenceNode) {
+      if (node.type === "heading") {
+        const slug = labelOf(node).toLowerCase().trim().replace(/[^\p{L}\p{N}\p{M}_\- ]/gu, "").replace(/ /g, "-");
+        const count = duplicates.get(slug) ?? 0;
+        duplicates.set(slug, count + 1);
+        ids.add(count ? slug + "-" + count : slug);
+      }
+      if (node.type === "html") {
+        for (const match of (node.value ?? "").matchAll(/(?:id|name)=["']([^"']+)["']/g)) ids.add(match[1]);
+      }
+      for (const child of node.children ?? []) visit(child);
+    }
+    visit(fromMarkdown(destination));
+    headings.set(target, ids);
+    return ids;
+  }
+  for (const file of files) {
+    const sourcePath = normalizedPath(relative(root, file));
+    if (!/^(?:skills\/[^/]+\/.*\.md|organization\/.*\.md|constitution\/.*\.md|templates\/.*\.md|docs\/(?:policy-[^/]+\.md|roles\/.*\.md|adr\/.*\.md)|README\.md|CONTRIBUTING\.md|PROMPT\.ja\.md)$/.test(sourcePath)) continue;
+    const owner = /^skills\/([^/]+)\//.exec(sourcePath)?.[1];
+    const ownEntry = owner !== undefined && sourcePath === "skills/" + owner + "/SKILL.md";
+    const source = readFileSync(file, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, (header) => header.replace(/[^\n]/g, " "));
+    const ast: ReferenceNode = fromMarkdown(source);
+    const definitions = new Map<string, string>();
+    function collect(node: ReferenceNode) {
+      if (node.type === "definition" && node.identifier && node.url) definitions.set(node.identifier, node.url);
+      for (const child of node.children ?? []) collect(child);
+    }
+    collect(ast);
+    function checkReference(node: ReferenceNode, href: string) {
+      const label = labelOf(node).trim();
+      const targetSkill = names.includes(label) ? label : undefined;
+      const canonical = href.startsWith(canonicalPrefix);
+      const isRelative = !/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href);
+      let target: string | undefined;
+      const line = node.position?.start.line ?? 0;
+      try {
+        const value = decodeURIComponent(href.split(/[?#]/)[0]);
+        if (canonical) target = resolve(root, value.slice(canonicalPrefix.length));
+        else if (isRelative && value) target = resolve(dirname(file), value);
+        else if (href.startsWith("#")) target = file;
+      } catch {
+        report("BROKEN_REFERENCE", sourcePath, "line " + line + ": " + href);
+        return;
+      }
+      if (canonical && (!target || !existsSync(target))) report("BROKEN_CANONICAL_REFERENCE", sourcePath, "line " + line + ": " + href);
+      if (owner && isRelative && target && !normalizedPath(relative(root, target)).startsWith("skills/" + owner + "/")) {
+        report("NONPORTABLE_SKILL_REFERENCE", sourcePath, "line " + line + ": " + href);
+      }
+      if (targetSkill && (!target || normalizedPath(relative(root, target)) !== "skills/" + targetSkill + "/SKILL.md")) {
+        report("WRONG_SKILL_REFERENCE", sourcePath, "line " + line + ": " + label + " -> " + href);
+      }
+      const fragment = href.split("#")[1];
+      if (fragment && target && target.endsWith(".md") && existsSync(target)) {
+        try {
+          if (!anchors(target).has(decodeURIComponent(fragment))) report("MISSING_REFERENCE_ANCHOR", sourcePath, "line " + line + ": " + href);
+        } catch { report("MISSING_REFERENCE_ANCHOR", sourcePath, "line " + line + ": " + href); }
+      }
+    }
+    function checkAuthored(node: ReferenceNode) {
+      if (node.type === "link" || node.type === "linkReference") {
+        const href = node.url ?? definitions.get(node.identifier ?? "");
+        if (href) checkReference(node, href);
+        return;
+      }
+      if (["code", "html", "image", "imageReference", "definition"].includes(node.type)) return;
+      if (node.type === "inlineCode" || node.type === "text") {
+        const value = node.value ?? "";
+        const candidates = node.type === "inlineCode" ? names.filter((name) => value === name) : prosePatterns.filter(([, pattern]) => pattern.test(value)).map(([name]) => name);
+        for (const name of candidates) {
+          if (name === owner && ownEntry) continue;
+          // The ADR describes a resource-efficiency property, not the later skill.
+          if (sourcePath === "docs/adr/ADR-0009.md" && name === "resource-efficiency" && value.includes("resource-efficiency invariant")) continue;
+          report("UNLINKED_SKILL_REFERENCE", sourcePath, "line " + (node.position?.start.line ?? 0) + ": " + name);
+        }
+      }
+      for (const child of node.children ?? []) checkAuthored(child);
+    }
+    checkAuthored(ast);
+  }
+}
+
 export function inspect(root: string): Finding[] {
   root = resolve(root);
   const findings: Finding[] = [],
@@ -299,6 +411,7 @@ export function inspect(root: string): Finding[] {
     }
     visit(fromMarkdown(readFileSync(path, "utf8")));
   }
+  inspectAuthoredReferences(root, files, report);
   return findings;
 }
 if (
@@ -319,6 +432,7 @@ if (
           "typescript-scope",
           "typescript-suppressions",
           "local-markdown-links",
+          "authored-skill-references",
         ],
         findings: findings.length,
       }),
