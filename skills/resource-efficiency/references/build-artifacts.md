@@ -2,6 +2,8 @@
 
 `target/`、`node_modules/`、`.venv/`、各種キャッシュなど、再生成可能だが巨大になりやすい成果物の扱い。
 
+実行環境が定期 hygiene と容量予算を提供する場合の agent 側の判断は `worktree-workflow` の「Environment-provided retention」を参照。
+
 ## cargo clean / target 削除
 
 - **解決する問題**: `target/` が数十GBに達し、ディスク逼迫やバックアップ/同期の遅延を招く。
