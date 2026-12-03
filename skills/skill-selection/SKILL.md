@@ -45,8 +45,8 @@ repositoryの実際の状態から、各能力の `needed_when` が成り立つ�
 能力ごとに、次の順で候補を集める。
 
 1. projectに既にあるSkill（project-localの `skills/` や導入済みのもの）
-2. `candidates.tsv` で `default` の候補
-3. `candidates.tsv` の `alternative` の候補
+2. [`candidates.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/candidates.tsv) で `default` の候補
+3. [`candidates.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/candidates.tsv) の `alternative` の候補
 4. 外部の探索（`bunx skills find`、skills.sh、公式vendorのrepository、frameworkの公式docs）。候補repositoryの中身は `bunx skills add <source> --list` で確認できる
 
 記録の `reviewed_on` が古い、または `review_depth` が `listed` / `skimmed` にとどまる候補は、その場で中身を読んでから判断する。記録は判断を省略する根拠にならない。
@@ -76,7 +76,7 @@ frontmatterの `metadata.requires-skills`（空白区切りSkill名）を確認�
 - 導入した複製は直接編集せず、内容が `skills-lock.json` の `computedHash`（v1 / v2 の仕様は [domain-candidates.md](references/domain-candidates.md)）と一致し続ける状態を `vendored-skills-contract.mts` 同等のgateで検証する。修正は正本へPRを出す。
 - 配布元がtagを付けているなら、`https://github.com/<owner>/<repo>/tree/<tag>` で導入してlockの `ref` をtagに固定する。commit SHAは `ref` に使えない。
 - licenseが再配布を禁じるSkillはcommitしない。`skills-lock.json` にだけ記録し、必要な環境で導入する。
-- `disable-model-invocation: true` のSkill（`candidates.tsv` の `invocation` が `manual`）は、agentが自動では起動しない。採用する場合は、root contractの能力表に「この場面ではこのpathを読む」と明記する。
+- `disable-model-invocation: true` のSkill（[`candidates.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/candidates.tsv) の `invocation` が `manual`）は、agentが自動では起動しない。採用する場合は、root contractの能力表に「この場面ではこのpathを読む」と明記する。
 
 ## 5. root contractへ反映する
 
@@ -88,10 +88,10 @@ root contractのSkill一覧は、能力ごとの担当表として書く。コ�
 
 project固有でない評価結果は、aude-skillsの `catalog/` へ戻す。
 
-- 新しく評価した候補や、採否を変えた候補は `candidates.tsv` を更新する。`reviewed_rev` と `reviewed_on` は、実際に読んだrevisionと日付にする。
-- 新しい能力が必要になったら `capabilities.tsv` に行を足す。
+- 新しく評価した候補や、採否を変えた候補は [`candidates.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/candidates.tsv) を更新する。`reviewed_rev` と `reviewed_on` は、実際に読んだrevisionと日付にする。
+- 新しい能力が必要になったら [`capabilities.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/capabilities.tsv) に行を足す。
 - 変更はaude-skillsへのPRとして出す。採用中のprojectから直接書き換えない。
 
 ## 記録の値
 
-`candidates.tsv` の `status` / `review_depth` / `invocation` / `*` の定義は [領域別候補とカタログ詳細](references/domain-candidates.md) を参照する。
+[`candidates.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/candidates.tsv) の `status` / `review_depth` / `invocation` / `*` の定義は [領域別候補とカタログ詳細](references/domain-candidates.md) を参照する。

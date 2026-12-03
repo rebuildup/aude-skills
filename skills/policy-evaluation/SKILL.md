@@ -246,7 +246,7 @@ reviewerはartifactをfreshに読み、実際に存在する結果から評価�
 
 progressive disclosureは構造だけでなく、always-loaded context量でも監視する。
 
-このrepositoryでは `bun evals/policy-evaluation/context-budget.mts` をdeterministic regression checkとして実行する。checked-in `evals/policy-evaluation/context-budget-baseline.tsv` とroot instruction files / total always-on instructions / 各conditional `skills/*/SKILL.md` を比較し、各surfaceのbyte growthがbaselineの10%または512 bytesの大きい方を超えた場合はFAILする。outputはmachine-readable TSVとし、intentionalなbaseline更新はreview対象にする。
+このrepositoryでは `bun evals/policy-evaluation/context-budget.mts` をdeterministic regression checkとして実行する。checked-in [`evals/policy-evaluation/context-budget-baseline.tsv`](https://github.com/rebuildup/aude-skills/blob/main/evals/policy-evaluation/context-budget-baseline.tsv) とroot instruction files / total always-on instructions / 各conditional `skills/*/SKILL.md` を比較し、各surfaceのbyte growthがbaselineの10%または512 bytesの大きい方を超えた場合はFAILする。outputはmachine-readable TSVとし、intentionalなbaseline更新はreview対象にする。
 
 初期化・policy再構成・root agent fileの大幅変更時に最低限確認する:
 

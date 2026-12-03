@@ -7,7 +7,7 @@ const read = (path: string) => readFileSync(path, "utf8");
 test("initialization connects normal code edits to naming and system quality", () => {
   const init = read("PROMPT.ja.md");
   assert.match(init, /新規実装・追加・変更時の責務・階層・識別子/);
-  assert.match(init, /既存の責務・階層を先に調べ、`code-naming` と `system-quality`/);
+  assert.match(init, /既存の責務・階層を先に調べ、\[`code-naming`\]\(\.\/skills\/code-naming\/SKILL\.md\) と \[`system-quality`\]\(\.\/skills\/system-quality\/SKILL\.md\)/);
   assert.match(init, /今回生んだ負債を先送りしていない/);
 });
 
@@ -17,7 +17,7 @@ test("code naming is a default ability in source repositories, not an opt-in ren
   const [,scope,condition] = row.split("\t");
   assert.equal(scope, "single");
   assert.match(condition, /コードがある/);
-  assert.match(read("skills/skill-selection/SKILL.md"), /リネーム依頼がなくても `code-naming`/);
+  assert.match(read("skills/skill-selection/SKILL.md"), /リネーム依頼がなくても \[`code-naming`\]\(https:\/\/github\.com\/rebuildup\/aude-skills\/blob\/main\/skills\/code-naming\/SKILL\.md\)/);
   assert.match(read("skills/system-quality/SKILL.md"), /requires-skills: code-naming/);
 });
 
