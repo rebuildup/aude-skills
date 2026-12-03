@@ -25,10 +25,10 @@ Skillは判断と作業を支援する指示であり、遵守や品質を強制
 
 aude-skillsには、選定の材料となる2つの表がある。
 
-- `catalog/capabilities.tsv` — 能力の一覧。`scope` が `single` の能力は担当を1つに絞り、`multi` は併用してよい。`needed_when` はその能力が必要になる条件。
-- `catalog/candidates.tsv` — 評価済みの候補記録。許可リストではない。前回までの評価結果をまとめたキャッシュであり、記録にないSkillも探索して評価してよい。
+- [`catalog/capabilities.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/capabilities.tsv) — 能力の一覧。`scope` が `single` の能力は担当を1つに絞り、`multi` は併用してよい。`needed_when` はその能力が必要になる条件。
+- [`catalog/candidates.tsv`](https://github.com/rebuildup/aude-skills/blob/main/catalog/candidates.tsv) — 評価済みの候補記録。許可リストではない。前回までの評価結果をまとめたキャッシュであり、記録にないSkillも探索して評価してよい。
 
-全体品質の設計・維持には [system-quality](../system-quality/SKILL.md) を選定する。必要な参照とscriptsも配布物として確認し、Skillの名前が存在することを能力成立と扱わない。
+全体品質の設計・維持には [system-quality](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) を選定する。必要な参照とscriptsも配布物として確認し、Skillの名前が存在することを能力成立と扱わない。
 
 ## 1. 必要な能力を判定する
 
@@ -36,9 +36,9 @@ repositoryの実際の状態から、各能力の `needed_when` が成り立つ�
 
 一覧にない能力が必要なら、その能力を行として追加する候補にする（§6）。
 
-**コード品質の基本能力**: コードがある、またはコードを生成・変更するprojectでは、リネーム依頼がなくても `code-naming` を選定し、`system-quality` と役割分担する（Skill導入だけで品質成立と扱わない）。
+**コード品質の基本能力**: コードがある、またはコードを生成・変更するprojectでは、リネーム依頼がなくても [`code-naming`](https://github.com/rebuildup/aude-skills/blob/main/skills/code-naming/SKILL.md) を選定し、[`system-quality`](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) と役割分担する（Skill導入だけで品質成立と扱わない）。
 
-**領域別の優先候補**: Web（`web-platform` / `modern-web-guidance`）、Lean 4（`lean4-proof` / `mathlib-build`）、視覚・UI設計およびレビュー（`visual-design-foundation`・`visual-design`・`visual-composition-audit`・`visual-review`・`functional-ui-review` は別能力として分離）の判定条件と昇格境界は [領域別候補とカタログ詳細](references/domain-candidates.md) を参照する。単にUIを変更しただけで毎ticketに全画面・実機レビューを追加せず、未release・未実測の候補（例: `functional-aesthetics-review`）を `default` や検証済みとして扱わない。
+**領域別の優先候補**: Web（`web-platform` / [`modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance/blob/4dd9683/skills/modern-web-guidance/SKILL.md)）、Lean 4（`lean4-proof` / [`mathlib-build`](https://github.com/leanprover/skills/blob/7d3da028/skills/mathlib-build/SKILL.md)）、視覚・UI設計およびレビュー（`visual-design-foundation`・`visual-design`・`visual-composition-audit`・[`visual-review`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/visual-review/SKILL.md)・`functional-ui-review` は別能力として分離）の判定条件と昇格境界は [領域別候補とカタログ詳細](references/domain-candidates.md) を参照する。単にUIを変更しただけで毎ticketに全画面・実機レビューを追加せず、未release・未実測の候補（例: [`functional-aesthetics-review`](https://github.com/rebuildup/design-skills/blob/118efc77f/skills/functional-aesthetics-review/SKILL.md)）を `default` や検証済みとして扱わない。
 
 ## 2. 候補を集める
 
@@ -56,17 +56,17 @@ repositoryの実際の状態から、各能力の `needed_when` が成り立つ�
 候補は中身を読んで評価する。descriptionだけで採用しない。
 
 - **担当が重ならないか**：同じ `single` 能力に担当がすでにいれば、置き換えるか見送るかを決める。2つを併用しない。重なったSkillは、互いの指示を打ち消しあうか、片方が無視されるためである。
-- **routerではないか**：「応答の前に必ずSkillを確認せよ」「このpackのplaybookに従え」のように入口を握るSkillは導入しない。入口はprojectのroot contractだけが持つ。pack内の個別Skillは部品として使える。`modern-web-guidance` のWeb領域の指示を汎用routerとして流用しない。
+- **routerではないか**：「応答の前に必ずSkillを確認せよ」「このpackのplaybookに従え」のように入口を握るSkillは導入しない。入口はprojectのroot contractだけが持つ。pack内の個別Skillは部品として使える。[`modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance/blob/4dd9683/skills/modern-web-guidance/SKILL.md) のWeb領域の指示を汎用routerとして流用しない。
 - **前提が合うか**：特定のIDE・plugin・pack固有の設定を前提にしていないか。userの承認待ちで自律実行を止めないか。
 - **出所と条件**：maintainer、license、更新状況、外部への通信やcommand実行の有無を確認する。licenseが再配布を禁じるSkillは、repositoryへcopyしない。
 - **triggerの精度**：descriptionが、起動すべき場面とそうでない場面を区別できるか。他のSkillのdescriptionと同じ場面を奪い合わないか。
 - **費用**：常時読まれる量と、起動時に読む量。防ぐ失敗に比べて重すぎないか。
 
-迷う場合は、同じtaskをSkillあり・なしで実行して比べる（`policy-evaluation` の比較評価）。
+迷う場合は、同じtaskをSkillあり・なしで実行して比べる（[`policy-evaluation`](https://github.com/rebuildup/aude-skills/blob/main/skills/policy-evaluation/SKILL.md) の比較評価）。
 
 ## 4. 導入する
 
-frontmatterの `metadata.requires-skills`（空白区切りSkill名）を確認し、推移的な依存も同じ導入で解決する。Skill名だけが一致する未評価の別実装を依存充足とみなさない。aude-skillsの設計・判断・品質・評価・選定Skillにはsystem-qualityが必要。例: `bunx skills add rebuildup/aude-skills --skill engineering-decisions system-quality code-naming --copy`。導入後に実fileと相対参照が揃っていることを検証し、missing dependencyを完了にしない。
+frontmatterの `metadata.requires-skills`（空白区切りSkill名）を確認し、推移的な依存も同じ導入で解決する。Skill名だけが一致する未評価の別実装を依存充足とみなさない。aude-skillsの設計・判断・品質・評価・選定Skillには[system-quality](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md)が必要。例: `bunx skills add rebuildup/aude-skills --skill engineering-decisions system-quality code-naming --copy`。導入後に実fileと相対参照が揃っていることを検証し、missing dependencyを完了にしない。
 
 - project-localに入れる。`--global` は使わない。
 - packを丸ごと入れず、`bunx skills add <source> --skill <name>` で個別に入れる。Web向け例: `bunx skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance --copy`（revision・license・ブラウザ対応方針を確認）。
@@ -80,7 +80,7 @@ frontmatterの `metadata.requires-skills`（空白区切りSkill名）を確認�
 
 ## 5. root contractへ反映する
 
-root contractのSkill一覧は、能力ごとの担当表として書く。コードがあるprojectでは、実装・追加・変更開始時に `code-naming` と `system-quality` へ辿れる短い導線を置く。詳細はrootへコピーしない。採用したSkillの名前、使う場面、手動起動ならそのpathを並べる。外部Skillも自作Skillも同じ表に載せる。
+root contractのSkill一覧は、能力ごとの担当表として書く。コードがあるprojectでは、実装・追加・変更開始時に [`code-naming`](https://github.com/rebuildup/aude-skills/blob/main/skills/code-naming/SKILL.md) と [`system-quality`](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) へ辿れる短い導線を置く。詳細はrootへコピーしない。採用したSkillの名前、使う場面、手動起動ならそのpathを並べる。外部Skillも自作Skillも同じ表に載せる。
 
 見送った候補や除外したrouterは、root contractに書かない。理由はproject内の決定記録（ADR等）に残す。
 

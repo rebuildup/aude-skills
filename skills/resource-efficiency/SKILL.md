@@ -38,9 +38,9 @@ Layer: **Practice**（判断原則。特定ツールや製品の操作手順で�
 
 ## Boundaries
 
-- **worktreeのライフサイクル操作**（作成・切替・frontend）の正本は `worktree-workflow`。このSkillはworktreeの*容量・残置・削除安全性*の判断だけを扱い、操作手順はそちらへ譲る。
-- **検証の十分性・gate・CI構成**の正本は `quality-gate`。このSkillの「重複検証削減」はリソース観点の補助であり、検証を省く根拠にしない。
-- **secret・認証情報の扱い**は `secrets-management` / `security-*` の領域。このSkillの知識を理由に認証設定を緩めない。
+- **worktreeのライフサイクル操作**（作成・切替・frontend）の正本は [`worktree-workflow`](https://github.com/rebuildup/aude-skills/blob/main/skills/worktree-workflow/SKILL.md)。このSkillはworktreeの*容量・残置・削除安全性*の判断だけを扱い、操作手順はそちらへ譲る。
+- **検証の十分性・gate・CI構成**の正本は [`quality-gate`](https://github.com/rebuildup/aude-skills/blob/main/skills/quality-gate/SKILL.md)。このSkillの「重複検証削減」はリソース観点の補助であり、検証を省く根拠にしない。
+- **secret・認証情報の扱い**は [`secrets-management`](https://github.com/rebuildup/aude-skills/blob/main/skills/secrets-management/SKILL.md) / `security-*` の領域。このSkillの知識を理由に認証設定を緩めない。
 - **Resource Utility（`res`）等の計測ツール固有の操作**は対象プロジェクト側ドキュメントが正本。このSkillはツール非依存の原則だけを持ち、ツールの導入を要求しない。
 - 観測していない「きっと大きいはず」の対象に対して削除・停止を提案しない。
 
