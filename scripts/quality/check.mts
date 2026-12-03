@@ -66,7 +66,7 @@ function inspectAuthoredReferences(
   }
   for (const file of files) {
     const sourcePath = normalizedPath(relative(root, file));
-    if (!/^(?:skills\/[^/]+\/.*\.md|organization\/.*\.md|constitution\/.*\.md|templates\/.*\.md|docs\/(?:policy-[^/]+\.md|roles\/.*\.md|adr\/.*\.md)|README\.md|CONTRIBUTING\.md|PROMPT\.ja\.md)$/.test(sourcePath)) continue;
+    if (!/^(?:skills\/[^/]+\/.*\.md|organization\/.*\.md|constitution\/.*\.md|templates\/.*\.md|docs\/(?:policy-[^/]+\.md|roles\/.*\.md|adr\/.*\.md|specs\/.*\.md)|formal\/README\.md|scripts\/.*\/README\.md|evals\/README\.md|README\.md|CONTRIBUTING\.md|PROMPT\.ja\.md)$/.test(sourcePath)) continue;
     const owner = /^skills\/([^/]+)\//.exec(sourcePath)?.[1];
     const ownEntry = owner !== undefined && sourcePath === "skills/" + owner + "/SKILL.md";
     const source = readFileSync(file, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, (header) => header.replace(/[^\n]/g, " "));
@@ -93,6 +93,7 @@ function inspectAuthoredReferences(
         report("BROKEN_REFERENCE", sourcePath, "line " + line + ": " + href);
         return;
       }
+      if (process.env.AUDE_REFERENCE_INVENTORY === "1") console.log(JSON.stringify({ source: sourcePath, line, label, href, distribution: canonical ? "canonical-upstream" : isRelative ? "local" : href.startsWith("#") ? "anchor" : "external", resolved: target ? existsSync(target) : null }));
       if (canonical && (!target || !existsSync(target))) report("BROKEN_CANONICAL_REFERENCE", sourcePath, "line " + line + ": " + href);
       if (owner && isRelative && target && !normalizedPath(relative(root, target)).startsWith("skills/" + owner + "/")) {
         report("NONPORTABLE_SKILL_REFERENCE", sourcePath, "line " + line + ": " + href);

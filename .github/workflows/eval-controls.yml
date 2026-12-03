@@ -23,6 +23,8 @@ jobs:
       - name: Ensure shell analysis is available
         run: shellcheck --version
       - name: Check whole-repository analysis and references
+        env:
+          AUDE_REFERENCE_INVENTORY: '1'
         run: bun run quality:structure
       - name: Reject newly added Python scripts on PR diff
         if: github.event_name == 'pull_request'
@@ -86,3 +88,53 @@ jobs:
             fi
           done
           exit "$failed"
+
+      - name: Verify real Skills CLI reference layout for skill changes
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          DO_NOT_TRACK: '1'
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git diff --name-only "$BASE_SHA" HEAD | grep -E '^skills/' > /dev/null; then
+            echo 'No skill content changes; materialization not applicable'
+            exit 0
+          fi
+          source="$GITHUB_WORKSPACE/skills"
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          bunx skills --version
+          mapfile -t all < <(find "$source" -mindepth 2 -maxdepth 2 -name SKILL.md -printf '%h\n' | xargs -r -n1 basename | sort)
+          verify_install() {
+            local mode="$1"
+            shift
+            local dest="$work/$mode"
+            mkdir -p "$dest"
+            (
+              cd "$dest"
+              git init -q
+              bunx skills add "$source" --skill "$@" --agent codex --copy -y
+              bunx skills list
+              local installed='.agents/skills'
+              test -d "$installed"
+              local name
+              for name in "$@"; do
+                if [ "$name" = '*' ]; then
+                  for name in "${all[@]}"; do
+                    diff -r "$source/$name" "$installed/$name"
+                  done
+                else
+                  diff -r "$source/$name" "$installed/$name"
+                fi
+              done
+              local actual expected
+              actual="$(find "$installed" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)"
+              expected="$#"
+              if [ "$1" = '*' ]; then expected="${#all[@]}"; fi
+              test "$actual" -eq "$expected"
+              echo "Reference layout PASS: $mode; exact skill copies=$actual"
+            )
+          }
+          verify_install single resource-efficiency
+          verify_install subset skill-selection system-quality code-naming
+          verify_install full '*'
