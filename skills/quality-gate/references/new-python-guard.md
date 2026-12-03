@@ -1,6 +1,6 @@
 # New Python Introduction Guard (ADR-0001 §11)
 
-`docs/adr/ADR-0001.md` §11（`new Python scripts: prohibited`）の下流 PR での再導入を検出する軽量 PR gate 契約。
+[`docs/adr/ADR-0001.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/adr/ADR-0001.md) §11（`new Python scripts: prohibited`）の下流 PR での再導入を検出する軽量 PR gate 契約。
 
 ## 対象と境界
 
@@ -14,7 +14,7 @@
 OS 初期化時の循環依存（Bun 未導入等）で例外が不可避な場合のみ、`--head` tree 上の project-local 例外マニフェスト（既定 `.config/python-exceptions.json`）で以下すべてを明示したものだけを許可する。
 
 - `paths`: 許可対象の正確な repo-relative パス一覧（絶対パス・`..` 禁止）
-- `adr`: `docs/adr/*.md`（または `adr/*.md`）配下に実在する通常ファイルであり、ヘッダに承認済みステータス（`Status: Accepted` / `Status: Approved` / `ステータス: 承認済み` 等）を持つ project-local ADR パス（`Draft` / `Proposed` / `README.md` / symlink / traversal は拒否）
+- `adr`: `docs/adr/*.md`（または `adr/*.md`）配下に実在する通常ファイルであり、ヘッダに承認済みステータス（`Status: Accepted` / `Status: Approved` / `ステータス: 承認済み` 等）を持つ project-local ADR パス（`Draft` / `Proposed` / [`README.md`](https://github.com/rebuildup/aude-skills/blob/main/README.md) / symlink / traversal は拒否）
 - `reason`: 例外が不可避な技術的根拠
 - `alternatives`: 検討した代替手段と不採用理由
 - `sunsetCondition`: 例外を解除する条件
