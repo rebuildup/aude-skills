@@ -43,36 +43,36 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 - [`catalog/capabilities.tsv`](../catalog/capabilities.tsv) / [`catalog/candidates.tsv`](../catalog/candidates.tsv) — 能力の一覧と、Skill候補の評価記録。
 - [`skills/linear-release-control/SKILL.md`](../skills/linear-release-control/SKILL.md) — 標準profileのrelease planning / health / portfolioをLinearで扱う契約。
 - [`skills/worktree-workflow/SKILL.md`](../skills/worktree-workflow/SKILL.md) — WorktrunkをWSL/Linuxのworktree操作layerとして使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle。
-- `CODEX_ROLES.ja.md` / `CODEX_ROLES.en.md` — 時点依存のCodex logical role policy。
-- `ADR-0001.md` — project-local / progressive disclosure / deterministic verification等の基本判断。
-- `ADR-0002.md` — 低コストsafeguardとtime-sensitive role分離。
-- `ADR-0003.md` — isolated multi-agent execution / Supervisor / snapshot-result integration。
-- `ADR-0004.md` — GitHub ticket-driven release sprint deliveryとcross-platform local runtime。
-- `ADR-0005.md` — framework/runtime固有のadaptive quality gate compilation。
-- `ADR-0006.md` — decision hierarchy / verification taxonomy / security maintenance / onboarding。
-- `ADR-0007.md` — durable agent interruption recovery / fencing / side-effect reconciliation。
-- `ADR-0008.md` — weekly sprint cadence / dependency-aware stacked PR / durable PR state lifecycle。
-- `ADR-0009.md` — quality gateを弱めないcost-aware GitHub Actions resource efficiency。
-- `ADR-0010.md` — evidence-based agent delivery forecasting / capacity estimation。
-- `ADR-0011.md` — agent policyをeval可能なexecutable contractとして扱うpolicy evaluation model。
-- `ADR-0012.md` — release mergeのexplicit human-authorization boundary。ticket PRへの一律適用はADR-0027でsuperseded。
-- `ADR-0027.md` — autonomous ticket landing / Issue close / branch cleanup / guarded release merge boundary。
-- `ADR-0028.md` — 初期化promptをroutingに縮約し、英語版を廃止。
-- `ADR-0029.md` — 能力の一覧と候補記録による、再現可能なSkill選定。
-- `ADR-0030.md` — [writing-discipline](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)をwriting-skillsへ一本化し、導入した複製をhashで検査する。
-- `ADR-0031.md` — worktree lifecycleをfrontendから独立させ、Orcaを任意のfrontendとして併用する。
-- `ADR-0013.md` — WSL/Linuxのworktree運用をWorktrunkへ集約するdefault layer採用。
-- `ADR-0014.md` — GitHub execution stateをcanonicalとしたままLinearをoptional release control planeとして導入する境界。
-- `ADR-0015.md` — advisory maintenanceとactive source auditの責務分離、coverage-led security audit、independent verification。
-- `ADR-0016.md` — Linear標準化、release version intent、main protection baseline、Worktrunk default。
-- `ADR-0017.md` — Constitution / Operating Model / Practice / Skillの階層化とrefinement-based governance。
-- `ADR-0018.md` — current release-driven profileのPR landingをmerge commitへ固定し、repository merge settingsをreconcileする方針。
-- `ADR-0032.md` — 週次planningとproduction releaseを分離し、変更量・公開価値・滞留・実測コストによる適応的release候補選択。
-- `ADR-0022.md` — miseをproject-local toolchain/bootstrapの標準Practiceとして採用し、reproducibilityとnative version sourceとの責務境界を定義する方針。
-- `ADR-0023.md` — application secret valueをInfisicalへ集約するcurrent secret-management Practice。
-- `ADR-0024.md` — Rust/Cargo worktreeのmutable build output隔離、reflink seed、sccache、cleanup/profile tuningの標準Practice。
-- `ADR-0025.md` — adaptive fan-out / fan-inとHerdrによるagent-driven Supervisor loopの標準方針。
-- `ADR-0026.md` — Cloudflare利用projectで `cf` primary / Wrangler explicit compatibility fallbackを定義するcurrent Practice。
+- [`CODEX_ROLES.ja.md`](roles/CODEX_ROLES.ja.md) / [`CODEX_ROLES.en.md`](roles/CODEX_ROLES.en.md) — 時点依存のCodex logical role policy。
+- [`ADR-0001.md`](adr/ADR-0001.md) — project-local / progressive disclosure / deterministic verification等の基本判断。
+- [`ADR-0002.md`](adr/ADR-0002.md) — 低コストsafeguardとtime-sensitive role分離。
+- [`ADR-0003.md`](adr/ADR-0003.md) — isolated multi-agent execution / Supervisor / snapshot-result integration。
+- [`ADR-0004.md`](adr/ADR-0004.md) — GitHub ticket-driven release sprint deliveryとcross-platform local runtime。
+- [`ADR-0005.md`](adr/ADR-0005.md) — framework/runtime固有のadaptive quality gate compilation。
+- [`ADR-0006.md`](adr/ADR-0006.md) — decision hierarchy / verification taxonomy / security maintenance / onboarding。
+- [`ADR-0007.md`](adr/ADR-0007.md) — durable agent interruption recovery / fencing / side-effect reconciliation。
+- [`ADR-0008.md`](adr/ADR-0008.md) — weekly sprint cadence / dependency-aware stacked PR / durable PR state lifecycle。
+- [`ADR-0009.md`](adr/ADR-0009.md) — quality gateを弱めないcost-aware GitHub Actions resource efficiency。
+- [`ADR-0010.md`](adr/ADR-0010.md) — evidence-based agent delivery forecasting / capacity estimation。
+- [`ADR-0011.md`](adr/ADR-0011.md) — agent policyをeval可能なexecutable contractとして扱うpolicy evaluation model。
+- [`ADR-0012.md`](adr/ADR-0012.md) — release mergeのexplicit human-authorization boundary。ticket PRへの一律適用はADR-0027でsuperseded。
+- [`ADR-0027.md`](adr/ADR-0027.md) — autonomous ticket landing / Issue close / branch cleanup / guarded release merge boundary。
+- [`ADR-0028.md`](adr/ADR-0028.md) — 初期化promptをroutingに縮約し、英語版を廃止。
+- [`ADR-0029.md`](adr/ADR-0029.md) — 能力の一覧と候補記録による、再現可能なSkill選定。
+- [`ADR-0030.md`](adr/ADR-0030.md) — [writing-discipline](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)をwriting-skillsへ一本化し、導入した複製をhashで検査する。
+- [`ADR-0031.md`](adr/ADR-0031.md) — worktree lifecycleをfrontendから独立させ、Orcaを任意のfrontendとして併用する。
+- [`ADR-0013.md`](adr/ADR-0013.md) — WSL/Linuxのworktree運用をWorktrunkへ集約するdefault layer採用。
+- [`ADR-0014.md`](adr/ADR-0014.md) — GitHub execution stateをcanonicalとしたままLinearをoptional release control planeとして導入する境界。
+- [`ADR-0015.md`](adr/ADR-0015.md) — advisory maintenanceとactive source auditの責務分離、coverage-led security audit、independent verification。
+- [`ADR-0016.md`](adr/ADR-0016.md) — Linear標準化、release version intent、main protection baseline、Worktrunk default。
+- [`ADR-0017.md`](adr/ADR-0017.md) — Constitution / Operating Model / Practice / Skillの階層化とrefinement-based governance。
+- [`ADR-0018.md`](adr/ADR-0018.md) — current release-driven profileのPR landingをmerge commitへ固定し、repository merge settingsをreconcileする方針。
+- [`ADR-0032.md`](adr/ADR-0032.md) — 週次planningとproduction releaseを分離し、変更量・公開価値・滞留・実測コストによる適応的release候補選択。
+- [`ADR-0022.md`](adr/ADR-0022.md) — miseをproject-local toolchain/bootstrapの標準Practiceとして採用し、reproducibilityとnative version sourceとの責務境界を定義する方針。
+- [`ADR-0023.md`](adr/ADR-0023.md) — application secret valueをInfisicalへ集約するcurrent secret-management Practice。
+- [`ADR-0024.md`](adr/ADR-0024.md) — Rust/Cargo worktreeのmutable build output隔離、reflink seed、sccache、cleanup/profile tuningの標準Practice。
+- [`ADR-0025.md`](adr/ADR-0025.md) — adaptive fan-out / fan-inとHerdrによるagent-driven Supervisor loopの標準方針。
+- [`ADR-0026.md`](adr/ADR-0026.md) — Cloudflare利用projectで `cf` primary / Wrangler explicit compatibility fallbackを定義するcurrent Practice。
 - [`CONTRIBUTING.md`](../CONTRIBUTING.md) — policy更新ルール。
 
 ## Purpose
@@ -441,7 +441,7 @@ fresh contributorや新しいagentが会話履歴・private memoryなしで開�
 
 repository-controlled docsから最低限、project purpose / architecture / bootstrap / run / migrate / validation / weekly sprint / Issue dependency / ticket branch / remote publication / immediate PR creation/state / PR metadata / stacked PR / protected main / decision precedence / ADR / troubleshooting / release/security/recovery workflowへ到達できるようにします。
 
-project規模に応じて [`README.md`](../README.md)、[`CONTRIBUTING.md`](../CONTRIBUTING.md)、`docs/architecture.md`、`docs/development.md`、`docs/troubleshooting.md`、`docs/release.md` 等へprogressive disclosureします。
+project規模に応じて `README.md`、`CONTRIBUTING.md`、`docs/architecture.md`、`docs/development.md`、`docs/troubleshooting.md`、`docs/release.md` 等へprogressive disclosureします。
 
 必要ならMermaid等でarchitecture / data flow / trust boundariesを可視化します。
 

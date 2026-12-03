@@ -8,8 +8,8 @@
 
 - 最上位contract: [`constitution/CONSTITUTION.md`](./constitution/CONSTITUTION.md)
 - 現在の標準Operating Model: [`organization/profiles/release-driven-solo.md`](./organization/profiles/release-driven-solo.md)
-- 判断や手順の詳細: `skills/*/SKILL.md`
-- 決定の経緯: `docs/adr/`
+- 判断や手順の詳細: [skills/](skills/)
+- 決定の経緯: [docs/adr/](docs/adr/)
 
 このpromptを読むのは、初回の初期化と、project-localのagent構成を組み直す時だけです。全文を `AGENTS.md` や `CLAUDE.md` へコピーしないでください。日常のtaskでは短いroot contractから必要なSkillへ接続します。初期化の到達点は指示の配備ではなく、対象projectの要求保存・改善比較・品質制約がコードと検証経路で成立することです。
 
@@ -96,7 +96,7 @@ mise・Cloudflare CLI（`cf`）・secret providerなどのtool defaultはprofile
 - 外部packの入口（router）は入れず、個別のSkillだけを入れます。
 - project-localに `--copy` で導入し、Skillのfileと `skills-lock.json` をcommitします。
 
-`candidates.tsv` は許可リストではありません。記録にないSkillも評価して構いません。project固有でない評価結果は、aude-skillsへPRとして戻してください。
+[`candidates.tsv`](catalog/candidates.tsv) は許可リストではありません。記録にないSkillも評価して構いません。project固有でない評価結果は、aude-skillsへPRとして戻してください。
 
 ## 4. root contractを生成する
 

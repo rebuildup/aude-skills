@@ -48,12 +48,12 @@ project規模に合わせて最小限に構成する。
 
 - `README.md`: project overview / first entry point
 - `CONTRIBUTING.md`: development workflow / GitHub workflow
-- [`docs/architecture.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/architecture.md): system boundaries / dependency direction / data flow
-- [`docs/development.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/development.md): bootstrap / run / test / validation
-- [`docs/troubleshooting.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/troubleshooting.md): recurring failure / diagnosis
-- [`docs/release.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/release.md): planning / release batching / deployment
-- [`docs/security.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/security.md): security maintenance / reporting when appropriate
-- [`docs/recovery.md`](https://github.com/rebuildup/aude-skills/blob/main/docs/recovery.md): checkpoint / recovery / external side-effect workflow when complexity justifies it
+- `docs/architecture.md`: system boundaries / dependency direction / data flow
+- `docs/development.md`: bootstrap / run / test / validation
+- `docs/troubleshooting.md`: recurring failure / diagnosis
+- `docs/release.md`: planning / release batching / deployment
+- `docs/security.md`: security maintenance / reporting when appropriate
+- `docs/recovery.md`: checkpoint / recovery / external side-effect workflow when complexity justifies it
 - ADR directory
 - design/specification directory
 - project-local Agent Skills

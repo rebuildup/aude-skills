@@ -21,7 +21,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 初期化promptは [`PROMPT.ja.md`](./PROMPT.ja.md) の1本だけを保守します（ADR-0028）。promptは初期化手順とprofile / Skillへのroutingだけを持ち、詳細ruleを書き写しません。ruleを追加・変更する場合は正本（profile / Skill / ADR）を更新し、promptには必要ならpointerだけを足してください。
 
-`CODEX_ROLES.ja.md` と `CODEX_ROLES.en.md` もrole policyを変更する場合は同一変更で同期してください。
+[`CODEX_ROLES.ja.md`](docs/roles/CODEX_ROLES.ja.md) と [`CODEX_ROLES.en.md`](docs/roles/CODEX_ROLES.en.md) もrole policyを変更する場合は同一変更で同期してください。
 
 通常task向けSkillを変更する場合はfull prompt / README / ADRと意味が矛盾しないようにしてください。
 
@@ -121,32 +121,32 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 ## Canonical ADRs
 
-- ADR-0003: isolated multi-agent execution
-- ADR-0004: release-version sprint / GitHub delivery / cross-platform runtime
-- ADR-0005: adaptive stack-aware quality gate compilation
-- ADR-0006: engineering decision hierarchy / verification taxonomy / security maintenance / onboarding
-- ADR-0007: durable interruption recovery / execution fencing / side-effect reconciliation
-- ADR-0008: weekly sprint cadence / dependency-aware stacked PR / durable PR state lifecycle
-- ADR-0009: cost-aware GitHub Actions without weakening quality gates
-- ADR-0010: evidence-based agent delivery forecasting / capacity estimation
-- ADR-0011: agent policy as evaluated executable contract (execution profile / cold review / context budget)
-- ADR-0012: release merge authorization boundary（ADR-0027によりticket PRへの一律適用はsuperseded）
-- ADR-0013: Worktrunk as default WSL/Linux worktree operations layer (branch base / port allocation contract)
-- ADR-0014: historical optional Linear control-plane decision (ADR-0016でsuperseded)
-- ADR-0015: active source security audit / advisory maintenance separation
-- ADR-0016: current release-driven profileのLinear / version intent / main protection / Worktrunk defaults
-- ADR-0017: Constitution / Operating Model / Practice / Skill hierarchy、refinement、policy decay、formal model
-- ADR-0018: merge-commit-only pull request landing
-- ADR-0019: logical Worker / Supervisor roles and tiered execution attempts
-- ADR-0020: verification executors and worktree-independent native validation
-- ADR-0021: Herdr as an optional agent runtime Practice
-- ADR-0022: mise as default project-local toolchain/bootstrap Practice
-- ADR-0023: Infisical-first application secret management
-- ADR-0024: Rust/Cargo worktree build-output isolation and bounded cache reuse
-- ADR-0025: adaptive agent-driven orchestration with Herdr
-- ADR-0026: cf-first Cloudflare CLI with explicit Wrangler compatibility fallback
-- ADR-0027: autonomous ticket landing / Issue close / branch cleanup / guarded release merge boundary
-- ADR-0035: dedicated non-authoring Supervisor capability boundary; prompt / hookをOS・remote APIの隔離証明にしない
+- [ADR-0003](docs/adr/ADR-0003.md): isolated multi-agent execution
+- [ADR-0004](docs/adr/ADR-0004.md): release-version sprint / GitHub delivery / cross-platform runtime
+- [ADR-0005](docs/adr/ADR-0005.md): adaptive stack-aware quality gate compilation
+- [ADR-0006](docs/adr/ADR-0006.md): engineering decision hierarchy / verification taxonomy / security maintenance / onboarding
+- [ADR-0007](docs/adr/ADR-0007.md): durable interruption recovery / execution fencing / side-effect reconciliation
+- [ADR-0008](docs/adr/ADR-0008.md): weekly sprint cadence / dependency-aware stacked PR / durable PR state lifecycle
+- [ADR-0009](docs/adr/ADR-0009.md): cost-aware GitHub Actions without weakening quality gates
+- [ADR-0010](docs/adr/ADR-0010.md): evidence-based agent delivery forecasting / capacity estimation
+- [ADR-0011](docs/adr/ADR-0011.md): agent policy as evaluated executable contract (execution profile / cold review / context budget)
+- [ADR-0012](docs/adr/ADR-0012.md): release merge authorization boundary（ADR-0027によりticket PRへの一律適用はsuperseded）
+- [ADR-0013](docs/adr/ADR-0013.md): Worktrunk as default WSL/Linux worktree operations layer (branch base / port allocation contract)
+- [ADR-0014](docs/adr/ADR-0014.md): historical optional Linear control-plane decision (ADR-0016でsuperseded)
+- [ADR-0015](docs/adr/ADR-0015.md): active source security audit / advisory maintenance separation
+- [ADR-0016](docs/adr/ADR-0016.md): current release-driven profileのLinear / version intent / main protection / Worktrunk defaults
+- [ADR-0017](docs/adr/ADR-0017.md): Constitution / Operating Model / Practice / Skill hierarchy、refinement、policy decay、formal model
+- [ADR-0018](docs/adr/ADR-0018.md): merge-commit-only pull request landing
+- [ADR-0019](docs/adr/ADR-0019.md): logical Worker / Supervisor roles and tiered execution attempts
+- [ADR-0020](docs/adr/ADR-0020.md): verification executors and worktree-independent native validation
+- [ADR-0021](docs/adr/ADR-0021.md): Herdr as an optional agent runtime Practice
+- [ADR-0022](docs/adr/ADR-0022.md): mise as default project-local toolchain/bootstrap Practice
+- [ADR-0023](docs/adr/ADR-0023.md): Infisical-first application secret management
+- [ADR-0024](docs/adr/ADR-0024.md): Rust/Cargo worktree build-output isolation and bounded cache reuse
+- [ADR-0025](docs/adr/ADR-0025.md): adaptive agent-driven orchestration with Herdr
+- [ADR-0026](docs/adr/ADR-0026.md): cf-first Cloudflare CLI with explicit Wrangler compatibility fallback
+- [ADR-0027](docs/adr/ADR-0027.md): autonomous ticket landing / Issue close / branch cleanup / guarded release merge boundary
+- [ADR-0035](docs/adr/ADR-0035.md): dedicated non-authoring Supervisor capability boundary; prompt / hookをOS・remote APIの隔離証明にしない
 
 これらのcanonical decisionを変更する場合はnew ADRまたは明示的revisionを追加してください。
 ADR-0008はADR-0004のticket PR base / sprint cadence / PR state lifecycleを拡張・revisionします。
@@ -347,7 +347,7 @@ documented commandsは可能な限りfresh sandbox/CIで検証します。
 - [`skills/idea-discovery/SKILL.md`](./skills/idea-discovery/SKILL.md)
 - [`skills/orca-frontend/SKILL.md`](./skills/orca-frontend/SKILL.md)
 
-[`catalog/candidates.tsv`](./catalog/candidates.tsv) は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、`candidates.tsv` にも記録を足してください（`skill-catalog-contract.sh` が検査します）。
+[`catalog/candidates.tsv`](./catalog/candidates.tsv) は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、[`candidates.tsv`](catalog/candidates.tsv) にも記録を足してください（`skill-catalog-contract.sh` が検査します）。
 
 通常taskでは必要なSkillだけをcontextへ入れます。
 
