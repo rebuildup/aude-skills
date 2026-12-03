@@ -91,7 +91,7 @@
       ],
       [
         "PROMPT.ja.md",
-        "導入済みの `debug-execution` へ短いpointerを置く"
+        "導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md) へ短いpointerを置く"
       ]
     ],
     "routes": [
@@ -123,7 +123,7 @@
       [
         "PROMPT.ja.md",
         "GUIを伴い得るデバッグ・動作確認",
-        "導入済みの `debug-execution`",
+        "導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md)",
         "実行経路を選ぶ場面だけ発火"
       ]
     ],
@@ -136,13 +136,13 @@
       ],
       [
         "skills/sandbox-runtime/SKILL.md",
-        "\\]\\([^)\\n]*debug-execution/",
+        "\\]\\((?!https?://)[^)\\n]*debug-execution/",
         "m",
         "Optional debug-execution dependency must not be a relative link"
       ],
       [
         "skills/quality-gate/references/verification-stage-placement.md",
-        "\\]\\([^)\\n]*debug-execution/",
+        "\\]\\((?!https?://)[^)\\n]*debug-execution/",
         "m",
         "Optional debug-execution dependency must not be a relative link"
       ],
@@ -706,7 +706,7 @@
       ],
       [
         "PROMPT.ja.md",
-        "実fileが存在する `design-discipline` を配置・実装の前に読む"
+        "実fileが存在する [`design-discipline`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/design-discipline/SKILL.md) を配置・実装の前に読む"
       ],
       [
         "PROMPT.ja.md",

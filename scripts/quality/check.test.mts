@@ -46,7 +46,7 @@ test("broken local Markdown references fail while URLs and anchors are not local
   project(
     {
       "README.md":
-        "[missing](skills/missing/SKILL.md) [web](https://example.com) [here](#here)",
+        "[missing](skills/missing/SKILL.md) [web](https://example.com) [here](#here)\n\n# Here",
     },
     (root) =>
       assert.deepEqual(
@@ -177,4 +177,23 @@ test("JSX text is not a suppression comment, but JSX expression comments are", (
     (root) =>
       assert.ok(inspect(root).some((x) => x.code === "ANALYSIS_SUPPRESSION")),
   );
+});
+
+
+test("standard skill references reject bare routing, nonportable links, wrong targets and missing anchors", () => {
+  project({
+    "skills/owner/SKILL.md": "---\nname: owner\n---\nUse \x60peer-skill\x60 for guidance. [peer-skill](../peer-skill/SKILL.md) [peer-skill](references/guide.md) [guide](references/guide.md#missing)",
+    "skills/owner/references/guide.md": "# Guide",
+    "skills/peer-skill/SKILL.md": "---\nname: peer-skill\n---\n# Peer",
+  }, (root) => {
+    const codes = inspect(root).map((x) => x.code);
+    for (const code of ["UNLINKED_SKILL_REFERENCE", "NONPORTABLE_SKILL_REFERENCE", "WRONG_SKILL_REFERENCE", "MISSING_REFERENCE_ANCHOR"]) assert.ok(codes.includes(code), code);
+  });
+});
+test("standard references preserve packaged links, canonical targets, frontmatter and literal commands", () => {
+  project({
+    "skills/owner/SKILL.md": "---\nname: owner\ndescription: peer-skill\n---\n[peer-skill](https://github.com/rebuildup/aude-skills/blob/main/skills/peer-skill/SKILL.md) [guide][ref]\n\n[ref]: references/guide.md#guide\n\n\x60\x60\x60sh\nbunx skills add --skill peer-skill\n\x60\x60\x60",
+    "skills/owner/references/guide.md": "# Guide",
+    "skills/peer-skill/SKILL.md": "---\nname: peer-skill\n---\n# Peer",
+  }, (root) => assert.deepEqual(inspect(root), []));
 });

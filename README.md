@@ -13,7 +13,7 @@
 - [`organization/`](./organization/) — Operating Modelとcurrent profile
 - [`formal/`](./formal/) — Constitutionのabstract state-transition model
 - [`skills/`](./skills/) — context-dependent judgment / playbook
-- [`catalog/`](./catalog/) — 能力の一覧と、外部を含むSkill候補の評価記録。導入するSkillの選定に使う（`skill-selection`）
+- [`catalog/`](./catalog/) — 能力の一覧と、外部を含むSkill候補の評価記録。導入するSkillの選定に使う（[`skill-selection`](./skills/skill-selection/SKILL.md)）
 - [`docs/adr/`](./docs/adr/) — long-lived decision history
 
 現在の標準は [release-driven solo development profile](./organization/profiles/release-driven-solo.md) です。GitHub / Linear / release branch / Worktrunk / mise等の既存workflowはここで維持されます。
@@ -79,9 +79,9 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
 既にSkillが導入済みでも、それだけで「更新不要」と判断しません。明示的にversionをpin/freezeしていない限り、配布元のcurrent revision/contentとの差分を確認し、変更があればproject-local customizationを保持しながらreconcile/updateします。配布元やrevisionを確認できない場合も、agentが独断で据え置き扱いにはしません。
 
 > [!IMPORTANT]
-> `bunx skills add` / `npx skills add` が導入するのは `skills/` 配下の Agent Skills です。ルートの `PROMPT.ja.md` は初期化用の prompt であり、Skills CLI によって自動実行・適用されるものではありません。
+> `bunx skills add` / `npx skills add` が導入するのは `skills/` 配下の Agent Skills です。ルートの [`PROMPT.ja.md`](./PROMPT.ja.md) は初期化用の prompt であり、Skills CLI によって自動実行・適用されるものではありません。
 >
-> 新規 project の初期構築には `PROMPT.ja.md` を使用し、その後の日常運用で必要な Skill を `bunx skills` または `npx skills` から導入する、という役割分担を想定しています。
+> 新規 project の初期構築には [`PROMPT.ja.md`](./PROMPT.ja.md) を使用し、その後の日常運用で必要な Skill を `bunx skills` または `npx skills` から導入する、という役割分担を想定しています。
 
 ### Adaptive test scheduling
 
@@ -89,7 +89,7 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
 
 ## システム品質の検証
 
-`system-quality` は要求保存・全体構成の比較・既知アンチケース排除を結び付けます。ShellCheckが利用できる環境で、`bun run quality:structure` は自前fileの分類、設定構文、ShellCheck、TypeScript適用範囲・抑制、Markdown参照を検査します。`bun run quality:challenge` は実repoのコピーへ違反と正当変更を混入して検査の応答を確認します。`bun run test:system-quality` はexecutorと改善比較の回帰を実行します。
+[`system-quality`](./skills/system-quality/SKILL.md) は要求保存・全体構成の比較・既知アンチケース排除を結び付けます。ShellCheckが利用できる環境で、`bun run quality:structure` は自前fileの分類、設定構文、ShellCheck、TypeScript適用範囲・抑制、Markdown参照を検査します。`bun run quality:challenge` は実repoのコピーへ違反と正当変更を混入して検査の応答を確認します。`bun run test:system-quality` はexecutorと改善比較の回帰を実行します。
 
 `Trusted quality contract` workflowは信頼済みrevisionと候補SHAの契約変更を比較します。受理側でそのrevisionとstatusを強制する設定は別途必要です。これらの検査は意味上の完全性や最適性の証明ではありません。
 
@@ -182,7 +182,7 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
 - [`ADR-0027`](./docs/adr/ADR-0027.md) — autonomous ticket landing、Issue close、branch cleanup、guarded release merge boundary。
 - [`ADR-0028`](./docs/adr/ADR-0028.md) — 初期化promptをroutingに縮約し、英語版を廃止。
 - [`ADR-0029`](./docs/adr/ADR-0029.md) — 能力の一覧と候補記録による、再現可能なSkill選定。
-- [`ADR-0030`](./docs/adr/ADR-0030.md) — writing-disciplineをwriting-skillsへ一本化し、導入した複製をhashで検査する。
+- [`ADR-0030`](./docs/adr/ADR-0030.md) — [writing-discipline](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)をwriting-skillsへ一本化し、導入した複製をhashで検査する。
 - [`ADR-0031`](./docs/adr/ADR-0031.md) — worktree lifecycleをfrontendから独立させ、Orcaを任意のfrontendとして併用する。
 - [`ADR-0013`](./docs/adr/ADR-0013.md) — WSL/Linux の worktree 運用を Worktrunk へ集約する default layer 採用。
 - [`ADR-0014`](./docs/adr/ADR-0014.md) — GitHub execution state を canonical としたまま Linear を optional release control plane として導入する境界。
@@ -204,35 +204,35 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
 
 ## Agent Skills
 
-通常 task では必要な Skill だけを読み込みます。ただし、README / documentation / ADR / Issue / Pull Request / commit message / code comment / review comment / release note等のpersistent reader-facing proseを作成・更新する場合、`writing-discipline` はpre-writeの必須routingとして扱います。
+通常 task では必要な Skill だけを読み込みます。ただし、README / documentation / ADR / Issue / Pull Request / commit message / code comment / review comment / release note等のpersistent reader-facing proseを作成・更新する場合、[`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) はpre-writeの必須routingとして扱います。
 
-- `parallel-orchestration` — Worker / Supervisor role、attempt-class routing、subagent 分解・snapshot/result・stack-ready dependency 統合
-- `sandbox-runtime` — isolated runtime と cross-platform portability
-- `github-delivery` — Issues / weekly planning + adaptive release batching / stacked PR / PR state lifecycle。release planning / health / portfolio control planeはLinearに統一
-- `herdr-runtime` — Herdrをoptional Supervisor/session Practiceとして使う時のagent lifecycle mapping / agent-driven fan-out / recovery boundary
-- `supervisor-boundary` — dedicated Supervisorの直接実装を防ぐ権限契約。`templates/supervisor-boundary/` にClaude Code用deny-by-default参考hookを用意（OS/credential/Broker境界の実機検証は別途必須）
+- [`parallel-orchestration`](./skills/parallel-orchestration/SKILL.md) — Worker / Supervisor role、attempt-class routing、subagent 分解・snapshot/result・stack-ready dependency 統合
+- [`sandbox-runtime`](./skills/sandbox-runtime/SKILL.md) — isolated runtime と cross-platform portability
+- [`github-delivery`](./skills/github-delivery/SKILL.md) — Issues / weekly planning + adaptive release batching / stacked PR / PR state lifecycle。release planning / health / portfolio control planeはLinearに統一
+- [`herdr-runtime`](./skills/herdr-runtime/SKILL.md) — Herdrをoptional Supervisor/session Practiceとして使う時のagent lifecycle mapping / agent-driven fan-out / recovery boundary
+- [`supervisor-boundary`](./skills/supervisor-boundary/SKILL.md) — dedicated Supervisorの直接実装を防ぐ権限契約。`templates/supervisor-boundary/` にClaude Code用deny-by-default参考hookを用意（OS/credential/Broker境界の実機検証は別途必須）
 - `templates/agent-routing/` — role別のtop-level委譲先をHerdr + dotfilesの統一`agent` launcherへ固定する参照CLI。run/evalは環境別に検証が必要
-- `agent-delivery-estimation` — Work Unit / dependency / observed throughput / human・CI・usage constraints による中長期delivery forecast
-- `system-quality` — 要求保存、全体再構成、既知アンチケース排除、改善関係と保証の分離。実成果物challengeを同梱
-- `quality-gate` — stack-aware quality profile、current-SHA revalidation、verification taxonomy、GitHub Actions resource efficiency
-- `engineering-decisions` — project 内の判断優先順位と escalation policy
-- `security-audit` — source codeの未知脆弱性をcoverage-ledに探索し、fresh verifierで反証してstructured findingへ確定
-- `security-maintenance` — framework/runtime 脆弱性の intake / triage / remediation と confirmed finding のproject priority化
-- `onboarding` — fresh contributor 向け documentation 設計
-- `agent-recovery` — session/sandbox/context 中断からの durable recovery
-- `correctness-assurance` — 正しい答えを作る前提 / 不変条件・事前/事後条件の抽出 / 型・静的解析・runtime assertion・テスト・property/differential testing・formal verification・reviewからの最小十分な保証手段設計
-- `code-naming` — シンボル・ファイル・ディレクトリの命名を参照箇所、意味の区別、冗長性、規約、互換性から判断
-- `policy-evaluation` — execution profile / cold review / deterministic vs latent eval / context-budget model / policy regression guard
-- `design-refinement` — 実装前 evidence-first design / unknown 分解 / scope-risk 調整 / trade-off documentation
-- `writing-discipline` — reader-oriented writing。正本は [rebuildup/writing-skills](https://github.com/rebuildup/writing-skills) で、このrepositoryは `.claude/skills/` にlock付きで導入している
-- `interaction-discipline` — agent ownership / blocker presentation / one-question escalation / tangent defer / persistent prose routing
-- `linear-release-control` — Linear を標準 release planning / health / portfolio control plane として使う契約
-- `worktree-workflow` — Worktrunk を WSL/Linux の標準 worktree 操作 layer として使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle
-- `idea-discovery` — 既存の延長ではない発想を求められた時に、候補の順位づけではなく一つの考えを使って生まれる問いと成果で進め、後付けの正当化と区別する（仮説段階）
-- `orca-frontend` — Orcaを任意のworktree / agent terminal frontendとして併用し、lifecycle・作業の正本・orchestration stateをOrcaに依存させない
-- `skill-selection` — 能力ごとに担当Skillを1つ決め、外部Skillを個別に導入して `skills-lock.json` と採否を記録する
+- [`agent-delivery-estimation`](./skills/agent-delivery-estimation/SKILL.md) — Work Unit / dependency / observed throughput / human・CI・usage constraints による中長期delivery forecast
+- [`system-quality`](./skills/system-quality/SKILL.md) — 要求保存、全体再構成、既知アンチケース排除、改善関係と保証の分離。実成果物challengeを同梱
+- [`quality-gate`](./skills/quality-gate/SKILL.md) — stack-aware quality profile、current-SHA revalidation、verification taxonomy、GitHub Actions resource efficiency
+- [`engineering-decisions`](./skills/engineering-decisions/SKILL.md) — project 内の判断優先順位と escalation policy
+- [`security-audit`](./skills/security-audit/SKILL.md) — source codeの未知脆弱性をcoverage-ledに探索し、fresh verifierで反証してstructured findingへ確定
+- [`security-maintenance`](./skills/security-maintenance/SKILL.md) — framework/runtime 脆弱性の intake / triage / remediation と confirmed finding のproject priority化
+- [`onboarding`](./skills/onboarding/SKILL.md) — fresh contributor 向け documentation 設計
+- [`agent-recovery`](./skills/agent-recovery/SKILL.md) — session/sandbox/context 中断からの durable recovery
+- [`correctness-assurance`](./skills/correctness-assurance/SKILL.md) — 正しい答えを作る前提 / 不変条件・事前/事後条件の抽出 / 型・静的解析・runtime assertion・テスト・property/differential testing・formal verification・reviewからの最小十分な保証手段設計
+- [`code-naming`](./skills/code-naming/SKILL.md) — シンボル・ファイル・ディレクトリの命名を参照箇所、意味の区別、冗長性、規約、互換性から判断
+- [`policy-evaluation`](./skills/policy-evaluation/SKILL.md) — execution profile / cold review / deterministic vs latent eval / context-budget model / policy regression guard
+- [`design-refinement`](./skills/design-refinement/SKILL.md) — 実装前 evidence-first design / unknown 分解 / scope-risk 調整 / trade-off documentation
+- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) — reader-oriented writing。正本は [rebuildup/writing-skills](https://github.com/rebuildup/writing-skills) で、このrepositoryは `.claude/skills/` にlock付きで導入している
+- [`interaction-discipline`](./skills/interaction-discipline/SKILL.md) — agent ownership / blocker presentation / one-question escalation / tangent defer / persistent prose routing
+- [`linear-release-control`](./skills/linear-release-control/SKILL.md) — Linear を標準 release planning / health / portfolio control plane として使う契約
+- [`worktree-workflow`](./skills/worktree-workflow/SKILL.md) — Worktrunk を WSL/Linux の標準 worktree 操作 layer として使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle
+- [`idea-discovery`](./skills/idea-discovery/SKILL.md) — 既存の延長ではない発想を求められた時に、候補の順位づけではなく一つの考えを使って生まれる問いと成果で進め、後付けの正当化と区別する（仮説段階）
+- [`orca-frontend`](./skills/orca-frontend/SKILL.md) — Orcaを任意のworktree / agent terminal frontendとして併用し、lifecycle・作業の正本・orchestration stateをOrcaに依存させない
+- [`skill-selection`](./skills/skill-selection/SKILL.md) — 能力ごとに担当Skillを1つ決め、外部Skillを個別に導入して `skills-lock.json` と採否を記録する
 
-Lean 4の証明作成・修正には、[公式 `leanprover/skills`](https://github.com/leanprover/skills) の `lean-proof` を優先候補とします。Mathlib本体をビルドする場合に限り `mathlib-build` も候補になります。対象projectの `skill-selection` で必要性を判定して個別導入し、上流Skillをこのrepositoryに複製・再実装しません。
+Lean 4の証明作成・修正には、[公式 `leanprover/skills`](https://github.com/leanprover/skills) の [`lean-proof`](https://github.com/leanprover/skills/blob/7d3da028/skills/lean-proof/SKILL.md) を優先候補とします。Mathlib本体をビルドする場合に限り [`mathlib-build`](https://github.com/leanprover/skills/blob/7d3da028/skills/mathlib-build/SKILL.md) も候補になります。対象projectの [`skill-selection`](./skills/skill-selection/SKILL.md) で必要性を判定して個別導入し、上流Skillをこのrepositoryに複製・再実装しません。
 
 ## Core principle
 
