@@ -233,9 +233,12 @@ debug = false
 [profile.debugging]
 inherits = "dev"
 debug = true
+
+[profile.debugging.package."*"]
+debug = true
 ```
 
-通常devではworkspace memberをbacktraceに必要なline infoへ抑え、dependency debug infoを生成しない。full debugger sessionは`--profile debugging`へopt-inする。
+通常devではworkspace memberをbacktraceに必要なline infoへ抑え、dependency debug infoを生成しない。`debugging`は`dev`を`inherits`するため`package."*".debug = false`も引き継がれる。escape hatchで依存先のdebug infoも必要なら`[profile.debugging.package."*"] debug = true`を必ず併記する(res#148での実例: target 356→208MiB、cold build 14.6s→8.3s)。full debugger sessionは`--profile debugging`へopt-inする。
 
 dependency default featureやlibrary feature surfaceはpublic behaviorへ影響し得るため、disk optimizationだけを理由に一括変更しない。
 
