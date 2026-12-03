@@ -1,6 +1,6 @@
 # Visual/native review handoff — decision-ready evidence
 
-This reference refines the existing `quality-gate` Skill for **user-visible UI, interaction and native-app changes**. It does not add a universal gate to mechanical or nonvisual changes. Project-local quality profile and applicable design/spec remain the authority for what must be verified.
+This reference refines the existing [`quality-gate`](../SKILL.md) Skill for **user-visible UI, interaction and native-app changes**. It does not add a universal gate to mechanical or nonvisual changes. Project-local quality profile and applicable design/spec remain the authority for what must be verified.
 
 ## Desired outcome
 

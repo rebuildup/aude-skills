@@ -1,6 +1,6 @@
 # Adaptive release batching — release candidate review
 
-このreferenceは `github-delivery` の週次planningとrelease candidate selectionの実行手順。閾値とbudgetはプロジェクト固有であり、一般化した固定値を埋め込まない。ADR-0032に従う。
+このreferenceは [`github-delivery`](../SKILL.md) の週次planningとrelease candidate selectionの実行手順。閾値とbudgetはプロジェクト固有であり、一般化した固定値を埋め込まない。[ADR-0032](https://github.com/rebuildup/aude-skills/blob/main/docs/adr/ADR-0032.md)に従う。
 
 ## 1. Reviewの入口
 

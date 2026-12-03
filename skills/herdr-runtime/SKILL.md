@@ -112,7 +112,7 @@ Supervisor loop:
 
 official Herdr Agent Skillはcommand adapterとして利用できるが、aude-skillsのattempt / ownership / evidence / admission semanticsを置換しない。導入する場合はproject-local Skill policyに従うか、`herdr --skill` 等のinstalled releaseに対応したsourceを利用し、global installationをproject correctnessの前提にしない。
 
-remote配置は[execution placement](../../organization/execution-placement.md)に従う。失敗時の別host/localへの無断移動とmutable attemptの二重実行は禁止する。
+remote配置は[execution placement](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-placement.md)に従う。失敗時の別host/localへの無断移動とmutable attemptの二重実行は禁止する。
 
 ## Spawn flow
 
