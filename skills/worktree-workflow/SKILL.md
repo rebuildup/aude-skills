@@ -210,11 +210,7 @@ Cargo global cache auto-GCはregistry/git等のglobal cache用であり、curren
 
 ### Environment-provided retention
 
-実行環境が、開発 checkout の再生成可能なビルド成果物(`target/`・`node_modules/`等)を定期的に回収する保守機構と、デバイス別の容量予算を提供する場合がある(例: スケジューラやLaunchAgentで動くhygiene script)。この場合:
-
-- 予算超過のWARN・通知は「活動中の成果物を消してよい」根拠ではない。保守機構は非活動期間を条件に動くため、活動中のworktreeの`target/`を手動で全削除しない
-- 保守機構の対象外にある成果物の整理は`resource-efficiency`の判断手順に従う
-- worktree削除時の成果物解放はworktree管理機構(`wt remove`等)に従い、保守機構との二重削除を前提にしない
+環境が成果物の定期 hygiene・容量予算を提供する場合の判断は `resource-efficiency` の build-artifacts reference に従う。
 
 ### Reduce what gets built
 
