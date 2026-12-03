@@ -32,7 +32,7 @@ merge前に:
 3. semantic changeならADR/revision referenceを示す
 4. intentional removalならreason / impactを示す
 5. location/revision/removal recordのないruleをblockerとして扱う
-6. `PROMPT.ja.md` が正本のruleを複製せずroutingしていることを確認する
+6. [`PROMPT.ja.md`](../PROMPT.ja.md) が正本のruleを複製せずroutingしていることを確認する
 7. README / CONTRIBUTING / Skills / ADR / policy overviewとの矛盾を確認する
 8. generated root contractやinitialization completion条件からdetailへのdiscovery pathを確認する
 
@@ -62,25 +62,25 @@ wording、section number、file pathを固定する必要はない。
 
 2026-09-09 auditで復元したdetailは主に次へprogressive disclosureした。
 
-- `skills/engineering-decisions/SKILL.md`
+- [`skills/engineering-decisions/SKILL.md`](../skills/engineering-decisions/SKILL.md)
   - naming / responsibility / directory width
   - design-first detailed lifecycle
   - ADR lifecycle
   - early-stage compatibility boundary
   - dependency/tool/license adoption decision
   - mode / permission / trust boundary
-- `skills/quality-gate/SKILL.md`
+- [`skills/quality-gate/SKILL.md`](../skills/quality-gate/SKILL.md)
   - dependency/static-analysis goals
   - UI information architecture
   - rendered UI verification
   - build/container/deliverable verification
-- `skills/onboarding/SKILL.md`
+- [`skills/onboarding/SKILL.md`](../skills/onboarding/SKILL.md)
   - `.tmp/` temporary artifact contract
   - `.reference/` external reference contract
   - dotenv / `.gitignore` hygiene
   - fresh-clone audit
   - initialization completion report
-- `skills/github-delivery/SKILL.md`
+- [`skills/github-delivery/SKILL.md`](../skills/github-delivery/SKILL.md)
   - tag-triggered release version/SHA consistency
 
 このmappingを変更する場合も同じintegrity gateを適用する。

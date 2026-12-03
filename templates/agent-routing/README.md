@@ -18,7 +18,7 @@ Claude Code でnative delegationを停止したい場合は、`materialize.mts -
 
 ## Role/function とレイアウト
 
-論理的なactor role (Supervisor/Worker/Reviewer) と execution function (implement/refactor/review/verify/recover/reconcile/cleanup) は別です。前者の所有権・結果採用ルールは `organization/execution-roles.md`、機能間の衝突条件は `organization/execution-functions.md` を参照します。Herdrタブは表示用であり権限を与えません。role routeに任意の `function` を記述できます。例: `"function": "refactor"`。未知のfunctionはfail-closedです。
+論理的なactor role (Supervisor/Worker/Reviewer) と execution function (implement/refactor/review/verify/recover/reconcile/cleanup) は別です。前者の所有権・結果採用ルールは [`organization/execution-roles.md`](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-roles.md)、機能間の衝突条件は [`organization/execution-functions.md`](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-functions.md) を参照します。Herdrタブは表示用であり権限を与えません。role routeに任意の `function` を記述できます。例: `"function": "refactor"`。未知のfunctionはfail-closedです。
 
 `layout` は `workspaceLabel` (短い表示名)、`preferredPanesPerTab` (既定4、最大6)、`maxTabsPerLane` (既定2)、`overflow` (`queue` / 明示的な `new-tab`) および表示専用 `functionTabs` を持ちます。既定は `Ctrl`・`Work`・`Device` を共有し、Review/Testを独立させる場合だけ `functionTabs` で変更します。
 

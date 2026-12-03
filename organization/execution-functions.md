@@ -8,8 +8,8 @@ This document refines [execution roles](execution-roles.md) and does not redefin
 | --- | --- | --- |
 | Actor role | Coordinator, Supervisor, Worker, Reviewer: who is responsible and has authority | execution-roles / ADR-0019 |
 | Execution function | what an attempt does: implement, refactor, review, verify, recover, reconcile, cleanup, etc. | the task's objective, acceptance and applicable Skills |
-| Attempt class | observational / mutable / durable: isolation, identity, fencing, checkpoint obligations | execution-roles / parallel-orchestration / agent-recovery |
-| Presentation | human-facing Herdr workspace/tab/pane, label and capacity | herdr-runtime layout adapter |
+| Attempt class | observational / mutable / durable: isolation, identity, fencing, checkpoint obligations | execution-roles / [parallel-orchestration](../skills/parallel-orchestration/SKILL.md) / [agent-recovery](../skills/agent-recovery/SKILL.md) |
+| Presentation | human-facing Herdr workspace/tab/pane, label and capacity | [herdr-runtime](../skills/herdr-runtime/SKILL.md) layout adapter |
 
 A Worker may perform refactoring or verification; a Reviewer is a specialized Worker. Recovery is a cross-cutting operation, not a permanent agent process or an unconditional permission to kill another attempt. Device is a host/tool resource, not an actor role. A tab is **never** evidence of task/attempt completion, authorization or ownership.
 

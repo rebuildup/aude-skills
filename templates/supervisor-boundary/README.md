@@ -41,4 +41,4 @@ In the existing Herdr+dotfiles flow, `dispatch.mts` is normally invoked through 
 5. Confirm negative attacks (Edit/Write/Bash, alternate CLI, direct GitHub API, compromised hook/settings, broad MCP tool) and positive delegated execution **on the actual host**.
 6. Track verification evidence by host/harness version; without evidence, status remains `blocked` or `unverified`, never `enforced`.
 
-See `skills/supervisor-boundary/SKILL.md`, `organization/execution-roles.md` and ADR-0035. The hook is defense in depth; do not claim that a local deny result proves prevention of cross-process or remote writes.
+See [`skills/supervisor-boundary/SKILL.md`](https://github.com/rebuildup/aude-skills/blob/main/skills/supervisor-boundary/SKILL.md), [`organization/execution-roles.md`](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-roles.md) and ADR-0035. The hook is defense in depth; do not claim that a local deny result proves prevention of cross-process or remote writes.

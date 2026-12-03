@@ -6,7 +6,7 @@ Re-evaluate it when Codex models, pricing, availability, subagent behavior, mode
 
 These are project-defined logical roles, not official job assignments made by OpenAI.
 
-For logical Worker / Supervisor roles and execution-attempt classes, treat `organization/execution-roles.md` and ADR-0019 as canonical. For execution isolation, snapshot/result semantics, and Git integration, treat `ADR-0003` and the project-local parallel-orchestration Skill as canonical. Model names are not the roles themselves.
+For logical Worker / Supervisor roles and execution-attempt classes, treat [`organization/execution-roles.md`](../../organization/execution-roles.md) and ADR-0019 as canonical. For execution isolation, snapshot/result semantics, and Git integration, treat `ADR-0003` and the project-local [parallel-orchestration](../../skills/parallel-orchestration/SKILL.md) Skill as canonical. Model names are not the roles themselves.
 
 ## Sol — coordinator / supervisor role
 
@@ -32,7 +32,7 @@ Important:
 - never re-resolve a mutable branch/ref name during integration; use the recorded immutable identity and reject ref movement.
 - do not place multiple implementation agents into one shared mutable working tree.
 
-Do not concentrate large amounts of mechanical implementation in Sol itself. When the dedicated non-authoring Supervisor execution profile is selected, Sol must not edit source at any task size; delegate implementation to a separate Worker, with this boundary enforced by execution capabilities rather than prompts (ADR-0035 / `supervisor-boundary`).
+Do not concentrate large amounts of mechanical implementation in Sol itself. When the dedicated non-authoring Supervisor execution profile is selected, Sol must not edit source at any task size; delegate implementation to a separate Worker, with this boundary enforced by execution capabilities rather than prompts (ADR-0035 / [`supervisor-boundary`](../../skills/supervisor-boundary/SKILL.md)).
 
 ## Terra — independent reviewer role
 
