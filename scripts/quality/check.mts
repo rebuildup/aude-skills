@@ -342,17 +342,7 @@ export function inspect(root: string): Finding[] {
     }
   }
   for (const path of files.filter((path) => path.endsWith(".md"))) {
-    if (
-      relative(root, path).replaceAll("\\", "/") ===
-      "scripts/skill-install/fixtures/negative-missing-reference/.agents/skills/engineering-decisions/SKILL.md"
-    )
-      continue;
-    if (
-      basename(path) === "SKILL.md" &&
-      !relative(root, path)
-        .replaceAll("\\", "/")
-        .startsWith("scripts/skill-install/fixtures/")
-    ) {
+    if (basename(path) === "SKILL.md") {
       const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(
         readFileSync(path, "utf8"),
       );

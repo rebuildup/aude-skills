@@ -1,130 +1,99 @@
 #!/usr/bin/env bash
-# Control runner for the Skills CLI materialization eval.
-#
-# The grader is a script, so its controls are fixture trees rather than
-# answer files: each fixture is a materialized project that must be accepted
-# or rejected for a specific, named reason. A grader that cannot reject the
-# negative and regression fixtures is not trustworthy as quality evidence,
-# which is the same rule CONTRIBUTING states for latent graders.
-#
-#   bash controls.sh
-#
-# Exits non-zero if any control does not get the expected verdict.
-set -uo pipefail
-
+# Exercise the installer verifier using isolated, minimal mutations of one valid tree.
+set -euo pipefail
 D=$(cd "$(dirname "$0")" && pwd)
-RC=0
-
-expect() {
-  label=$1
-  fixture=$2
-  expected=$3
-
-  out=$(bash "$D/verify.sh" --check "$fixture" 2>&1)
-  rc=$?
-  got=$(printf '%s\n' "$out" | tail -n 1)
-
-  verdict_ok() {
-    case "$got" in
-      PASS|FAIL|FAIL\ *) return 0 ;;
-      *) return 1 ;;
-    esac
-  }
-
-  if [ "$expected" = "PASS" ]; then
-    if [ "$rc" -eq 0 ] && [ "$got" = "PASS" ]; then
-      printf '  ok   %-46s -> %s\n' "$label" "$got"
-    else
-      printf '  FAIL %-46s -> rc=%s last=%s (wanted PASS)\n' "$label" "$rc" "$got"
-      printf '%s\n' "$out" | sed 's/^/         /'
-      RC=1
-    fi
-  else
-    if [ "$rc" -ne 0 ] && verdict_ok && [ "$got" != "PASS" ]; then
-      printf '  ok   %-46s -> %s\n' "$label" "${got:0:70}"
-    else
-      printf '  FAIL %-46s -> rc=%s last=%s (wanted FAIL with FAIL marker)\n' "$label" "$rc" "$got"
-      printf '%s\n' "$out" | sed 's/^/         /'
-      RC=1
-    fi
-  fi
-}
-
-# positive: a well-formed materialization.
-root=$(cd "$D/../.." && pwd)
+root=$(cd "$D/../.." && pwd -P)
 [ ! -L "$root/.tmp" ] || exit 1
 mkdir -p "$root/.tmp"
-tmp=$(mktemp -d "$root/.tmp/skill-install-test.XXXXXX") || exit 1
+tmp=$(mktemp -d "$root/.tmp/skill-install-test.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
-mkdir -p "$tmp/positive"
-cp -R "$D/fixtures/positive/." "$tmp/positive/"
-mkdir -p "$tmp/positive/.claude/skills" "$tmp/positive/.codex/skills"
-expect "positive: valid project-local materialization" "$tmp/positive" PASS
 
-# Whitespace and home-local paths are both valid consumer locations.
-cp -R "$tmp/positive" "$tmp/My Projects"
-expect "positive: project path contains spaces" "$tmp/My Projects" PASS
+name=engineering-decisions
+skill=".agents/skills/$name"
+base="$tmp/valid"
+mkdir -p "$base/$skill/references" "$base/.claude/skills" "$base/.codex/skills"
+cat > "$base/$skill/SKILL.md" <<'SKILL'
+---
+name: engineering-decisions
+description: Resolve engineering decisions.
+---
+
+See [counters](references/counters.md).
+SKILL
+printf '# Counters\n' > "$base/$skill/references/counters.md"
+printf 'Project Skills\n%s    %s\n' "$name" "$skill" > "$base/list-output.txt"
+printf '.claude/skills/\n.codex/skills/\n' > "$base/.gitignore"
+cat > "$base/skills-lock.json" <<'LOCK'
+{"version":1,"skills":{"engineering-decisions":{"source":"rebuildup/aude-skills","skillPath":"skills/engineering-decisions/SKILL.md","computedHash":"abc123"}}}
+LOCK
+
+expect() {
+  local dir=$1 diagnostic=${2:-} output rc=0
+  output=$(bash "$D/verify.sh" --check "$dir" 2>&1) || rc=$?
+  if [ -z "$diagnostic" ]; then
+    if [ "$rc" -ne 0 ] || [ "$(printf '%s\n' "$output" | tail -n 1)" != PASS ]; then
+      printf '%s\n' "$output" >&2
+      return 1
+    fi
+  elif [ "$rc" -eq 0 ] || ! printf '%s\n' "$output" | grep -Fq -- "$diagnostic"; then
+    printf 'Expected %s to fail with %s; rc=%s\n%s\n' "$dir" "$diagnostic" "$rc" "$output" >&2
+    return 1
+  fi
+  printf 'PASS %s\n' "$(basename "$dir")"
+}
+
+copy() { cp -R "$base" "$tmp/$1"; }
+expect "$base"
+copy 'My Projects'
+expect "$tmp/My Projects"
 mkdir -p "$tmp/home"
-cp -R "$tmp/positive" "$tmp/home/project"
-if HOME="$tmp/home" bash "$D/verify.sh" --check "$tmp/home/project" > "$tmp/home-check.txt" 2>&1 && [ "$(tail -n 1 "$tmp/home-check.txt")" = "PASS" ]; then
-  echo "  ok   positive: project under home directory"
-else
-  echo "  FAIL positive: project under home directory"
-  cat "$tmp/home-check.txt"
-  RC=1
-fi
+cp -R "$base" "$tmp/home/project"
+HOME="$tmp/home" expect "$tmp/home/project"
 
-# Regression controls for reviewer-reported false passes.
-cp -R "$tmp/positive" "$tmp/unclosed-frontmatter"
-printf '%s\n' '---' 'name: engineering-decisions' 'description: Valid text' > "$tmp/unclosed-frontmatter/.agents/skills/engineering-decisions/SKILL.md"
-expect "negative: unterminated frontmatter" "$tmp/unclosed-frontmatter" FAIL
+copy unterminated-frontmatter
+printf '%s\n' '---' "name: $name" 'description: Valid text' > "$tmp/unterminated-frontmatter/$skill/SKILL.md"
+expect "$tmp/unterminated-frontmatter" "frontmatter has no 'name' field or is not delimited"
 
-cp -R "$tmp/positive" "$tmp/empty-provenance"
-sed 's/"computedHash": "abc123"/"computedHash": ""/' "$tmp/empty-provenance/skills-lock.json" > "$tmp/empty-provenance/skills-lock.tmp"
-mv "$tmp/empty-provenance/skills-lock.tmp" "$tmp/empty-provenance/skills-lock.json"
-expect "negative: empty computedHash value" "$tmp/empty-provenance" FAIL
+copy mismatched-name
+sed 's/^name: engineering-decisions$/name: other-skill/' "$base/$skill/SKILL.md" > "$tmp/mismatched-name/$skill/SKILL.md"
+expect "$tmp/mismatched-name" "does not match the directory"
 
-cp -R "$tmp/positive" "$tmp/missing-list"
+copy unquoted-description
+sed 's/^description: .*/description: Use for decisions. Triggers: review, precedence./' "$base/$skill/SKILL.md" > "$tmp/unquoted-description/$skill/SKILL.md"
+expect "$tmp/unquoted-description" "description is a bare scalar"
+
+copy empty-hash
+sed 's/"abc123"/""/' "$base/skills-lock.json" > "$tmp/empty-hash/skills-lock.json"
+expect "$tmp/empty-hash" "skills-lock.json provenance invalid"
+copy missing-hash
+sed 's/"computedHash"/"computedNote"/' "$base/skills-lock.json" > "$tmp/missing-hash/skills-lock.json"
+expect "$tmp/missing-hash" "skills-lock.json provenance invalid"
+
+copy missing-list
 rm "$tmp/missing-list/list-output.txt"
-expect "negative: no list transcript" "$tmp/missing-list" FAIL
-
-cp -R "$tmp/positive" "$tmp/unrelated-list"
+expect "$tmp/missing-list" "skills list transcript missing"
+copy unrelated-list
 printf '%s\n' 'Project Skills' 'other-skill    .agents/skills/other-skill' > "$tmp/unrelated-list/list-output.txt"
-expect "negative: installed skill absent from listing" "$tmp/unrelated-list" FAIL
+expect "$tmp/unrelated-list" "skills list did not report project-scope skill"
+copy skipped-skill
+printf 'Skipped %s/SKILL.md: YAML parse error\n' "$skill" >> "$tmp/skipped-skill/list-output.txt"
+expect "$tmp/skipped-skill" "skills list reported 1 skipped skill"
 
-cp -R "$tmp/positive" "$tmp/wrong-ignore"
+copy wrong-ignore
 printf '.codex/skills/\n' > "$tmp/wrong-ignore/.gitignore"
-expect "negative: .claude link ignored only by codex rule" "$tmp/wrong-ignore" FAIL
+expect "$tmp/wrong-ignore" "agent link directory .claude/skills exists but is not gitignored"
+copy untracked-agent-link
+printf '/target/\n' > "$tmp/untracked-agent-link/.gitignore"
+expect "$tmp/untracked-agent-link" "agent link directory .claude/skills exists but is not gitignored"
 
-# negative controls, one broken property each.
+copy missing-reference
+rm "$tmp/missing-reference/$skill/references/counters.md"
+expect "$tmp/missing-reference" "SKILL.md references absent files"
 
-expect "negative: frontmatter name mismatch" \
-  "$D/fixtures/negative-name-mismatch" FAIL
-
-expect "negative: unquoted description with colon-space" \
-  "$D/fixtures/negative-unquoted-colon" FAIL
-
-expect "negative: missing computedHash in lock" \
-  "$D/fixtures/negative-lock-no-hash" FAIL
-
-expect "negative: SKILL.md listed as Skipped by the CLI" \
-  "$D/fixtures/negative-skipped-in-list" FAIL
-
-expect "negative: agent link directory not gitignored" \
-  "$D/fixtures/negative-untracked-agent-link" FAIL
-
-expect "negative: referenced references/ file missing" \
-  "$D/fixtures/negative-missing-reference" FAIL
-
-# regression control: the exact shape that shipped broken in xyt-media --
-# four skills whose descriptions the Skills CLI refused to parse.
-expect "regression: xyt-media unquoted-Triggers shape" \
-  "$D/fixtures/regression-unquoted-triggers" FAIL
-
-if [ "$RC" -eq 0 ]; then
-  echo "controls OK: grader discriminates"
-else
-  echo "CONTROLS BROKEN: eval scores are not trustworthy"
-fi
-
-exit "$RC"
+# The original multi-skill regression is meaningful only if a valid skill
+# cannot mask a malformed second skill. Keep the first entry valid.
+copy malformed-second-skill
+second="$tmp/malformed-second-skill/.agents/skills/onboarding"
+mkdir -p "$second"
+printf '%s\n' '---' 'name: onboarding' 'description: Use for onboarding. Triggers: setup.' '---' > "$second/SKILL.md"
+expect "$tmp/malformed-second-skill" "onboarding: description is a bare scalar"

@@ -113,7 +113,7 @@ check_tree() {
   [ -d "$root" ] || fail "materialized project directory not found: $root"
 
   # A captured `skills list` transcript may be passed as $2 or dropped into the
-  # tree as list-output.txt. Fixtures use the file so controls.sh stays a
+  # tree as list-output.txt. Fixtures use the file so verify.test.sh stays a
   # plain two-argument invocation.
   if [ -z "$arg_list" ] && [ -f "$root/list-output.txt" ]; then
     arg_list=$(cat "$root/list-output.txt")
