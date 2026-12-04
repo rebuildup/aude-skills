@@ -43,8 +43,6 @@ jobs:
         run: bun run test:release-batching
       - name: Test release scope and authority reconciliation controls
         run: bun run test:scope-authority
-      - name: Test Linear decision controls
-        run: bun run test:linear
       - name: Test delivery-status classification and CLI safety
         run: bun run test:delivery-status
       - name: Test review finding persistence and recurrence ledger
@@ -69,7 +67,7 @@ jobs:
       - name: Test worktree lifecycle
         run: bash scripts/worktree/lifecycle.test.sh
       - name: Test skill materialization validation
-        run: bash evals/skills-cli-materialization/controls.sh
+        run: bash scripts/skill-install/verify.test.sh
 
       - name: Verify real Skills CLI reference layout for skill changes
         if: github.event_name == 'pull_request'

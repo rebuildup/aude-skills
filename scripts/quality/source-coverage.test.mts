@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
-import { inspect } from "../../scripts/quality/check.mts";
+import { inspect } from "./check.mts";
 
 // Both candidates receive the same source and strictness; only discovery differs.
 test("whole-system discovery preserves valid behavior and catches errors at a new placement", () => {

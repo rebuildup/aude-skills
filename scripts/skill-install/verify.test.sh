@@ -20,7 +20,7 @@ expect() {
   fixture=$2
   expected=$3
 
-  out=$(bash "$D/grade.sh" --check "$fixture" 2>&1)
+  out=$(bash "$D/verify.sh" --check "$fixture" 2>&1)
   rc=$?
   got=$(printf '%s\n' "$out" | tail -n 1)
 
@@ -51,7 +51,10 @@ expect() {
 }
 
 # positive: a well-formed materialization.
-tmp=$(mktemp -d) || exit 1
+root=$(cd "$D/../.." && pwd)
+[ ! -L "$root/.tmp" ] || exit 1
+mkdir -p "$root/.tmp"
+tmp=$(mktemp -d "$root/.tmp/skill-install-test.XXXXXX") || exit 1
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/positive"
 cp -R "$D/fixtures/positive/." "$tmp/positive/"
@@ -63,7 +66,7 @@ cp -R "$tmp/positive" "$tmp/My Projects"
 expect "positive: project path contains spaces" "$tmp/My Projects" PASS
 mkdir -p "$tmp/home"
 cp -R "$tmp/positive" "$tmp/home/project"
-if HOME="$tmp/home" bash "$D/grade.sh" --check "$tmp/home/project" > "$tmp/home-check.txt" 2>&1 && [ "$(tail -n 1 "$tmp/home-check.txt")" = "PASS" ]; then
+if HOME="$tmp/home" bash "$D/verify.sh" --check "$tmp/home/project" > "$tmp/home-check.txt" 2>&1 && [ "$(tail -n 1 "$tmp/home-check.txt")" = "PASS" ]; then
   echo "  ok   positive: project under home directory"
 else
   echo "  FAIL positive: project under home directory"

@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const scheduler = resolve(import.meta.dirname, '../../templates/quality/adaptive-tests.mts');
+const scheduler = resolve(import.meta.dirname, 'adaptive-tests.mts');
 function fixture(t: TestContext, allowDefer = true) {
   const dir = mkdtempSync(join(tmpdir(), 'adaptive-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));

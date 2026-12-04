@@ -344,14 +344,14 @@ export function inspect(root: string): Finding[] {
   for (const path of files.filter((path) => path.endsWith(".md"))) {
     if (
       relative(root, path).replaceAll("\\", "/") ===
-      "evals/skills-cli-materialization/fixtures/negative-missing-reference/.agents/skills/engineering-decisions/SKILL.md"
+      "scripts/skill-install/fixtures/negative-missing-reference/.agents/skills/engineering-decisions/SKILL.md"
     )
       continue;
     if (
       basename(path) === "SKILL.md" &&
       !relative(root, path)
         .replaceAll("\\", "/")
-        .startsWith("evals/skills-cli-materialization/fixtures/")
+        .startsWith("scripts/skill-install/fixtures/")
     ) {
       const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(
         readFileSync(path, "utf8"),

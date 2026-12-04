@@ -3,13 +3,13 @@
 #
 # Two modes:
 #
-#   bash grade.sh --check <materialized-project-dir>
+#   bash verify.sh --check <materialized-project-dir>
 #       Offline, deterministic. Checks the seven contract properties against
 #       an already-materialized project tree. This is the mode the controls
 #       exercise, so the grader's ability to discriminate is verifiable
 #       without a network or a JS runtime.
 #
-#   bash grade.sh --live [skill-name]
+#   bash verify.sh --live [skill-name]
 #       End-to-end. Creates a throwaway project, resolves the CLI
 #       (`bunx skills` preferred, `npx skills` fallback), runs the real
 #       `add --list` / `add --skill` / `list` flow, then applies the same
@@ -206,7 +206,7 @@ check_tree() {
 mode=${1:-}
 case "$mode" in
   --check)
-    [ $# -ge 2 ] || fail "usage: grade.sh --check <materialized-project-dir>"
+    [ $# -ge 2 ] || fail "usage: verify.sh --check <materialized-project-dir>"
     check_tree "$2" "${3:-}"
     printf 'PASS\n'
     ;;
@@ -228,7 +228,7 @@ case "$mode" in
     # environment problem. Creating the directory next to this script keeps it
     # on a native path. Override with SKILLS_WORKDIR when the caller wants a
     # different location.
-    work_root=${SKILLS_WORKDIR:-$D/.work}
+    work_root=${SKILLS_WORKDIR:-$(cd "$D/../.." && pwd)/.tmp/skill-install}
     case "$work_root" in
       *\\\\*) fail "SKILLS_WORKDIR resolves to a UNC path that the Node runtime cannot write to: $work_root" ;;
     esac
@@ -279,6 +279,6 @@ case "$mode" in
     ;;
 
   *)
-    fail "usage: grade.sh --check <dir> | --live [skill]"
+    fail "usage: verify.sh --check <dir> | --live [skill]"
     ;;
 esac
