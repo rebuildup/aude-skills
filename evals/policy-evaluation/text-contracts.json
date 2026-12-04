@@ -182,8 +182,7 @@
       "skills/debug-execution/references/web-hybrid.md",
       "skills/debug-execution/references/macos.md",
       "skills/debug-execution/references/windows.md",
-      "skills/debug-execution/references/linux.md",
-      "docs/evidence/239/gui-sources.md"
+      "skills/debug-execution/references/linux.md"
     ]
   },
   "mise-toolchain-contract": {

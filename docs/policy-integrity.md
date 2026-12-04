@@ -47,16 +47,11 @@ wording、section number、file pathを固定する必要はない。
 
 ただし、旧ruleが防いでいたfailure modeが新policyでも防がれることを説明できなければならない。
 
-## Baseline audit
+## Historical audit and retention
 
-2026-09-09の初回lost-rule audit:
+大規模migrationでは直前のcanonical stateと変更差分を比較し、必要なsemantic regressionを確認する。過去の監査は [2026-09-09](https://github.com/rebuildup/aude-skills/blob/43d6393ba5bc2fe62df3123ccea9492ce51c4b04/docs/audits/2026-09-09-lost-rule-audit.md) と [2026-10-17](https://github.com/rebuildup/aude-skills/blob/43d6393ba5bc2fe62df3123ccea9492ce51c4b04/docs/audits/2026-10-17-prompt-routing-audit.md) の履歴から再参照できる。現行treeの依存先ではない。
 
-- [`audits/2026-09-09-lost-rule-audit.md`](./audits/2026-09-09-lost-rule-audit.md)
-- [`audits/2026-10-17-prompt-routing-audit.md`](./audits/2026-10-17-prompt-routing-audit.md) — ADR-0028のprompt縮約に対するaudit
-
-このauditは初期commit `06c99b1adb2ff8d1c5cd70028498ebe35e72f64a` と当時のcurrent policyを比較したbaselineである。
-
-将来の大規模migrationでは、過去全文を機械的に復元するのではなく、直前canonical stateとcurrent baseline auditを使ってsemantic regressionを確認する。
+新規の追跡fileには、持続する責務・利用経路・削除時の具体的な不利益が必要。run結果、候補SHAの承認、採点結果、移行途中報告はIssue/PR・CI・既存Git履歴に記録し、現行treeへ恒久配置しない。再利用するregression fixture・実行可能な検証・正式な仕様や判断理由とは区別する。歴史的結果のfile存在を現行のquality gateにしない。
 
 ## Canonical restored detail locations
 
