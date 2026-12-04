@@ -43,7 +43,6 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 - [`catalog/capabilities.tsv`](../catalog/capabilities.tsv) / [`catalog/candidates.tsv`](../catalog/candidates.tsv) — 能力の一覧と、Skill候補の評価記録。
 - [`skills/linear-release-control/SKILL.md`](../skills/linear-release-control/SKILL.md) — 標準profileのrelease planning / health / portfolioをLinearで扱う契約。
 - [`skills/worktree-workflow/SKILL.md`](../skills/worktree-workflow/SKILL.md) — WorktrunkをWSL/Linuxのworktree操作layerとして使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle。
-- [`CODEX_ROLES.ja.md`](roles/CODEX_ROLES.ja.md) / [`CODEX_ROLES.en.md`](roles/CODEX_ROLES.en.md) — 時点依存のCodex logical role policy。
 - [`ADR-0001.md`](adr/ADR-0001.md) — project-local / progressive disclosure / deterministic verification等の基本判断。
 - [`ADR-0002.md`](adr/ADR-0002.md) — 低コストsafeguardとtime-sensitive role分離。
 - [`ADR-0003.md`](adr/ADR-0003.md) — isolated multi-agent execution / Supervisor / snapshot-result integration。

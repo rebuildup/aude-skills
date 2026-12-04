@@ -21,8 +21,6 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 初期化promptは [`PROMPT.ja.md`](./PROMPT.ja.md) の1本だけを保守します（ADR-0028）。promptは初期化手順とprofile / Skillへのroutingだけを持ち、詳細ruleを書き写しません。ruleを追加・変更する場合は正本（profile / Skill / ADR）を更新し、promptには必要ならpointerだけを足してください。
 
-[`CODEX_ROLES.ja.md`](docs/roles/CODEX_ROLES.ja.md) と [`CODEX_ROLES.en.md`](docs/roles/CODEX_ROLES.en.md) もrole policyを変更する場合は同一変更で同期してください。
-
 通常task向けSkillを変更する場合はfull prompt / README / ADRと意味が矛盾しないようにしてください。
 
 ## 文書参照
@@ -486,7 +484,6 @@ current official sourceを確認すべき対象:
 変更後は最低限:
 
 - [`PROMPT.ja.md`](./PROMPT.ja.md) が詳細ruleを複製せず、正本へのroutingだけを持つ
-- role policy変更時の `CODEX_ROLES.*` 意味同値性
 - full promptと標準Skill群の整合
 - README / CONTRIBUTING / ADR整合
 - current Infisical Practice変更時はself-host endpoint / Cloud fallback / project pointer semanticsがprofile・ADR・Skillで一貫
