@@ -146,9 +146,11 @@
       ],
       [
         "PROMPT.ja.md",
-        "GUIを伴い得るデバッグ・動作確認",
+        "デバッグ・動作確認の実行経路を選ぶ場合",
         "導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md)",
-        "実行経路を選ぶ場面だけ発火"
+        "実行経路を選ぶ場面だけ発火",
+        "hard timeout保証",
+        "実入力の現interaction明示承認"
       ]
     ],
     "forbid": [
