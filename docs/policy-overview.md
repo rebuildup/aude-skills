@@ -491,7 +491,7 @@ project固有のarchitecture / UI / release / debugging等は必要に応じて�
 - Global plugin/configurationは原則使用せずproject scope前提。
 - local directoryではなくGit remote/refをsource SoTとする。
 - GitHub Issuesをdurable implementation/dependency SoTとする。
-- release planning / health / portfolio control planeはLinear。
+- release planning / health / portfolioもGitHubを唯一の正本とする。
 - `main`をreleased source stateとする。
 - public repositoryでは`main`をprotected branch/rulesetで保護し、direct push/editを禁止してrelease branchからのPRのみを正規更新経路にする。
 - 通常sprintは1週間。

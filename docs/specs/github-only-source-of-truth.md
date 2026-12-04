@@ -4,7 +4,7 @@ Status: Required for the release-driven operating model (Issue #266).
 
 ## Decision and precedence
 
-GitHub is the sole canonical development and release system. This decision supersedes the planning/control-plane portions of ADR-0014 and ADR-0016 and the frontend-specific portions of ADR-0031; all other guarantees remain in force. The Constitution remains tool-neutral. No external planning or agent frontend is a supported dependency of this framework.
+GitHub is the sole canonical development and release system. This decision supersedes the planning/control-plane portions of ADR-0014 and ADR-0016 and the frontend-specific portions of ADR-0031; all other guarantees remain in force. The Constitution remains tool-neutral. No external planning system or retired frontend integration is a supported dependency of this framework. Independent execution frontends remain permissible when they do not own canonical state.
 
 ## Canonical ownership
 
@@ -16,6 +16,6 @@ GitHub is the sole canonical development and release system. This decision super
 
 ## Migration and acceptance
 
-On adoption/re-adoption remove retired framework skills, catalog selections, generated routes, obsolete integration configuration and framework-specific locks. Move any outstanding canonical release decisions into GitHub before continuing; never maintain a second editable source of truth. Preserve historical ADRs/evidence as history only. Keep repository-controlled idempotent worktree setup/teardown, deterministic ports, mutable state isolation, adaptive release batching, current-SHA evidence and explicit release-to-main authorization. Worktrunk and plain Git must work without any frontend integration.
+On adoption/re-adoption remove retired framework skills `orca-frontend`, `linear-release-control`, framework-provided `orca.yaml`, Orca catalog selections (including `orca-cli`, `orchestration` and `orca-per-workspace-env` from stablyai/orca), generated routes, obsolete integration configuration and corresponding entries in framework-specific locks. Neither Orca nor Linear is a supported, optional, default or fallback integration. Do not uninstall unrelated user-global software or delete external historical records. Move any outstanding canonical release decisions into GitHub before continuing; never maintain a second editable source of truth. Preserve historical ADRs/evidence as history only. Keep repository-controlled idempotent worktree setup/teardown, deterministic ports, mutable state isolation, adaptive release batching, current-SHA evidence and explicit release-to-main authorization. Worktrunk and plain Git must work without any frontend integration.
 
 Acceptance: active bootstrap, profile, skills, catalog, CI and evals contain no retired integration or dependency; retired paths are absent; GitHub-only planning and recovery contract and worktree lifecycle checks pass. Historical records and explicit migration/negative assertions are exempt from textual absence checks. No release merge without explicit authorization.
