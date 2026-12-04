@@ -9,7 +9,7 @@ Layer: **Practice**
 
 このSkillは主にConstitutionの **Mutable Ownership Safety** と **Organizational Continuity** をruntime boundaryへmaterializeするcurrent Practiceである。
 
-特定sandbox/provider自体を要求するのではなく、taskに必要なfilesystem/process/network/credential/service-state separationのguaranteeを要求する。
+特定sandbox/provider自体を要求するのではなく、taskに必要なfilesystem/process/network/credential/service-state separationのguaranteeを要求する。agent一時出力とworktreeは [project-local .tmp contract](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/references/temporary-artifacts.md) を起動前に強制する。
 
 実装用mutable workspaceとverification環境を同一視しない。ADR-0020のVerification Executorは、sourceをauthoringしない限りimplementation worker用worktree/sandbox topologyを要求せず、検証対象artifact identityとenvironment ownershipを別contractで扱う。
 

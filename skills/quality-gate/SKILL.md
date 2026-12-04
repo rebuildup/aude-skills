@@ -452,7 +452,7 @@ hung process / deadlock / unavailable serviceで数十分〜数時間runnerを�
 
 PR verificationの一時artifactとrelease artifactを同じretention policyにしない。
 
-- CI evidence / debug artifact: 必要な期間だけ短く保持
+- CI evidence / debug artifact: 必要な期間だけ短く保持。生データは [project-local .tmp contract](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/references/temporary-artifacts.md) に集約し、永続証跡は必要なものだけ昇格
 - release deliverable: release policyに従う
 - artifactが不要ならuploadしない
 - cacheは実測でbuild/test時間を改善する場合に使う

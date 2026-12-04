@@ -22,7 +22,7 @@ Worktrunk自体はConstitutionではない。採用理由はworkspace lifecycle 
 - ticket branchはIssue番号のみ、release branchは`release-<major>-<minor>-<patch>`を維持する。
 - `wt merge main`等でGitHub PR lifecycle / protected main / explicit release authorization boundaryを迂回しない。ticket PRのautonomous landingもGitHub delivery contract経由で行う。
 - project-shared Worktrunk hookは`.config/wt.toml`へcommitする。
-- worktree path等のmachine preferenceはuser configであり、project truthにしない。
+- worktreeは物理project rootの `.tmp/worktrees/` に限定する。[配置契約](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/references/temporary-artifacts.md) に従う。
 - WSLでは高頻度build/watch用worktreeをLinux filesystemへ置き、`/mnt/c`を標準にしない。
 
 ## Prerequisites
@@ -45,7 +45,7 @@ wt --version
 wt config show
 ```
 
-で利用可能性とconfig locationを確認する。
+で利用可能性とconfig locationを確認する。作成前に `worktree-path = "{{ repo_path }}/.tmp/worktrees/{{ branch | sanitize }}"` を有効化し、resolved pathを確認する。
 
 ## Standard operations
 
@@ -152,7 +152,7 @@ concurrentにbuildされ得るworktree間では次を共有しない。
 
 Cargoのtarget directory lockingはparallel buildを直列化し得るうえ、divergent Git worktreeが同じbuild directoryを共有した場合のfingerprint/artifact correctness issueがcurrent Cargoで報告されている。したがって「全worktreeを1個のtargetへ向ける」を標準optimizationにしない。
 
-Cargo 1.91+の`build.build-dir`をexternal locationへ移す場合も、workspace pathごとに一意なdirectoryを使い、そのdirectoryのcleanup ownershipを定義する。異なるmutable worktreeへ同じbuild directoryを割り当てない。
+Cargo 1.91+の`build.build-dir`をcheckout外へ移す場合もprojectの `.tmp/` 内で一意なdirectoryとcleanup ownershipを定義する。異なるmutable worktreeへ同じbuild directoryを割り当てない。
 
 共有候補は次に限定する。
 

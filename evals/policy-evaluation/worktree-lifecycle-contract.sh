@@ -23,7 +23,7 @@ must_contain .config/wt.toml '[pre-remove]'
 must_contain .config/wt.toml 'teardown = "mise run worktree:teardown"'
 must_contain orca.yaml 'mise run worktree:setup'
 must_contain orca.yaml 'mise run worktree:teardown'
-must_contain .gitignore '.worktree.env'
+must_contain .gitignore '.tmp/'
 
 # Frontend-specific templates would make worktrees differ by creator.
 if grep -Eq 'hash_port|\{\{' "$R/.config/wt.toml"; then
@@ -41,7 +41,9 @@ if [ -f "$R/.worktreeinclude" ]; then
 fi
 
 # Behavior: deterministic per branch, idempotent, and safe without a prior setup.
-tmp=$(mktemp -d)
+[ ! -L "$R/.tmp" ] || fail ".tmp is a symlink"
+mkdir -p "$R/.tmp"
+tmp=$(mktemp -d "$R/.tmp/worktree-contract.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 git -C "$tmp" init -q -b main
 git -C "$tmp" -c user.name=eval -c user.email=eval@example.invalid commit -q --allow-empty -m init
@@ -52,18 +54,25 @@ cp "$R/scripts/worktree/setup.sh" "$R/scripts/worktree/teardown.sh" "$tmp/script
 
 git -C "$tmp" switch -q -c 123
 (cd "$tmp" && bash scripts/worktree/setup.sh) || fail "setup failed"
-first=$(cat "$tmp/.worktree.env")
+first=$(cat "$tmp/.tmp/worktree.env")
 (cd "$tmp" && bash scripts/worktree/setup.sh) || fail "setup failed on rerun"
-[ "$(cat "$tmp/.worktree.env")" = "$first" ] || fail "setup is not idempotent"
-grep -qx 'WORKTREE_KEY=123' "$tmp/.worktree.env" || fail "setup did not key the worktree by branch"
-port=$(sed -n 's/^PORT=//p' "$tmp/.worktree.env")
+[ "$(cat "$tmp/.tmp/worktree.env")" = "$first" ] || fail "setup is not idempotent"
+grep -qx 'WORKTREE_KEY=123' "$tmp/.tmp/worktree.env" || fail "setup did not key the worktree by branch"
+port=$(sed -n 's/^PORT=//p' "$tmp/.tmp/worktree.env")
 [ "$port" -ge 20000 ] && [ "$port" -lt 30000 ] || fail "port $port outside 20000-29999"
-ls "$tmp"/.worktree.env.* >/dev/null 2>&1 && fail "setup left a temporary file"
+ls "$tmp"/.tmp/worktree.env.* >/dev/null 2>&1 && fail "setup left a temporary file"
 
 git -C "$tmp" switch -q -c 124
 (cd "$tmp" && bash scripts/worktree/setup.sh) || fail "setup failed on second branch"
-grep -qx 'WORKTREE_KEY=124' "$tmp/.worktree.env" || fail "setup did not rekey after a branch change"
+grep -qx 'WORKTREE_KEY=124' "$tmp/.tmp/worktree.env" || fail "setup did not rekey after a branch change"
 
 (cd "$tmp" && bash scripts/worktree/teardown.sh && bash scripts/worktree/teardown.sh) || fail "teardown is not idempotent"
+
+[ ! -e "$tmp/.worktree.env" ] || fail "setup wrote legacy root file"
+mv "$tmp/.tmp" "$tmp/saved-tmp"
+ln -s "$tmp/saved-tmp" "$tmp/.tmp"
+if (cd "$tmp" && bash scripts/worktree/setup.sh); then fail "setup accepted symlinked .tmp"; fi
+rm "$tmp/.tmp"
+mv "$tmp/saved-tmp" "$tmp/.tmp"
 
 printf 'worktree-lifecycle-contract: PASS\n'
