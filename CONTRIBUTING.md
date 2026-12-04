@@ -23,6 +23,13 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 通常task向けSkillを変更する場合はfull prompt / README / ADRと意味が矛盾しないようにしてください。
 
+## リポジトリ自身の検証
+
+- `bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は解析範囲・実行検査・違反混入の回帰を確認する。
+- `bun catalog/validate.mts`、`bun scripts/quality/check-skill-lock.mts`、`bun scripts/quality/check-context-budget.mts` はcatalogの整合、配布物のhash、context量を検査する。
+- `bash scripts/worktree/lifecycle.test.sh`、`bash scripts/skill-install/verify.test.sh` は実際のworktree lifecycleとinstallerの入力を検査する。残りの実装testは [package.json](package.json) と所有するcodeの隣に置く。
+- 判断能力・release authorityは実際のtask、GitHubの正本、実成果物で検証する。定型回答や自己申告recordの採点を代替にしない。
+
 ## 文書参照
 
 現行のSkill・参考文書・方針・初期化導線から別のSkillや文書を明示的に参照する場合は、標準Markdownリンクを使う。単なる名前を参照経路にしない。独立配布されるSkill間・配布外の文書へは正本のHTTPSリンク、同梱ファイルやrepository内専用の参照には相対リンクを使う。実行コマンド、frontmatter、識別子、例示コードは変更しない。詳細と受入条件は [標準文書参照](docs/specs/standard-document-references.md) を参照。
@@ -345,7 +352,7 @@ documented commandsは可能な限りfresh sandbox/CIで検証します。
 - [`skills/idea-discovery/SKILL.md`](./skills/idea-discovery/SKILL.md)
 - [`skills/orca-frontend/SKILL.md`](./skills/orca-frontend/SKILL.md)
 
-[`catalog/candidates.tsv`](./catalog/candidates.tsv) は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、[`candidates.tsv`](catalog/candidates.tsv) にも記録を足してください（`skill-catalog-contract.sh` が検査します）。
+[`catalog/candidates.tsv`](./catalog/candidates.tsv) は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、[`candidates.tsv`](catalog/candidates.tsv) にも記録を足してください（`bun catalog/validate.mts` が検査します）。
 
 通常taskでは必要なSkillだけをcontextへ入れます。
 

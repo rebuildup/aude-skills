@@ -4,8 +4,6 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test:adaptive": "node --test templates/quality/adaptive-tests.test.mts",
-    "test:release-batching": "node --test evals/release-batching/grade.test.mts && bun evals/release-batching/controls.mts",
-    "test:scope-authority": "node --test evals/scope-authority/grade.test.mts && bun evals/scope-authority/controls.mts",
     "test:delivery-status": "node --test scripts/delivery-status/*.test.mts",
     "test:review-findings": "node --test scripts/review-findings/*.test.mts",
     "delivery-status": "node scripts/delivery-status/delivery-status.mts",

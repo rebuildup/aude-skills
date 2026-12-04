@@ -39,10 +39,6 @@ jobs:
         run: bun run quality:challenge
       - name: Test adaptive scheduler
         run: bun run test:adaptive
-      - name: Test TypeScript release batching controls
-        run: bun run test:release-batching
-      - name: Test release scope and authority reconciliation controls
-        run: bun run test:scope-authority
       - name: Test delivery-status classification and CLI safety
         run: bun run test:delivery-status
       - name: Test review finding persistence and recurrence ledger

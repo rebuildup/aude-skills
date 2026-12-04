@@ -5,7 +5,6 @@
   "skills",
   "catalog",
   "scripts/quality",
-  "evals",
   "formal",
   "PROMPT.ja.md",
   "CONTRIBUTING.md",
@@ -17,5 +16,7 @@
   "skills-lock.json",
   ".config",
   "README.md",
-  "scripts/worktree"
+  "scripts/worktree",
+  "scripts/skill-install",
+  "templates/quality"
 ]
