@@ -21,7 +21,7 @@ Layer: **Operating Model + Practice**
 - active sprint/release integration state: `release-x-y-z`
 - durable implementation work state: GitHub Issues
 - dependency state: GitHub Issue dependency metadata
-- release planning / health / portfolio state: Linear Projects / Initiatives
+- release planning / health / portfolio state: GitHub Milestones / release-tracking Issues / committed records
 - ticket review/integration: Pull Requests
 - transient execution state: Supervisor
 
@@ -137,18 +137,9 @@ Issueのtitle/bodyは日本語を標準とする。
 
 Issue dependency graphはcanonical dependency SoTであり、Git branch topologyだけでdependencyを表現しない。
 
-## Linear planning control plane
+## GitHub-only planning
 
-release planning / health / portfolio はLinearへ統一する。GitHub Projectsは標準運用では作成・要求・同期しない。
-
-- GitHub Issues: implementation scope / acceptance criteria / dependency の durable SoT
-- GitHub PR: review / integration / validation evidence
-- Linear Project / Initiative: release goal / target date / health / portfolio
-- Linear Issue: cross-repository blockerやexternal dependencyなどrelease-level coordinationに限定
-
-GitHub IssueをLinear Issueへ全面mirrorしない。詳細は [`linear-release-control`](https://github.com/rebuildup/aude-skills/blob/main/skills/linear-release-control/SKILL.md) Skillに従う。
-
-Dependency execution上は必要に応じて `blocked` / `stack-ready` / `integrated` を区別するが、GitHub ProjectsのStatus fieldを前提にしない。
+release planning / health / portfolioもGitHubを唯一の正本とする。GitHub Milestonesにscopeとtarget date、release-tracking Issueまたはcommitted release recordにgoal・health・blocker・decisionを記録し、PRとimmutable evidenceへlinkする。外部control planeやmirrorを要求しない。詳細は[GitHub-only source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)に従う。
 
 ## Sprint / release cycle
 
@@ -165,7 +156,7 @@ Dependency execution上は必要に応じて `blocked` / `stack-ready` / `integr
 11. ticket-class PRをdependency順にmerge commitで自律landingし、target release trunkへの到達を確認する。
 12. target release trunkへlandしたticketのlinked Issueを明示的にcloseし、dependent PRをreconcileしたうえでsafeならlanded ticket branchを削除する。
 13. repository stateをsweepし、PRなしticket branch / Ready未landing ticket PR / land済みopen Issue / merged後残存ticket branchを修復する。
-14. 週次またはproject-local triggerでrelease review（hold/candidate/blocked）。candidateならscope/SHAをfreeze、候補外landingを保留し、current SHAでrelease gateを実行する。候補変更時は再検証し、Linearをreconcileする。
+14. 週次またはproject-local triggerでrelease review（hold/candidate/blocked）。candidateならscope/SHAをfreeze、候補外landingを保留し、current SHAでrelease gateを実行する。候補変更時は再検証し、GitHubのrelease decision recordをreconcileする。
 15. explicit release-merge authorizationがなければrelease merge前で停止する。authorizationがある場合だけrelease PRを `merge` methodで `main` へmergeし、merge commit / resulting `main` SHAを確認する。
 16. project-local release contractに従い、version tag / GitHub Release / package / deploy / store artifact等のpublication処理を実行する。release PR mergeだけでrelease completeとしない。
 17. publication artifactをprovider/APIから再取得し、expected version・expected release SHA・draft/prerelease state・artifact availabilityを検証する。publicationが欠落・stale・別SHAならrelease blockerとして閉じるまで継続する。
@@ -362,7 +353,7 @@ native stacked PRもticket-classとして自律landingできる。stackはbottom
 
 native stack landingを使えずordinary nested PRへfallbackする場合、例えば `124 -> 123` の通常mergeはintermediate integrationにすぎない。#124のchangesがtarget `release-x-y-z` へ到達するまでIssue #124をclose/Doneにしない。
 
-contiguous stack groupまたはstack全体を一括landingする場合、含まれるすべてのticketが個別にacceptance criteria / review / current-SHA validationを満たしていることを確認する。landing後に各GitHub Issueを明示的にreconcileする。Linearはticketを全面mirrorしないため、release-level stateだけを必要に応じてreconcileする。
+contiguous stack groupまたはstack全体を一括landingする場合、含まれるすべてのticketが個別にacceptance criteria / review / current-SHA validationを満たしていることを確認する。landing後に各GitHub Issueを明示的にreconcileする。release-level stateもGitHub上で必要に応じてreconcileする。
 
 `main`へのmergeをIssue単位のDone条件にはしない。Issue Done boundaryはtarget release trunkである。
 
@@ -423,7 +414,7 @@ release gate成功はrelease PRをready-to-mergeにするquality evidenceであ�
 
 release PRがmergeされた時点で `main` がそのversionのreleased source stateになる。
 
-release PR merge後もtag / deploy / package / store等のproject-defined actual availabilityを確認し、final Linear Project Update / `Released` checkpointを反映してからLinear ProjectをCompletedへ進める。
+release PR merge後もtag / deploy / package / store等のproject-defined actual availabilityを確認し、GitHub上に `Released` checkpointと配布証跡を記録してからrelease-tracking Issue / Milestoneをcloseする。
 
 ## Version / tag-triggered release consistency
 

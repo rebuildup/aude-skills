@@ -6,7 +6,7 @@
 
 The model exists to find counterexamples in organizational semantics before those semantics are encoded across Skills, delivery workflows, or provider-specific tooling.
 
-It intentionally does not model GitHub, Linear, Worktrunk, Codex, Claude, Orca, CI vendors, or concrete commands.
+It intentionally does not model GitHub, Worktrunk, Codex, Claude, CI vendors, or concrete commands.
 
 ## Modeled concepts
 

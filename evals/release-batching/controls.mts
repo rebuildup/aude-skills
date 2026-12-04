@@ -173,7 +173,7 @@ const required: ReadonlyArray<readonly [string, string]> = [
   ['skills/agent-delivery-estimation/SKILL.md', '`critical-path`'],
   ['skills/agent-delivery-estimation/SKILL.md', '`research-discovery`'],
   ['skills/agent-delivery-estimation/SKILL.md', '`backlog`'],
-  ['skills/linear-release-control/SKILL.md', 'release cadenceは可変'],
+  ['docs/specs/github-only-source-of-truth.md', 'GitHub is the sole canonical development and release system'],
   ['docs/adr/ADR-0032.md', 'user authorization'],
 ];
 for (const [path, text] of required) {

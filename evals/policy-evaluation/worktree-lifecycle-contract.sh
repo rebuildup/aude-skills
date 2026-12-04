@@ -21,8 +21,6 @@ must_contain .config/wt.toml '[pre-start]'
 must_contain .config/wt.toml 'setup = "mise run worktree:setup"'
 must_contain .config/wt.toml '[pre-remove]'
 must_contain .config/wt.toml 'teardown = "mise run worktree:teardown"'
-must_contain orca.yaml 'mise run worktree:setup'
-must_contain orca.yaml 'mise run worktree:teardown'
 must_contain .gitignore '.worktree.env'
 
 # Frontend-specific templates would make worktrees differ by creator.
@@ -30,10 +28,10 @@ if grep -Eq 'hash_port|\{\{' "$R/.config/wt.toml"; then
   fail ".config/wt.toml derives values with Worktrunk templates; derive them in scripts/worktree/setup.sh"
 fi
 
-# Orca reads .worktreeinclude as literal paths only, and secrets are injected at runtime.
+# Use portable literal paths, and inject secrets at runtime.
 if [ -f "$R/.worktreeinclude" ]; then
   if grep -Ev '^[[:space:]]*(#|$)' "$R/.worktreeinclude" | grep -Eq '[*?[]|^!'; then
-    fail ".worktreeinclude uses globs or negation, which Orca skips"
+    fail ".worktreeinclude uses globs or negation"
   fi
   if grep -Ev '^[[:space:]]*(#|$)' "$R/.worktreeinclude" | grep -Eq '(^|/)\.env'; then
     fail ".worktreeinclude copies dotenv files; inject secrets at runtime instead"
