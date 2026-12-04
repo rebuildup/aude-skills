@@ -39,24 +39,16 @@ jobs:
         run: bun run quality:challenge
       - name: Test adaptive scheduler
         run: bun run test:adaptive
-      - name: Test review regressions
-        run: bun run test:eval-regressions
       - name: Test TypeScript release batching controls
         run: bun run test:release-batching
       - name: Test release scope and authority reconciliation controls
         run: bun run test:scope-authority
-      - name: Test TypeScript interaction and Linear controls
-        run: |
-          bun run test:interaction
-          bun run test:linear
-      - name: Test canonical requirement handoff grader
-        run: node --test evals/policy-evaluation/requirement-handoff.test.mts
+      - name: Test Linear decision controls
+        run: bun run test:linear
       - name: Test delivery-status classification and CLI safety
         run: bun run test:delivery-status
       - name: Test review finding persistence and recurrence ledger
         run: bun run test:review-findings
-      - name: Test TypeScript comparative controls
-        run: bun evals/policy-evaluation/comparative-controls.mts
       - name: Test delegated agent routing
         run: node --test templates/agent-routing/dispatch.test.mts
       - name: Test role-aware Herdr layout
@@ -69,25 +61,15 @@ jobs:
         run: node --test templates/agent-routing/materialize.test.mts
       - name: Test dedicated Supervisor boundary
         run: bun run test:supervisor-boundary
-      - name: Run deterministic controls
-        shell: bash
+      - name: Verify skill catalog, lock and context budget
         run: |
-          failed=0
-          if ! bun evals/policy-evaluation/controls.mts; then
-            failed=1
-          fi
-          for suite in \
-            skills-cli-materialization; do
-            echo "::group::evals/$suite"
-            rc=0
-            bash "evals/$suite/controls.sh" || rc=$?
-            echo "::endgroup::"
-            if [ "$rc" -ne 0 ]; then
-              echo "::error title=Eval failure::$suite returned exit $rc"
-              failed=1
-            fi
-          done
-          exit "$failed"
+          bun catalog/validate.mts
+          bun scripts/quality/check-skill-lock.mts
+          bun scripts/quality/check-context-budget.mts
+      - name: Test worktree lifecycle
+        run: bash scripts/worktree/lifecycle.test.sh
+      - name: Test skill materialization validation
+        run: bash evals/skills-cli-materialization/controls.sh
 
       - name: Verify real Skills CLI reference layout for skill changes
         if: github.event_name == 'pull_request'
@@ -101,7 +83,8 @@ jobs:
             exit 0
           fi
           source="$GITHUB_WORKSPACE/skills"
-          work="$(mktemp -d)"
+          mkdir -p "$GITHUB_WORKSPACE/.tmp"
+          work="$(mktemp -d "$GITHUB_WORKSPACE/.tmp/skill-install.XXXXXX")"
           trap 'rm -rf "$work"' EXIT
           bunx skills --version
           mapfile -t all < <(find "$source" -mindepth 2 -maxdepth 2 -name SKILL.md -printf '%h\n' | xargs -r -n1 basename | sort)

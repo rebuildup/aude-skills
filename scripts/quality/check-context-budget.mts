@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../..');
-const baselinePath = join(import.meta.dirname, 'context-budget-baseline.tsv');
+const baselinePath = join(import.meta.dirname, 'context-budget.tsv');
 const rootFiles = ['AGENTS.md', 'CLAUDE.md', '.github/copilot-instructions.md'];
 type Kind = 'root' | 'skill' | 'always_on_total';
 interface Row { kind: Kind; path: string; bytes: number; }

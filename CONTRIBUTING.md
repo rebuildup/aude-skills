@@ -46,7 +46,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - mechanical / localized taskへ不要なmulti-agent fan-outを強制していないか
 - judgment-heavy reviewへbuilderのprivate reasoningやnumeric self-ratingをquality evidenceとして持ち込んでいないか
 - root / always-loaded agent contextの肥大化を測らずprogressive disclosureを名目化していないか
-- `bun evals/policy-evaluation/context-budget.mts` がchecked-in baselineに対してroot/always-loaded contextと各conditional Skillの回帰を検出できるか
+- `bun scripts/quality/check-context-budget.mts` がchecked-in baselineに対してroot/always-loaded contextと各conditional Skillの回帰を検出できるか
 - unit / smoke / integration / contract / E2Eの責務が混同されていないか
 - change riskからrequired verification levelを決めるmodelが維持されているか
 - quality gateを固定bundleへ戻していないか

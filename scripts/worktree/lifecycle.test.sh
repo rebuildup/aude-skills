@@ -4,7 +4,7 @@ set -euo pipefail
 R=$(cd "$(dirname "$0")/../.." && pwd)
 
 fail() {
-  printf 'worktree-lifecycle-contract: FAIL: %s\n' "$*" >&2
+  printf 'worktree lifecycle: FAIL: %s\n' "$*" >&2
   exit 1
 }
 
@@ -41,7 +41,9 @@ if [ -f "$R/.worktreeinclude" ]; then
 fi
 
 # Behavior: deterministic per branch, idempotent, and safe without a prior setup.
-tmp=$(mktemp -d)
+[ ! -L "$R/.tmp" ] || fail ".tmp is a symlink"
+mkdir -p "$R/.tmp"
+tmp=$(mktemp -d "$R/.tmp/worktree-test.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 git -C "$tmp" init -q -b main
 git -C "$tmp" -c user.name=eval -c user.email=eval@example.invalid commit -q --allow-empty -m init
@@ -66,4 +68,4 @@ grep -qx 'WORKTREE_KEY=124' "$tmp/.worktree.env" || fail "setup did not rekey af
 
 (cd "$tmp" && bash scripts/worktree/teardown.sh && bash scripts/worktree/teardown.sh) || fail "teardown is not idempotent"
 
-printf 'worktree-lifecycle-contract: PASS\n'
+printf 'worktree lifecycle: PASS\n'

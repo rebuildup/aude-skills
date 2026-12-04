@@ -16,5 +16,6 @@
   ".claude/skills",
   "skills-lock.json",
   ".config",
-  "README.md"
+  "README.md",
+  "scripts/worktree"
 ]

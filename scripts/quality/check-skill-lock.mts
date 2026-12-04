@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'n
 import { join, resolve, sep } from 'node:path';
 
 // Defaults to the aude-skills checkout; downstream projects can point the same
-// check at their own root, e.g. VENDORED_SKILLS_ROOT=/path/to/project bun vendored-skills-contract.mts
+// check at their own root, e.g. VENDORED_SKILLS_ROOT=/path/to/project bun check-skill-lock.mts
 const root = resolve(process.env.VENDORED_SKILLS_ROOT ?? resolve(import.meta.dirname, '../..'));
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -118,8 +118,8 @@ function validate(): void {
 
 try {
   validate();
-  console.log('vendored-skills-contract: PASS');
+  console.log('skill lock: PASS');
 } catch (error) {
-  console.error('vendored-skills-contract: FAIL: ' + (error instanceof Error ? error.message : String(error)));
+  console.error('skill lock: FAIL: ' + (error instanceof Error ? error.message : String(error)));
   process.exitCode = 1;
 }

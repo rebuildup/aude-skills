@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const root = resolve(import.meta.dirname, '../..');
+const root = resolve(import.meta.dirname, '..');
 const own = 'rebuildup/aude-skills';
 function fail(message: string): never { throw new Error(message); }
 function isFile(path: string): boolean {
@@ -71,12 +71,13 @@ function validate(): void {
   if (!readFileSync(join(root, 'PROMPT.ja.md'), 'utf8').includes(String.fromCharCode(96) + 'skill-selection' + String.fromCharCode(96))) {
     errors.push('PROMPT.ja.md does not route to skill-selection');
   }
+  if (scopes.get('code-naming') !== 'single' || !defaults.has('code-naming')) errors.push('code-naming must have a single default owner');
   if (errors.length) fail(errors.join('\n'));
 }
 try {
   validate();
-  console.log('skill-catalog-contract: PASS');
+  console.log('catalog validation: PASS');
 } catch (error) {
-  console.error('skill-catalog-contract: FAIL: ' + (error instanceof Error ? error.message : String(error)));
+  console.error('catalog validation: FAIL: ' + (error instanceof Error ? error.message : String(error)));
   process.exitCode = 1;
 }

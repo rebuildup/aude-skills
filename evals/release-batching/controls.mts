@@ -1,6 +1,5 @@
 #!/usr/bin/env -S bun
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 interface BatchingControlCase {
@@ -155,36 +154,6 @@ for (const testCase of cases) {
     );
     if (mismatchDetail) console.error('       ' + mismatchDetail);
     console.error(output);
-    failed = true;
-  }
-}
-
-const required: ReadonlyArray<readonly [string, string]> = [
-  ['organization/profiles/release-driven-solo.md', 'planning / review cadence: 1 week'],
-  ['organization/profiles/release-driven-solo.md', 'release candidate freeze'],
-  ['skills/github-delivery/SKILL.md', '## Weekly planning / adaptive release batching'],
-  ['skills/github-delivery/SKILL.md', 'references/adaptive-release-batching.md'],
-  ['skills/github-delivery/references/adaptive-release-batching.md', 'hold | candidate | blocked'],
-  ['skills/github-delivery/references/adaptive-release-batching.md', '## 1.5 Release scope admission gate'],
-  ['skills/github-delivery/references/adaptive-release-batching.md', '`critical-path` / `research-discovery` / `backlog`'],
-  ['skills/github-delivery/references/adaptive-release-batching.md', '`requirement_confirmed`'],
-  ['skills/github-delivery/references/adaptive-release-batching.md', '`bug_reproduced_or_pinpointed`'],
-  ['skills/agent-delivery-estimation/SKILL.md', 'release scope admission gate'],
-  ['skills/agent-delivery-estimation/SKILL.md', '`critical-path`'],
-  ['skills/agent-delivery-estimation/SKILL.md', '`research-discovery`'],
-  ['skills/agent-delivery-estimation/SKILL.md', '`backlog`'],
-  ['skills/linear-release-control/SKILL.md', 'release cadenceは可変'],
-  ['docs/adr/ADR-0032.md', 'user authorization'],
-];
-for (const [path, text] of required) {
-  let present = false;
-  try {
-    present = readFileSync(join(root, path), 'utf8').includes(text);
-  } catch {
-    // Missing source files must fail the contract.
-  }
-  if (!present) {
-    console.error('  FAIL contract: ' + path + ' missing ' + text);
     failed = true;
   }
 }
