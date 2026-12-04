@@ -71,7 +71,7 @@ wording、section number、file pathを固定する必要はない。
   - build/container/deliverable verification
 - [`skills/onboarding/SKILL.md`](../skills/onboarding/SKILL.md)
   - `.tmp/` temporary artifact contract
-  - `.reference/` external reference contract
+  - `.tmp/runs/` external reference contract
   - dotenv / `.gitignore` hygiene
   - fresh-clone audit
   - initialization completion report

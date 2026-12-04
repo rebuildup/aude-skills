@@ -14,7 +14,6 @@ type Finding = { code: string; path: string; detail: string };
 const ignored = new Set([
   ".git",
   "node_modules",
-  ".reference",
   ".tmp",
   ".DS_Store",
 ]);
@@ -141,6 +140,12 @@ export function inspect(root: string): Finding[] {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       if (ignored.has(entry.name)) continue;
       const path = join(dir, entry.name);
+      const local = normalizedPath(relative(root, path));
+      // These roots have no authorized owner in aude-skills.
+      if ((entry.isDirectory() || entry.isSymbolicLink()) && /^(?:\.reference|plans|evidence|evals|e2e|external|integration|fixtures|docs\/(?:plans|evidence|audits))$/.test(local)) {
+        report("INVALID_ARTIFACT_LOCATION", local, "use Issue/PR, .tmp, or the owning feature");
+        continue;
+      }
       if (entry.isSymbolicLink()) {
         report(
           "UNCLASSIFIED_SYMLINK",
@@ -185,6 +190,8 @@ export function inspect(root: string): Finding[] {
     const local = relative(root, path),
       extension = extname(path),
       text = readFileSync(path, "utf8");
+    if (extension === ".md" && /(?:^|\/)(?:\d{4}-\d{2}-\d{2}[-_].*plan|plan[-_]\d{4}-\d{2}-\d{2}.*)\.md$/i.test(normalizedPath(local)))
+      report("INVALID_ARTIFACT_LOCATION", local, "ticket plans belong in the GitHub Issue");
     if (!classified.has(extension) && !special.has(basename(path)))
       report(
         "UNCLASSIFIED_FILE",

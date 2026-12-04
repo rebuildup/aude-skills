@@ -440,7 +440,7 @@ fresh contributorや新しいagentが会話履歴・private memoryなしで開�
 
 repository-controlled docsから最低限、project purpose / architecture / bootstrap / run / migrate / validation / weekly sprint / Issue dependency / ticket branch / remote publication / immediate PR creation/state / PR metadata / stacked PR / protected main / decision precedence / ADR / troubleshooting / release/security/recovery workflowへ到達できるようにします。
 
-project規模に応じて `README.md`、`CONTRIBUTING.md`、`docs/architecture.md`、`docs/development.md`、`docs/troubleshooting.md`、`docs/release.md` 等へprogressive disclosureします。
+必要な文書だけを [必須配置契約](../skills/onboarding/SKILL.md#2-mandatory-artifact-placement) の位置へ置きます。
 
 必要ならMermaid等でarchitecture / data flow / trust boundariesを可視化します。
 
@@ -523,7 +523,7 @@ project固有のarchitecture / UI / release / debugging等は必要に応じて�
 - unknown source vulnerabilityの探索は [`security-audit`](../skills/security-audit/SKILL.md) でcoverage-ledに行い、candidateをfresh verifierが反証してからfindingへ確定する。
 - fresh contributor/new agentがhidden contextなしで開発開始・復旧できるdocumentationを維持する。
 - significant architecture/tooling/runtime/workflow/quality/security/recovery decisionsはADRへ永続化。
-- temporary verification filesは `.tmp/`、external reference repositoriesは `.reference/`。
+- temporary verification filesは `.tmp/`、external reference repositoriesも `.tmp/runs/<attempt-id>/references/`。
 - new container definitionは `Containerfile`。
 - CI/CDは原則GitHub Actions。
 

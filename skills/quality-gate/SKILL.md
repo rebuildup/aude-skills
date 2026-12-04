@@ -216,7 +216,7 @@ unexpectedなtracked source/config mutationが確認されたvalidationは、cur
 
 通常taskで毎回再調査しなくて済むよう、**再現可能なcanonical quality profileをrepository-controlled stateとして必ず保存する。**
 
-profileはproject conventionsに合う場所へ置く。標準候補は `quality/profile.yaml`、`quality/profile.json`、または同等のmachine-readable project-local configとし、既存のcanonical configがある場合はそれを再利用する。
+profileはnative canonical configを再利用し、独立設定が必要な場合は `.config/quality.json` に限定する。test種別は実行条件でありdirectory分類ではない。[配置契約](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/SKILL.md#2-mandatory-artifact-placement) に従う。
 
 profileには最低限:
 

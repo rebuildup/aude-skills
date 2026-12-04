@@ -2,10 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
+
 import { inspect } from "./check.mts";
 function project(files: Record<string, string>, fn: (root: string) => void) {
-  const root = mkdtempSync(join(tmpdir(), "scope-test-"));
+  mkdirSync(".tmp", { recursive: true });
+  const root = mkdtempSync(join(process.cwd(), ".tmp", "scope-test-"));
   try {
     for (const [path, value] of Object.entries(files)) {
       mkdirSync(join(root, path, ".."), { recursive: true });
@@ -196,4 +197,20 @@ test("standard references preserve packaged links, canonical targets, frontmatte
     "skills/owner/references/guide.md": "# Guide",
     "skills/peer-skill/SKILL.md": "---\nname: peer-skill\n---\n# Peer",
   }, (root) => assert.deepEqual(inspect(root), []));
+});
+
+test("rejects unauthorized roots and dated plans, permits owned files", () => {
+  project({
+    "plans/2026-12-05-task.md": "plan",
+    "docs/evidence/run.md": "result",
+    "docs/2026-12-05-plan.md": "plan",
+    "integration/request.md": "test",
+    ".reference/clone.md": "scratch",
+    "docs/release.md": "release",
+    "skills/sample/SKILL.md": "sample",
+    ".tmp/runs/attempt/trace.log": "scratch",
+  }, (root) => {
+    const paths = inspect(root).filter(x => x.code === "INVALID_ARTIFACT_LOCATION").map(x => x.path.replaceAll("\\", "/")).sort();
+    assert.deepEqual(paths, [".reference", "docs/2026-12-05-plan.md", "docs/evidence", "integration", "plans"]);
+  });
 });

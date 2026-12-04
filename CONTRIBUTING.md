@@ -86,7 +86,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - miseと `rust-toolchain.toml` 等のnative canonical version sourceに競合する二重pinがないか
 - miseをOS/system package、Nix/container、secret management、worker isolationの代替として扱っていないか
 - WSL自体をworker isolationとして扱っていないか
-- `.env` / `.tmp/` / `.reference/` policyと矛盾しないか
+- `.env` / `.tmp/` と [配置契約](skills/onboarding/SKILL.md#2-mandatory-artifact-placement)と矛盾しないか
 - canonical Git remote/refをsource SoTとして維持しているか
 - GitHub Issuesをdurable implementation/dependency SoTとして維持しているか
 - release planning / health / portfolio control planeをLinearに統一し、GitHub Projectsを標準運用へ再導入していないか
