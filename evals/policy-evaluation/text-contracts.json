@@ -92,6 +92,30 @@
       [
         "PROMPT.ja.md",
         "導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md) へ短いpointerを置く"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "100% deadline-bound process termination"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "including probes, even in an isolated session"
+      ],
+      [
+        "skills/debug-execution/references/hard-timeout.md",
+        "One miss or unobservable closure fails qualification"
+      ],
+      [
+        "skills/debug-execution/references/hard-timeout.md",
+        "cgroup.events populated=0"
+      ],
+      [
+        "skills/debug-execution/references/background-backend.md",
+        "AGENT_DESKTOP_HOME"
+      ],
+      [
+        "skills/debug-execution/references/background-backend.md",
+        "Approval is separate from release merge approval."
       ]
     ],
     "routes": [
@@ -183,7 +207,9 @@
       "skills/debug-execution/references/macos.md",
       "skills/debug-execution/references/windows.md",
       "skills/debug-execution/references/linux.md",
-      "docs/evidence/239/gui-sources.md"
+      "docs/evidence/239/gui-sources.md",
+      "skills/debug-execution/references/hard-timeout.md",
+      "skills/debug-execution/references/background-backend.md"
     ]
   },
   "mise-toolchain-contract": {
