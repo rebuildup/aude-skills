@@ -38,19 +38,19 @@ Choosing **where** an attempt runs is a separate decision from what the attempt 
 
 **Apply / forbid:** Each device defines its own operating margin for safe continued development (for example the device margin table in pc-setup ADR-0035). Free space is read together with the generation rate: 50 GiB free against 30 GiB per day is two days of headroom, not a margin.
 
-**Check:** Free space and generation rate of the candidate device, plus the work already queued there. Compare against that device's margin, not against another device's number.
+**Check:** Free space and generation rate of the candidate device, plus the work already queued there. Compare against that device's margin **plus the capacity the job itself will consume**; a device that is above its margin today can still be below it after the build writes its output.
 
-**Act:** A device below its margin is not a candidate for new heavy work. Free capacity or move the work; do not schedule onto it and do not report the device as healthy because its threshold has not been reached.
+**Act:** A device below its margin is not a candidate for new heavy work, and a device whose margin does not survive the job's own consumption is not a candidate either. Free capacity or move the work; do not schedule onto it and do not report the device as healthy because its threshold has not been reached.
 
 **Verify / cost:** Recheck the same volume and the same scope after the change.
 
 ## Moving work to another device
 
-**Apply / forbid:** Reachability through an existing transport (Herdr, SSH) is the means, not the authority. Do not take over another session's node, port, GUI singleton, worktree or cache.
+**Apply / forbid:** Reachability through an existing transport (Herdr, SSH) is the means, not the authority. Do not take over another session's node, port, GUI singleton, worktree or cache. Moving a **mutating** attempt to another host starts a new execution generation: the previous generation keeps its write authority on the old host unless fencing is applied, and stale writes or results from it would otherwise pass as current.
 
-**Check:** Required capabilities on the target, observed capacity on the target, and the artifact identity that must survive the move.
+**Check:** Required capabilities on the target, observed capacity on the target, and the artifact identity that must survive the move. For a mutating attempt, decide the new generation and the fencing of the old one before the move.
 
-**Act:** Measure, compare, move, collect, record. On mismatch, state the alternative, the wait or the block.
+**Act:** Measure, compare, move, collect, record. Mint a new generation (or apply the applicable fencing) when a mutating attempt changes host, so the old host's writes and results are rejected as belonging to a superseded generation. On mismatch, state the alternative, the wait or the block.
 
 **Verify / cost:** The collected evidence names the device and environment that produced it.
 
