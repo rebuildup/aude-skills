@@ -104,7 +104,7 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 
 基本思想:
 
-> 最上位ではIdentity / Authority / Evidence / Mutable Ownership / Organizational Continuity / Canonical Consistency / Progressを守る。Git / GitHub / Worktrunk / mise / Supervisor / release branchはcurrent operating profileによる実装であり、Constitutionを満たす限り置換可能とする。
+> 最上位ではIdentity / Authority / Evidence / Mutable Ownership / Organizational Continuity / Canonical Consistency / Progressを守る。Git / GitHub / Worktrunk / mise / Supervisor / release branchはcurrent operating profileによる実装であり、Constitutionを満たす場合に限り置換可能とする。ただしGitHubの正本としての役割を変更するには明示的なpolicy revisionも必須とする。
 
 ## Execution model
 
