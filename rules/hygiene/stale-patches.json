@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "title": "Reject stale patches and migrations without completion evidence",
+  "summary": "Reject temporary patch or migration artifacts that remain in the repository after application is complete and they are no longer needed, unless machine-readable evidence records their status. Package patches and persistent database migration history that remain necessary for reproduction or compatibility are not covered by this rule.",
+  "rationale": "A leftover patch or one-off migration script is indistinguishable from live code and silently rots; requiring evidence forces an explicit keep-or-remove decision.",
+  "scope": {
+    "include": ["**/*.patch", "**/migrations/**", "**/migration/**", "**/*.sql"],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "tree.evidence",
+      "granularity": "project-global",
+      "config": {
+        "evidence": "*.status.json"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "db/migrations/**",
+      "reason": "Persistent database migration history is required for reproduction and compatibility and is never temporary.",
+      "contract": "database migration tooling contract"
+    },
+    {
+      "path": "patches/**",
+      "reason": "Package-manager patch directories (for example pnpm patchedDependencies) are consumed by the build and are permanent inputs.",
+      "contract": "package manager patch contract"
+    }
+  ],
+  "examples": {
+    "valid": [
+      { "path": "migrations/0012-add-index.sql", "note": "persistent migration history under an approved boundary" },
+      { "path": ".tmp/fix.patch.status.json", "note": "evidence file records the patch lifecycle" }
+    ],
+    "invalid": [
+      { "path": "fix-crash.patch", "note": "temporary patch with no status evidence" },
+      { "path": "scripts/migrate-old-schema.sh", "note": "one-off migration script with no completion evidence" }
+    ]
+  },
+  "message": "{path}: temporary patch/migration artifact lacks machine-readable status evidence",
+  "required": true,
+  "limitations": [
+    "The evidence convention (*.status.json sidecar) is the v0.1.0 mechanism; repositories may declare additional evidence forms as repository rules. Deciding whether a migration is truly complete still requires the evidence author to be truthful; the rule enforces presence, not correctness."
+  ]
+}
