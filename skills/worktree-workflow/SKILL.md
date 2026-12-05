@@ -323,3 +323,5 @@ Worktrunkから外れる場合は、少なくとも次を確認する。
 - Worktrunk固有hookがproject stackと不整合になる
 - host worktreeを使わないruntime modelへ移行する
 - comparative evalでWorktrunk-specific instructionの追加価値が消える
+
+Cleanup and prunable entries: [safe reclamation](references/resource-reclamation.md).

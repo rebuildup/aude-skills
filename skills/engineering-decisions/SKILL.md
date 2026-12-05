@@ -33,7 +33,7 @@ project内のtechnical/product decisionは原則として次の順で確認す�
 4. **current Operating Model**
 5. **applicable Practice contract / project-local quality・security・delivery profile**
 6. **coherent existing implementation evidence**
-7. framework/runtime/SDKのcurrent official guidance
+7. framework/runtime/SDKのapplicable official guidance
 8. established ecosystem convention
 9. local best judgment
 
@@ -110,9 +110,7 @@ PRのquality/readiness判定とlanding authority classificationを別々に行�
 
 ## 5. Unknownは調査してから判断する
 
-framework/runtime/API/toolのcurrent behaviorが判断材料ならofficial sourceを確認する。
-
-モデル知識だけでversion-sensitiveなfactを推測しない。
+外部挙動は解決済み版・feature・platformの公式資料、型、実装、契約を照合し、必要なら局所probe。取得不能は有限再試行・未確認明記・安全な範囲で継続。互換性を捏造せず、重大な未解決リスクのみ保留する。
 
 external sourceはevidenceであり、project-local policyを勝手に上書きする権限は持たない。
 
