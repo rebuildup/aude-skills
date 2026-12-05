@@ -20,8 +20,18 @@ case "$kind" in
   'HEAD '*) ;;
   *) exit 1 ;;
 esac
-primary=$(cd "${first#worktree }" && pwd -P)
 root=$(pwd -P)
+gitdir=$(cd "$(git rev-parse --absolute-git-dir)" && pwd -P)
+common=$(cd "$(git rev-parse --path-format=absolute --git-common-dir)" && pwd -P)
+if [ "$gitdir" = "$common" ]; then
+  # In a primary checkout --separate-git-dir may make porcelain report the
+  # metadata directory; the verified working top-level is authoritative.
+  primary="$root"
+else
+  primary=$(cd "${first#worktree }" && pwd -P)
+  actual=$(git -C "$primary" rev-parse --show-toplevel 2>/dev/null) || exit 1
+  [ "$(cd "$actual" && pwd -P)" = "$primary" ] || exit 1
+fi
 case "$root" in
   "$primary") ;;
   "$primary"/.tmp/worktrees/*)
