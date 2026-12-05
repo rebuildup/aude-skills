@@ -44,7 +44,7 @@ profileはdefaultであって目的ではありません。Constitutionのguaran
 
 - 正しい状態を作り直さない。変更不要も成功です。
 - userの未commit変更や、project-localにcustomizeされた内容を上書きしない。差分は統合します。
-- 既存のAgent Skillは、固定したrevisionまたは配布元のcurrent revisionと照合します。旧名のlockを移行する場合は、[`skill-selection`](./skills/skill-selection/SKILL.md) の導入手順を参照してください。配布元や採用済みrevisionを確かめられない場合は、未確認の範囲を報告してください。
+- 既存Skillの更新は [`skill-selection`](./skills/skill-selection/SKILL.md) に従う。aude-skillsは着手・再開時に最新正式版を解決し、採用済みtag/SHA/lockは証跡とする。
 - repository設定（`main` 保護、merge method）は、今回の依頼に設定変更が含まれ、操作権限がある場合に修復します。調査・提案の依頼では現状と差分を報告してください。期待値は対象projectのprofileと [`github-delivery`](./skills/github-delivery/SKILL.md) にあります。
 
 ## 3. 何をどこへ反映するか
@@ -107,6 +107,7 @@ root contractに書くもの:
 - source / workの正本: released state（`main`）、active release branch、Issue、secret providerがそれぞれどこか
 - bootstrapとvalidationの入口になるcommand（`mise install`、test / lint / buildのentry point等）
 - 作業開始の約束: Issue番号だけのbranch → 最初のmeaningful commit → push → すぐPR、という流れ。詳細は [`github-delivery`](./skills/github-delivery/SKILL.md) へのpointerにする
+- aude-skillsの版確認・更新は [`skill-selection`](./skills/skill-selection/SKILL.md) へroutingする。
 - userへ判断を返す条件は [`engineering-decisions`](./skills/engineering-decisions/SKILL.md) にある、というpointer
 - 文章を残す前には [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) を使う、というpointer
 - 2D視覚成果物・UIを新規設計または大きく再構成するprojectでは、導入済みで実fileが存在する [`design-discipline`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/design-discipline/SKILL.md) を配置・実装の前に読む短い条件付きpointerを置く（`design-skills` 公開tagへpinして `--copy` 導入し、未導入ならdangling pointerを置かない。既存の細部修正・確定済みCSS修正や文章のみのtaskには発火させない）
