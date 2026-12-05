@@ -58,7 +58,7 @@ integrationはstate/session detectionを改善するPracticeであり、project 
 
 Herdrの `worktree create` 等をWorktrunkの自動代替として使わない。workspace mechanismを変更する場合はADR-0017のrefinement contractで比較する。
 
-**実行場所の選択は本Skillの責務外**で、[`resource-efficiency`](../resource-efficiency/references/execution-placement.md) が正本。Herdrの到達性は接続の手段。
+**実行場所の選択は本Skillの責務外**（[正本](https://github.com/rebuildup/aude-skills/blob/main/skills/resource-efficiency/references/execution-placement.md)）。Herdrの到達性は接続の手段。
 
 ## Mapping
 
