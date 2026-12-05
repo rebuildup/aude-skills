@@ -75,4 +75,31 @@ if (cd "$tmp" && bash scripts/worktree/setup.sh); then fail "setup accepted syml
 rm "$tmp/.tmp"
 mv "$tmp/saved-tmp" "$tmp/.tmp"
 
+# Exercise actual linked worktrees, including paths with spaces.
+mkdir -p "$tmp/.tmp/worktrees"
+linked="$tmp/.tmp/worktrees/linked space"
+outside="$tmp/outside"
+git -C "$tmp" worktree add -q -b linked "$linked"
+(cd "$linked" && bash "$R/scripts/worktree/setup.sh") || fail "linked setup rejected"
+grep -qx 'WORKTREE_KEY=linked' "$linked/.tmp/worktree.env" || fail "linked key"
+git -C "$tmp" worktree add -q -b outside "$outside"
+if (cd "$outside" && bash "$R/scripts/worktree/setup.sh"); then fail "outside worktree accepted"; fi
+[ ! -e "$outside/.tmp" ] || fail "outside setup wrote state"
+git -C "$tmp" worktree remove --force "$outside"
+git -C "$tmp" worktree remove --force "$linked"
+
+# Bare repositories must not silently derive a parent as the management root.
+bare="$tmp/bare.git"
+git clone -q --bare "$tmp" "$bare"
+git -C "$bare" worktree add -q -b bare-linked "$tmp/bare-linked" HEAD
+if (cd "$tmp/bare-linked" && bash "$R/scripts/worktree/setup.sh"); then fail "bare-derived root accepted"; fi
+[ ! -e "$tmp/bare-linked/.tmp" ] || fail "bare setup wrote state"
+
+# A separate Git directory is not the project root.
+separate="$tmp/separate checkout"
+git init -q -b main --separate-git-dir="$tmp/metadata" "$separate"
+git -C "$separate" -c user.name=eval -c user.email=eval@example.invalid commit -q --allow-empty -m init
+(cd "$separate" && bash "$R/scripts/worktree/setup.sh") || fail "separate git dir rejected"
+[ -f "$separate/.tmp/worktree.env" ] || fail "separate checkout state missing"
+
 printf 'worktree-lifecycle-contract: PASS\n'
