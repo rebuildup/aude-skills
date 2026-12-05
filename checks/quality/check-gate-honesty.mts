@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { main } from "../gate-honesty/cli.mts";
+import { main } from "../../scripts/gate-honesty/cli.mts";
 
-export * from "../gate-honesty/index.mts";
+export * from "../../scripts/gate-honesty/index.mts";
 
 if (
   process.argv[1] &&

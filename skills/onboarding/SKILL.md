@@ -52,7 +52,7 @@ onboarding documentationは「READMEがある」ことではなく、fresh contr
 | 現行設計・永続仕様 | `docs/architecture.md`、独立契約のみ `docs/specs/<domain>.md`。Issueの計画・状態を複製しない |
 | 長期設計判断と理由 | `docs/adr/ADR-<number>.md`。通常の実装判断はIssue/PR |
 | 開発・障害対処・security・recovery | `docs/development.md`、`docs/troubleshooting.md`、`docs/security.md`、`docs/recovery.md`。独立したreader taskがなければ入口文書へ統合 |
-| release手順・継続利用するupgrade文書 | `docs/release.md`、版固有の独立契約のみ `docs/releases/v<version>.md`。公開履歴はGitHub Release、計画はIssue/Linear |
+| release手順・継続利用するupgrade文書 | `docs/release.md`、版固有の独立契約のみ `docs/releases/v<version>.md`。公開履歴はGitHub Release、計画はGitHub Issue |
 | 公開・配布用asset（画像・動画等） | 所有application/packageの `public/<asset>`。独立した意味のあるasset群のみdomainを切る。内部build入力はnative SDK必須位置 |
 | 製品source・型・schema | package-rootの `src/<domain>`（native既定位置がある場合はそれ）。型・schemaは所有domainに隣接 |
 | test・fixture | 対象隣の `<subject>.test.<ext>` / native test module。外部consumerとして実行するtestのみ `tests/<behavior>.<ext>`。必要な恒久fixtureはtest隣の `<subject>.fixtures/`、生成fixtureは `.tmp/runs/<attempt-id>/` |

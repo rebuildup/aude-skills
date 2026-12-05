@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 import { inspect } from "./check.mts";
 function project(files: Record<string, string>, fn: (root: string) => void) {
@@ -132,7 +132,7 @@ test("missing shell tools are execution errors, not invalid configuration", asyn
   project({ "run.sh": "#!/bin/bash\necho valid\n" }, (root) => {
     const result = spawnSync(
       process.execPath,
-      [resolve("scripts/quality/check.mts"), root],
+      [resolve("checks/quality/check.mts"), root],
       { encoding: "utf8", env: { ...process.env, PATH: "" } },
     );
     assert.equal(result.status, 2, result.stdout + result.stderr);

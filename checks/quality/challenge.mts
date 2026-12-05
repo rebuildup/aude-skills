@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const scratch = mkdtempSync(join(tmpdir(), "project-quality-suite-"));
+mkdirSync(".tmp", { recursive: true });
+const scratch = mkdtempSync(join(resolve(".tmp"), "project-quality-suite-"));
 try {
   const suite = join(scratch, "cases.json");
   writeFileSync(
     suite,
     JSON.stringify(
       {
-        command: [process.execPath, resolve("scripts/quality/check.mts"), "."],
+        command: [process.execPath, resolve("checks/quality/check.mts"), "."],
         timeoutMs: 30000,
         cases: [
           {

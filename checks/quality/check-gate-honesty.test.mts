@@ -8,7 +8,7 @@ import {
   verifySchemaIndexes,
 } from "./check-gate-honesty.mts";
 
-test("scripts/quality/check-gate-honesty.mts facade exposes deterministic gate honesty verifiers", () => {
+test("checks/quality/check-gate-honesty.mts facade exposes deterministic gate honesty verifiers", () => {
   const validSha = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 
   const execRes = checkTestExecution({

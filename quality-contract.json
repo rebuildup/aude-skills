@@ -4,7 +4,7 @@
   "organization",
   "skills",
   "catalog",
-  "scripts/quality",
+  "checks/quality",
   "formal",
   "PROMPT.ja.md",
   "CONTRIBUTING.md",

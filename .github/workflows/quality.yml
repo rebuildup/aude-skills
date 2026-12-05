@@ -1,4 +1,4 @@
-name: eval-controls
+name: Repository quality
 on:
   pull_request:
   push:
@@ -28,7 +28,7 @@ jobs:
         run: bun run quality:structure
       - name: Reject newly added Python scripts on PR diff
         if: github.event_name == 'pull_request'
-        run: node scripts/quality/check-new-python.mts --base "${{ github.event.pull_request.base.sha }}" --head HEAD
+        run: node checks/quality/check-new-python.mts --base "${{ github.event.pull_request.base.sha }}" --head HEAD
       - name: Check workflow gate honesty
         run: bun run quality:workflow-honesty
       - name: Test gate honesty and verify real execution count
@@ -58,8 +58,8 @@ jobs:
       - name: Verify skill catalog, lock and context budget
         run: |
           bun catalog/validate.mts
-          bun scripts/quality/check-skill-lock.mts
-          bun scripts/quality/check-context-budget.mts
+          bun checks/quality/check-skill-lock.mts
+          bun checks/quality/check-context-budget.mts
       - name: Test worktree lifecycle
         run: bash scripts/worktree/lifecycle.test.sh
       - name: Test skill materialization validation
