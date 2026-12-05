@@ -70,6 +70,29 @@ devices herdr <id>    # Attach to its intended remote Herdr session
 
 These are commands from the *separate* dotfiles Practice, **not** an installation or an implementation of `devices` by aude-skills. For a remote GUI test, Herdr is the terminal/log/agent channel; use a separately authorized GUI automation/human observation path. For non-intrusive GUI execution and modal/alert handling, apply the installed [`debug-execution`](../skills/debug-execution/SKILL.md) skill when applicable. Verify actual tool versions, session identity and behavior before using this in unattended operation.
 
+## Capacity, margin and generation
+
+A placement that ignores the target's own capacity contract fails in the same way as the capacity problem: the device is selected while it still has room, and the job then writes its output until the margin is gone.
+
+| Rule | Meaning |
+| --- | --- |
+| Margin is a device contract | Each device defines the free space and memory it must keep for safe continued development. The margin is met by bringing the device above it; a threshold is never relaxed to make a check pass. |
+| Free space is read with the generation rate | 50 GiB free against 30 GiB per day is two days of headroom, not a margin. |
+| The job's own consumption counts | Compare free space against the margin **plus** what the job will write. A device above its margin today can be below it after the build. |
+| Physical host group counts once | Windows native and its WSL guest share one budget (see above). |
+| Unobserved is not free | Probe the candidate or state the uncertainty; never schedule heavy work on an unmeasured device. |
+| Regenerable output is reclaimed, not assumed | Device hygiene mechanisms reclaim regenerable build output on a device-specific schedule. A device that generates faster than its reclaim window keeps less headroom; that difference is a placement signal, never a reason to lower the margin. |
+
+Observed snapshot (2026-12-05, personal development environment; an example of measurements, not a constant):
+
+| Device | Free space | Memory | Note |
+| --- | --- | --- | --- |
+| macOS | 44 GiB (margin 30 GiB) | 56% free | 460 GB disk shared by the checkout fleet and parallel Rust builds; about 30 GiB of output generated per day |
+| WSL | 158 GiB (margin 100 GiB) | 17 GiB available | Linux toolchain and self-hosted CI runners; shares the host budget with Windows |
+| Windows | 53 GiB (margin 20 GiB) | 12 GiB available | Native GUI and Windows-specific builds; shares the budget with WSL |
+
+Re-read the current measurement for every decision; the margin values belong to each device's own contract.
+
 ## Non-negotiable negative contract
 
 - Never infer task completion, successful validation, resource ownership, authority or cancellation from `herdr idle/done`, pane ID, UI placement or mere SSH connectivity.

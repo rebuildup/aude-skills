@@ -11,7 +11,7 @@ Layer: **Practice**. Preserve quality, reproducibility, changes and authority.
 2. Classify target: ACTIVE (positive use evidence), PROTECTED (durable/required), RELEASABLE (positive release evidence), UNKNOWN (insufficient evidence).
 3. Read the primary route. Start with one reference, at most two for initial triage; add only for a specific unresolved question.
 4. Compare keep, configuration change, selective reclaim and no action. Verify outcome and preservation.
-5. When capacity is the bottleneck and the work can run elsewhere, decide the execution location by required capabilities, observed capacity on that device, then explicit alternative, wait or blocked; a device below its operating margin is not a candidate for new heavy work.
+5. When capacity is the bottleneck and the work can run elsewhere, apply [execution placement](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-placement.md): required capabilities, observed capacity on that device including the job's own consumption, then explicit alternative, wait or blocked. A device below its operating margin is not a candidate for new heavy work.
 
 ## Safety
 
@@ -32,7 +32,7 @@ Layer: **Practice**. Preserve quality, reproducibility, changes and authority.
 | Single build/test CPU, memory, I/O | [compute](references/compute-time.md) |
 | SSH, port, local service, transfer | [connectivity](references/connectivity.md) |
 | Media, log, evidence | [generated media](references/generated-media.md) |
-| Execution location, capacity and load placement across devices | [execution placement](references/execution-placement.md) |
+| Execution location, capacity and load placement across devices | [execution placement](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-placement.md) |
 
 Agent fan-out: [parallel-orchestration](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/SKILL.md); required verification: [quality-gate](https://github.com/rebuildup/aude-skills/blob/main/skills/quality-gate/SKILL.md); agent recovery: [agent-recovery](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-recovery/SKILL.md). Load only for relevant decisions. If optional peer absent, resolve its canonical adopted revision or defer that operation. res is optional; its commands belong to its own docs. Distinguish observed, documented, estimated and unknown evidence. No blanket deletion, shared mutable targets, weaker security or skipped gates.
 
