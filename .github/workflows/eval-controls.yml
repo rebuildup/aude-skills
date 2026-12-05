@@ -45,10 +45,10 @@ jobs:
         run: bun run test:release-batching
       - name: Test release scope and authority reconciliation controls
         run: bun run test:scope-authority
-      - name: Test TypeScript interaction and Linear controls
-        run: |
-          bun run test:interaction
-          bun run test:linear
+      - name: Test TypeScript interaction controls
+        run: bun run test:interaction
+      - name: Verify GitHub-only source of truth
+        run: node --test checks/github-only/sot.test.mts
       - name: Test canonical requirement handoff grader
         run: node --test evals/policy-evaluation/requirement-handoff.test.mts
       - name: Test delivery-status classification and CLI safety

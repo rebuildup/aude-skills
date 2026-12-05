@@ -2,7 +2,7 @@
 
 > 移行案内: 本リポジトリの正本名称は `rebuildup/aude-skills`（旧称 `rebuildup/project-init`、repository ID `1328121003` 不変）です。過去の指示や handoff に旧称が現れても同一リポジトリとして再解決してください（移行状況: [Issue #212](https://github.com/rebuildup/aude-skills/issues/212)）。
 
-このリポジトリのAIエージェント開発環境を初期化、または再整備してください。通常の `/init` の代わり、または補強として使います。
+このリポジトリのAIエージェント開発環境を初期化、または再整備してください。[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)に従い、廃止済みの連携・skill・設定・routing・lockを除去してください。通常の `/init` の代わり、または補強として使います。
 
 このpromptが持つのは**初期化の手順と、詳細ruleの正本へのrouting**だけです。ruleの中身はここに書き写さず、下の正本を読んで適用してください。
 
@@ -56,7 +56,7 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 | 実装判断の優先順位、userへ返す判断と返さない判断、設計・ADR・tool選定 | [`engineering-decisions`](./skills/engineering-decisions/SKILL.md) |
 | 非自明なfeature / architecture / product designの実装前整理 | [`design-refinement`](./skills/design-refinement/SKILL.md) |
 | Issue / ticket branch / PR lifecycle / stacked PR / release PR / `main` 保護 / merge method | [`github-delivery`](./skills/github-delivery/SKILL.md)、profile |
-| release planning（標準profileではLinear） | profile、[`linear-release-control`](./skills/linear-release-control/SKILL.md) |
+| release planning | profile、[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)、[`github-delivery`](./skills/github-delivery/SKILL.md) |
 | 中長期の見積もり | [`agent-delivery-estimation`](./skills/agent-delivery-estimation/SKILL.md) |
 | subagentの分解・委譲・immutable snapshot / result・並列化 | [`parallel-orchestration`](./skills/parallel-orchestration/SKILL.md) |
 | Herdrを使うSupervisor運用 | [`herdr-runtime`](./skills/herdr-runtime/SKILL.md) |
@@ -66,7 +66,6 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 | workerごとの独立runtime、host / provider差の吸収 | [`sandbox-runtime`](./skills/sandbox-runtime/SKILL.md) |
 | Worktrunk、Rust / Cargoのbuild cache、frontendに依存しないworktree lifecycle | [`worktree-workflow`](./skills/worktree-workflow/SKILL.md) |
 | ディスク・CPU・ネットワーク・時間の浪費を価値/品質/再現性/変更保全を維持して削減する判断 | [`resource-efficiency`](./skills/resource-efficiency/SKILL.md) |
-| Orcaをfrontendとして併用する場合 | [`orca-frontend`](./skills/orca-frontend/SKILL.md) |
 | 要求保存・新規実装/追加時の全体整合・アンチケース排除・改善比較 | [`system-quality`](./skills/system-quality/SKILL.md) |
 | 新規実装・追加・変更時の責務・階層・識別子の命名 | [`code-naming`](./skills/code-naming/SKILL.md) |
 | quality gate、verification level、CI | [`quality-gate`](./skills/quality-gate/SKILL.md) |
@@ -115,7 +114,7 @@ root contractに書くもの:
 - GUIを伴い得るデバッグ・動作確認では、導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md) へ短いpointerを置く。実行経路を選ぶ場面だけ発火させ、実GUIが必要な検証を省略しない。
 - 復旧の入口: 会話履歴ではなくIssue / PR / branch / checkpointから再開する。詳細は [`agent-recovery`](./skills/agent-recovery/SKILL.md)
 - top-level agent委譲を行うprojectでは、`templates/agent-routing/` のroute契約と起動CLIをproject-localにmaterializeする。runtime / provider を同じroot contractへ直接hardcodeせず、task roleと設定ファイルへのpointerだけを記す。無断provider fallbackやnative subagent置換を禁止する境界も指す
-- worktreeを使うprojectでは、作成・削除時の処理の入口（`mise run worktree:setup` / `worktree:teardown`）。aude-skillsの `scripts/worktree/`、`.config/wt.toml`、`orca.yaml` を写して調整する（[`worktree-workflow`](./skills/worktree-workflow/SKILL.md)）
+- worktreeを使うprojectでは、作成・削除時の処理の入口（`mise run worktree:setup` / `worktree:teardown`）。aude-skillsの `scripts/worktree/`、`.config/wt.toml` を写して調整する（[`worktree-workflow`](./skills/worktree-workflow/SKILL.md)）
 - 下のhouse ruleのうち、そのprojectに該当するもの
 - 能力ごとの担当表：採用したSkill（外部Skillを含む）と使う場面。手動起動のSkillはpathも書く
 
