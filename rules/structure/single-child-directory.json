@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Reject directories that contain a single child entry",
+  "summary": "Reject a directory whose only child is one entry, because the level adds no structure and should be collapsed (src/parser/token.ts becomes src/token.ts). Deletions that reduce a directory to a single child are violations too, since the whole index tree is evaluated.",
+  "rationale": "A hierarchy level that groups exactly one entry carries no classification value; removing it keeps paths shorter without losing meaning.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "tree.child-count",
+      "granularity": "directory-local",
+      "config": {
+        "child_count": 1,
+        "count_files": true,
+        "count_directories": true
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "src/**/index.ts",
+      "reason": "Package, module, and route boundaries may require a directory that currently holds one entry.",
+      "contract": "package.json exports / framework routing conventions"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/parser/token.ts",
+      "src/git/status.ts",
+      "src/workspace/state.ts"
+    ],
+    "invalid": [
+      { "path": "src/parser/", "note": "contains only token.ts; collapse to src/token.ts" },
+      { "path": "src/feature/", "note": "contains only index.ts after siblings were deleted; collapse or restore structure" }
+    ]
+  },
+  "message": "{path}: directory has a single child entry; collapse the redundant level",
+  "required": true
+}

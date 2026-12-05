@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "title": "Do not repeat the parent directory token in a child name",
+  "summary": "Reject hierarchies where a child entry repeats a token already carried by its parent directory (workspace/workspace-state.ts). Framework-mandated names are exempt through exceptions, not through this check.",
+  "rationale": "A name that repeats information the path already supplies adds no distinction and obscures the real responsibility of the entry.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.hierarchy",
+      "granularity": "directory-local",
+      "config": {
+        "relation": "parent-child-shared-token"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "**/mod.rs",
+      "reason": "Rust module entry files are framework-mandated names.",
+      "contract": "Rust module system"
+    },
+    {
+      "path": "**/index.ts",
+      "reason": "Package and framework entry conventions may fix the leaf name.",
+      "contract": "package.json exports / framework routing conventions"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/workspace/state.ts",
+      "src/parser/token.ts",
+      "src/git/status.ts"
+    ],
+    "invalid": [
+      { "path": "src/workspace/workspace-state.ts", "note": "workspace repeats the parent token" },
+      { "path": "src/git/git-status.ts", "note": "git repeats the parent token" }
+    ]
+  },
+  "message": "{path}: child name repeats a token already carried by its parent directory",
+  "required": true
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "title": "Reject arbitrary abstract classification directories",
+  "summary": "Deny registered abstract classification tokens (common, misc, helpers, utils, internal, external, integration, e2e and similar) when used as arbitrary directory or file names without an approved use or a real boundary. Meaningful proper names are required instead; the rule does not judge similarity of responsibilities by string comparison alone.",
+  "rationale": "Abstract buckets collect unrelated responsibilities and hide structure. A directory earns a generic name only through an explicit approved use or an actual package/module/route/public boundary.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.token",
+      "granularity": "file-local",
+      "config": {
+        "map": {
+          "common": "abstract classification",
+          "misc": "abstract classification",
+          "helpers": "abstract classification",
+          "utils": "abstract classification",
+          "internal": "abstract classification",
+          "external": "abstract classification",
+          "integration": "abstract classification",
+          "e2e": "abstract classification"
+        },
+        "match": "any-segment"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "tests/e2e/**",
+      "reason": "End-to-end test suites are an approved, real boundary in this convention.",
+      "contract": "test suite layout convention"
+    },
+    {
+      "path": "**/internal/**",
+      "reason": "Package-internal source directories may be mandated by the package manager or framework.",
+      "contract": "package manager / framework layout contract"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/git/status.ts",
+      "src/workspace/state.ts",
+      "tests/e2e/hook.spec.ts"
+    ],
+    "invalid": [
+      { "path": "src/utils/string.ts", "note": "utils is an abstract bucket; name the responsibility" },
+      { "path": "src/helpers/format.ts", "note": "helpers is an abstract bucket" },
+      { "path": "src/common/types.ts", "note": "common is an abstract bucket" },
+      { "path": "src/misc/log.ts", "note": "misc is an abstract bucket" },
+      { "path": "src/internal/client.ts", "note": "internal is an abstract bucket unless a real boundary exists" }
+    ]
+  },
+  "message": "{path}: abstract classification name without an approved use or real boundary; use a name that states the responsibility",
+  "required": true,
+  "limitations": [
+    "Whether a generic name marks a real package/module/route/public boundary is decided by the exceptions of the adopting repository, not by this rule; the rule only rejects the arbitrary use of registered tokens."
+  ]
+}

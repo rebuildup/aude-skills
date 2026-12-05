@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "title": "Reject fixtures without explicit test references or discovery contracts",
+  "summary": "Reject fixture files that are not referenced by any test and have no automatic discovery contract. Fixtures that can be generated must match their registered generator output.",
+  "rationale": "Unreferenced fixtures are dead weight that silently drift from the code they were meant to exercise.",
+  "scope": {
+    "include": ["**/fixtures/**", "**/fixture/**", "**/__fixtures__/**", "**/testdata/**"],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "knip",
+      "granularity": "project-global",
+      "config": {
+        "issue_types": ["files"]
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "**/fixtures/**",
+      "reason": "Fixture directories registered as automatic discovery roots in the repository's test configuration are real contracts.",
+      "contract": "repository test framework discovery configuration"
+    }
+  ],
+  "examples": {
+    "valid": [
+      { "path": "tests/fixtures/sample.json", "note": "referenced by tests/parse.test.ts" },
+      { "path": "src/parser/__fixtures__/golden.ts", "note": "discovered automatically by the test runner" }
+    ],
+    "invalid": [
+      { "path": "tests/fixtures/old-sample.json", "note": "no test references it and no discovery contract covers it" }
+    ]
+  },
+  "message": "{path}: fixture is not referenced by any test and has no discovery contract",
+  "required": true,
+  "limitations": [
+    "Generation consistency for generatable fixtures requires the repository's registered generator command, which is enforced by the generated-drift rule and the command adapter, not by this rule."
+  ]
+}
