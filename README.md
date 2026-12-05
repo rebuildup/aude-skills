@@ -16,7 +16,7 @@
 - [`catalog/`](./catalog/) — 能力の一覧と、外部を含むSkill候補の評価記録。導入するSkillの選定に使う（[`skill-selection`](./skills/skill-selection/SKILL.md)）
 - [`docs/adr/`](./docs/adr/) — long-lived decision history
 
-現在の標準は [release-driven solo development profile](./organization/profiles/release-driven-solo.md) です。GitHub / Linear / release branch / Worktrunk / mise等の既存workflowはここで維持されます。
+現在の標準は [release-driven solo development profile](./organization/profiles/release-driven-solo.md) です。GitHub / release branch / Worktrunk / mise等の既存workflowはここで維持されます。
 
 ## Usage
 
@@ -43,17 +43,17 @@ npx skills add rebuildup/aude-skills --list
 対話的に選択して current project へ導入:
 
 ```bash
-bunx skills add rebuildup/aude-skills
+bunx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>"
 # or
-npx skills add rebuildup/aude-skills
+npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>"
 ```
 
 特定のSkillと、その必須依存を導入:
 
 ```bash
-bunx skills add rebuildup/aude-skills --skill quality-gate system-quality code-naming --copy
+bunx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill quality-gate system-quality code-naming --copy
 # or
-npx skills add rebuildup/aude-skills --skill quality-gate system-quality code-naming --copy
+npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill quality-gate system-quality code-naming --copy
 ```
 
 `metadata.requires-skills` に記載された推移的な依存も同時に導入します。既存projectの選定・移行手順は [`skill-selection`](./skills/skill-selection/SKILL.md#4-導入する) を参照してください。
@@ -61,22 +61,22 @@ npx skills add rebuildup/aude-skills --skill quality-gate system-quality code-na
 Codex を明示して導入:
 
 ```bash
-bunx skills add rebuildup/aude-skills --agent codex
+bunx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --agent codex
 # or
-npx skills add rebuildup/aude-skills --agent codex
+npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --agent codex
 ```
 
 全 Skill を Codex に導入:
 
 ```bash
-bunx skills add rebuildup/aude-skills --skill '*' --agent codex
+bunx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*' --agent codex
 # or
-npx skills add rebuildup/aude-skills --skill '*' --agent codex
+npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*' --agent codex
 ```
 
 `-g` / `--global` を付けると project-local ではなく user scope に導入できます。
 
-既にSkillが導入済みでも、それだけで「更新不要」と判断しません。明示的にversionをpin/freezeしていない限り、配布元のcurrent revision/contentとの差分を確認し、変更があればproject-local customizationを保持しながらreconcile/updateします。配布元やrevisionを確認できない場合も、agentが独断で据え置き扱いにはしません。
+`<tag>` は [最新正式Release](https://github.com/rebuildup/aude-skills/releases/latest) で実行時に解決する。着手・再開時に最新版を確認し、差分があればproject-local設定を保持して更新する。採用したtag/SHA/lockは証跡であって将来の固定条件ではない。例外・導入手順は [`skill-selection`](./skills/skill-selection/SKILL.md#4-導入する) を参照する。
 
 > [!IMPORTANT]
 > `bunx skills add` / `npx skills add` が導入するのは `skills/` 配下の Agent Skills です。ルートの [`PROMPT.ja.md`](./PROMPT.ja.md) は初期化用の prompt であり、Skills CLI によって自動実行・適用されるものではありません。
@@ -95,7 +95,7 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
 
 ## Delivery model
 
-標準deliveryはGitHub IssuesとPull Requestsを中心とし、**1週間のplanning checkpointと適応的なrelease batching** を組み合わせます。週次終了は自動リリースのtriggerではありません。release planning / health / portfolio control plane は **Linear** に統一し、GitHub Projects は標準運用へ導入しません。GitHub Issues は implementation / dependency の durable SoT として維持します。
+標準deliveryはGitHub IssuesとPull Requestsを中心とし、**1週間のplanning checkpointと適応的なrelease batching** を組み合わせます。週次終了は自動リリースのtriggerではありません。計画・health・portfolio・実装・依存・検証を含む正本はGitHubのみに固定します。[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)を参照してください。
 
 - `main` = released/integrated source state
 - `release-x-y-z` = target version integration branch（開発中は常時release-readyでなく、ticketを自律統合して集約。重いCI/実機受入は原則candidate freeze後）
@@ -156,9 +156,7 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
    ├─ idea-discovery/
    ├─ herdr-runtime/
    ├─ interaction-discipline/
-   ├─ linear-release-control/
    ├─ onboarding/
-   ├─ orca-frontend/
    ├─ parallel-orchestration/
    ├─ policy-evaluation/
    ├─ quality-gate/
@@ -183,11 +181,11 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
 - [`ADR-0028`](./docs/adr/ADR-0028.md) — 初期化promptをroutingに縮約し、英語版を廃止。
 - [`ADR-0029`](./docs/adr/ADR-0029.md) — 能力の一覧と候補記録による、再現可能なSkill選定。
 - [`ADR-0030`](./docs/adr/ADR-0030.md) — [writing-discipline](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)をwriting-skillsへ一本化し、導入した複製をhashで検査する。
-- [`ADR-0031`](./docs/adr/ADR-0031.md) — worktree lifecycleをfrontendから独立させ、Orcaを任意のfrontendとして併用する。
+- [`ADR-0031`](./docs/adr/ADR-0031.md) — worktree lifecycleのfrontend非依存性（旧frontend採用部分は撤廃）。
 - [`ADR-0013`](./docs/adr/ADR-0013.md) — WSL/Linux の worktree 運用を Worktrunk へ集約する default layer 採用。
-- [`ADR-0014`](./docs/adr/ADR-0014.md) — GitHub execution state を canonical としたまま Linear を optional release control plane として導入する境界。
+- [`ADR-0014`](./docs/adr/ADR-0014.md) — historical planning decision（現行の正本規定で失効）。
 - [`ADR-0015`](./docs/adr/ADR-0015.md) — advisory maintenance と active source audit を分離し、coverage-led security auditを標準化する判断。
-- [`ADR-0016`](./docs/adr/ADR-0016.md) — current release-driven profileのLinear / version / `main` protection / Worktrunk defaults。
+- [`ADR-0016`](./docs/adr/ADR-0016.md) — current release-driven profileのversion / `main` protection / Worktrunk defaults。
 - [`ADR-0017`](./docs/adr/ADR-0017.md) — Constitution / Operating Model / Practice / Skillを分離し、refinement・policy decay・formal modelを導入するorganizational architecture。
 - [`ADR-0018`](./docs/adr/ADR-0018.md) — current release-driven profileのPR landingをmerge commitへ固定し、squash/rebase mergeを無効化する判断。
 - [`ADR-0022`](./docs/adr/ADR-0022.md) — miseをproject-local toolchain/bootstrapの標準Practiceとして採用し、native version source・Nix/containerとの責務境界を定義する判断。
@@ -208,7 +206,7 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
 
 - [`parallel-orchestration`](./skills/parallel-orchestration/SKILL.md) — Worker / Supervisor role、attempt-class routing、subagent 分解・snapshot/result・stack-ready dependency 統合
 - [`sandbox-runtime`](./skills/sandbox-runtime/SKILL.md) — isolated runtime と cross-platform portability
-- [`github-delivery`](./skills/github-delivery/SKILL.md) — Issues / weekly planning + adaptive release batching / stacked PR / PR state lifecycle。release planning / health / portfolio control planeはLinearに統一
+- [`github-delivery`](./skills/github-delivery/SKILL.md) — Issues / weekly planning + adaptive release batching / stacked PR / PR state lifecycle。release planning / health / portfolioもGitHubに固定
 - [`herdr-runtime`](./skills/herdr-runtime/SKILL.md) — Herdrをoptional Supervisor/session Practiceとして使う時のagent lifecycle mapping / agent-driven fan-out / recovery boundary
 - [`supervisor-boundary`](./skills/supervisor-boundary/SKILL.md) — dedicated Supervisorの直接実装を防ぐ権限契約。`templates/supervisor-boundary/` にClaude Code用deny-by-default参考hookを用意（OS/credential/Broker境界の実機検証は別途必須）
 - `templates/agent-routing/` — role別のtop-level委譲先をHerdr + dotfilesの統一`agent` launcherへ固定する参照CLI。run/evalは環境別に検証が必要
@@ -226,15 +224,13 @@ npx skills add rebuildup/aude-skills --skill '*' --agent codex
 - [`design-refinement`](./skills/design-refinement/SKILL.md) — 実装前 evidence-first design / unknown 分解 / scope-risk 調整 / trade-off documentation
 - [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) — reader-oriented writing。正本は [rebuildup/writing-skills](https://github.com/rebuildup/writing-skills) で、このrepositoryは `.claude/skills/` にlock付きで導入している
 - [`interaction-discipline`](./skills/interaction-discipline/SKILL.md) — agent ownership / blocker presentation / one-question escalation / tangent defer / persistent prose routing
-- [`linear-release-control`](./skills/linear-release-control/SKILL.md) — Linear を標準 release planning / health / portfolio control plane として使う契約
 - [`worktree-workflow`](./skills/worktree-workflow/SKILL.md) — Worktrunk を WSL/Linux の標準 worktree 操作 layer として使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle
 - [`idea-discovery`](./skills/idea-discovery/SKILL.md) — 既存の延長ではない発想を求められた時に、候補の順位づけではなく一つの考えを使って生まれる問いと成果で進め、後付けの正当化と区別する（仮説段階）
-- [`orca-frontend`](./skills/orca-frontend/SKILL.md) — Orcaを任意のworktree / agent terminal frontendとして併用し、lifecycle・作業の正本・orchestration stateをOrcaに依存させない
 - [`skill-selection`](./skills/skill-selection/SKILL.md) — 能力ごとに担当Skillを1つ決め、外部Skillを個別に導入して `skills-lock.json` と採否を記録する
 
 Lean 4の証明作成・修正には、[公式 `leanprover/skills`](https://github.com/leanprover/skills) の [`lean-proof`](https://github.com/leanprover/skills/blob/7d3da028/skills/lean-proof/SKILL.md) を優先候補とします。Mathlib本体をビルドする場合に限り [`mathlib-build`](https://github.com/leanprover/skills/blob/7d3da028/skills/mathlib-build/SKILL.md) も候補になります。対象projectの [`skill-selection`](./skills/skill-selection/SKILL.md) で必要性を判定して個別導入し、上流Skillをこのrepositoryに複製・再実装しません。
 
 ## Core principle
 
-> Constitutionはtool/provider-independentなorganizational propertyだけを定義する。現在のGitHub / Linear / release branch / Worktrunk / mise / Skill等は、それらを満たすOperating Model / Practiceであり、同等以上のguaranteeを示せるより良い手段へ置換できる。agentはprocedure compliance自体ではなく、Constitutionとexplicit decisionの制約下でproject全体を最適化する。
+> Constitutionはtool/provider-independentなorganizational propertyだけを定義する。現在のGitHub / release branch / Worktrunk / mise / Skill等は、それらを満たすOperating Model / Practiceであり、同等以上のguaranteeを示せるより良い手段へ置換できる。agentはprocedure compliance自体ではなく、Constitutionとexplicit decisionの制約下でproject全体を最適化する。
 
