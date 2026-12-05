@@ -43,17 +43,17 @@ npx skills add rebuildup/aude-skills --list
 対話的に選択して current project へ導入:
 
 ```bash
-bunx skills add rebuildup/aude-skills
+bunx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>"
 # or
-npx skills add rebuildup/aude-skills
+npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>"
 ```
 
 特定のSkillと、その必須依存を導入:
 
 ```bash
-bunx skills add rebuildup/aude-skills --skill quality-gate system-quality code-naming --copy
+bunx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill quality-gate system-quality code-naming --copy
 # or
-npx skills add rebuildup/aude-skills --skill quality-gate system-quality code-naming --copy
+npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill quality-gate system-quality code-naming --copy
 ```
 
 `metadata.requires-skills` に記載された推移的な依存も同時に導入します。既存projectの選定・移行手順は [`skill-selection`](./skills/skill-selection/SKILL.md#4-導入する) を参照してください。
@@ -61,22 +61,22 @@ npx skills add rebuildup/aude-skills --skill quality-gate system-quality code-na
 Codex を明示して導入:
 
 ```bash
-bunx skills add rebuildup/aude-skills --agent codex
+bunx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --agent codex
 # or
-npx skills add rebuildup/aude-skills --agent codex
+npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --agent codex
 ```
 
 全 Skill を Codex に導入:
 
 ```bash
-bunx skills add rebuildup/aude-skills --skill '*' --agent codex
+bunx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*' --agent codex
 # or
-npx skills add rebuildup/aude-skills --skill '*' --agent codex
+npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*' --agent codex
 ```
 
 `-g` / `--global` を付けると project-local ではなく user scope に導入できます。
 
-既にSkillが導入済みでも、それだけで「更新不要」と判断しません。明示的にversionをpin/freezeしていない限り、配布元のcurrent revision/contentとの差分を確認し、変更があればproject-local customizationを保持しながらreconcile/updateします。配布元やrevisionを確認できない場合も、agentが独断で据え置き扱いにはしません。
+`<tag>` は [最新正式Release](https://github.com/rebuildup/aude-skills/releases/latest) で実行時に解決する。着手・再開時に最新版を確認し、差分があればproject-local設定を保持して更新する。採用したtag/SHA/lockは証跡であって将来の固定条件ではない。例外・導入手順は [`skill-selection`](./skills/skill-selection/SKILL.md#4-導入する) を参照する。
 
 > [!IMPORTANT]
 > `bunx skills add` / `npx skills add` が導入するのは `skills/` 配下の Agent Skills です。ルートの [`PROMPT.ja.md`](./PROMPT.ja.md) は初期化用の prompt であり、Skills CLI によって自動実行・適用されるものではありません。
