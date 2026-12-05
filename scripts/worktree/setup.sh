@@ -1,11 +1,48 @@
 #!/usr/bin/env bash
-# Prepare the current worktree. Every worktree frontend (Worktrunk, Orca,
+# Prepare the current worktree. Every worktree frontend (Worktrunk,
 # plain git) calls this through `mise run worktree:setup`, so a worktree ends
 # up in the same state no matter which tool created it. Safe to run repeatedly.
 set -euo pipefail
 
 root=$(git rev-parse --show-toplevel)
 cd "$root"
+
+# Setup detects drift; the frontend must prevent external creation.
+# The first porcelain record is the main worktree, even with --separate-git-dir.
+# NUL-delimited fields preserve spaces, newlines and non-ASCII paths.
+{
+  IFS= read -r -d '' first
+  IFS= read -r -d '' kind
+} < <(git worktree list --porcelain -z)
+case "$first" in 'worktree '*) ;; *) exit 1 ;; esac
+case "$kind" in
+  bare) printf '%s\n' 'bare repository requires an explicitly provisioned project root' >&2; exit 1 ;;
+  'HEAD '*) ;;
+  *) exit 1 ;;
+esac
+root=$(pwd -P)
+gitdir=$(cd "$(git rev-parse --absolute-git-dir)" && pwd -P)
+common=$(cd "$(git rev-parse --path-format=absolute --git-common-dir)" && pwd -P)
+if [ "$gitdir" = "$common" ]; then
+  # In a primary checkout --separate-git-dir may make porcelain report the
+  # metadata directory; the verified working top-level is authoritative.
+  primary="$root"
+else
+  primary=$(cd "${first#worktree }" && pwd -P)
+  actual=$(git -C "$primary" rev-parse --show-toplevel 2>/dev/null) || exit 1
+  [ "$(cd "$actual" && pwd -P)" = "$primary" ] || exit 1
+fi
+case "$root" in
+  "$primary") ;;
+  "$primary"/.tmp/worktrees/*)
+    id=${root#"$primary"/.tmp/worktrees/}
+    case "$id" in ''|*/*) exit 1 ;; esac ;;
+  *) printf '%s\n' "worktree outside project .tmp/worktrees: $root" >&2; exit 1 ;;
+esac
+[ ! -L "$primary/.tmp" ] && [ ! -L "$primary/.tmp/worktrees" ] && [ ! -L "$root/.tmp" ] || exit 1
+mkdir -p "$root/.tmp"
+[ "$(cd "$root/.tmp" && pwd -P)" = "$root/.tmp" ] || exit 1
+export TMPDIR="$root/.tmp" TMP="$root/.tmp" TEMP="$root/.tmp"
 
 # Derive per-worktree values from the branch, not from a frontend template.
 branch=$(git branch --show-current)
@@ -14,9 +51,11 @@ checksum=$(printf '%s' "$key" | cksum | cut -d' ' -f1)
 port=$((20000 + checksum % 10000))
 
 # Write atomically so a concurrent or interrupted run never leaves a partial file.
-tmp=$(mktemp "$root/.worktree.env.XXXXXX")
+tmp=$(mktemp "$root/.tmp/worktree.env.XXXXXX")
+trap 'rm -f -- "$tmp"' EXIT
 printf 'WORKTREE_KEY=%s\nPORT=%s\n' "$key" "$port" > "$tmp"
-mv "$tmp" "$root/.worktree.env"
+[ ! -L "$root/.tmp/worktree.env" ] || exit 1
+mv "$tmp" "$root/.tmp/worktree.env"
 
 # Materialize the project toolchain when the project declares one.
 if [ -f mise.toml ] && command -v mise >/dev/null 2>&1; then

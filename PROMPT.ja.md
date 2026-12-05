@@ -2,14 +2,14 @@
 
 > 移行案内: 本リポジトリの正本名称は `rebuildup/aude-skills`（旧称 `rebuildup/project-init`、repository ID `1328121003` 不変）です。過去の指示や handoff に旧称が現れても同一リポジトリとして再解決してください（移行状況: [Issue #212](https://github.com/rebuildup/aude-skills/issues/212)）。
 
-このリポジトリのAIエージェント開発環境を初期化、または再整備してください。通常の `/init` の代わり、または補強として使います。
+このリポジトリのAIエージェント開発環境を初期化、または再整備してください。[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)に従い、廃止済みの連携・skill・設定・routing・lockを除去してください。通常の `/init` の代わり、または補強として使います。
 
 このpromptが持つのは**初期化の手順と、詳細ruleの正本へのrouting**だけです。ruleの中身はここに書き写さず、下の正本を読んで適用してください。
 
-- 最上位contract: `constitution/CONSTITUTION.md`
-- 現在の標準Operating Model: `organization/profiles/release-driven-solo.md`
-- 判断や手順の詳細: `skills/*/SKILL.md`
-- 決定の経緯: `docs/adr/`
+- 最上位contract: [`constitution/CONSTITUTION.md`](./constitution/CONSTITUTION.md)
+- 現在の標準Operating Model: [`organization/profiles/release-driven-solo.md`](./organization/profiles/release-driven-solo.md)
+- 判断や手順の詳細: [skills/](skills/)
+- 決定の経緯: [docs/adr/](docs/adr/)
 
 このpromptを読むのは、初回の初期化と、project-localのagent構成を組み直す時だけです。全文を `AGENTS.md` や `CLAUDE.md` へコピーしないでください。日常のtaskでは短いroot contractから必要なSkillへ接続します。初期化の到達点は指示の配備ではなく、対象projectの要求保存・改善比較・品質制約がコードと検証経路で成立することです。
 
@@ -23,17 +23,17 @@ profileはdefaultであって目的ではありません。Constitutionのguaran
 
 - agent関連の設定: root instructions、既存のAgent Skills、plugin / MCP設定
 - 技術stack: language / framework / runtime / SDKの実version、manifest / lockfile、workspace構成
-- Web該当性: HTML/CSS・DOM・ブラウザ側JavaScript / Web UIの有無と対象ブラウザ範囲（該当する場合は `skill-selection` の `web-platform` 初期候補を確認）
-- Lean 4該当性: `.lean`・`lean-toolchain`・`lakefile` の有無と定理証明の作成・修正の対象範囲（該当する場合は `skill-selection` の `lean4-proof` 候補を確認）
-- 2D視覚成果物・UI設計該当性: 2Dの視覚成果物・UI・グラフィック・スライド・映像を新規設計または大きく再構成するか（該当する場合は `skill-selection` で `visual-design-foundation`（`design-discipline`）および `visual-design`（`design-intent`）の要否を確認）
-- 視覚レビュー該当性: UI変更の rendered screenshot を回帰・coherence 観点でレビューする必要があるか（該当する場合は `skill-selection` の `visual-review` 候補を確認。局所レビューと freeze 後の包括レビューは quality-gate の visual review handoff に従う）
-- UI task review該当性: 実際の操作画面と代表タスクの有無、重要な導線・状態・回復の評価が必要か（該当する場合は `skill-selection` の `functional-ui-review` を判定する。trial-pending 候補の自動導入はしない）
+- Web該当性: HTML/CSS・DOM・ブラウザ側JavaScript / Web UIの有無と対象ブラウザ範囲（該当する場合は [`skill-selection`](./skills/skill-selection/SKILL.md) の `web-platform` 初期候補を確認）
+- Lean 4該当性: `.lean`・`lean-toolchain`・`lakefile` の有無と定理証明の作成・修正の対象範囲（該当する場合は [`skill-selection`](./skills/skill-selection/SKILL.md) の `lean4-proof` 候補を確認）
+- 2D視覚成果物・UI設計該当性: 2Dの視覚成果物・UI・グラフィック・スライド・映像を新規設計または大きく再構成するか（該当する場合は [`skill-selection`](./skills/skill-selection/SKILL.md) で `visual-design-foundation`（[`design-discipline`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/design-discipline/SKILL.md)）および `visual-design`（[`design-intent`](https://github.com/rebuildup/design-skills/blob/v0.6.0/skills/design-intent/SKILL.md)）の要否を確認）
+- 視覚レビュー該当性: UI変更の rendered screenshot を回帰・coherence 観点でレビューする必要があるか（該当する場合は [`skill-selection`](./skills/skill-selection/SKILL.md) の [`visual-review`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/visual-review/SKILL.md) 候補を確認。局所レビューと freeze 後の包括レビューは [quality-gate](./skills/quality-gate/SKILL.md) の visual review handoff に従う）
+- UI task review該当性: 実際の操作画面と代表タスクの有無、重要な導線・状態・回復の評価が必要か（該当する場合は [`skill-selection`](./skills/skill-selection/SKILL.md) の `functional-ui-review` を判定する。trial-pending 候補の自動導入はしない）
 - 開発環境: devcontainer / Containerfile / Nix / `mise.toml`、host（macOS / WSL / Linux）差の扱い
 - 品質: test / lint / type / build、smoke・integration・E2Eの基盤、CI（GitHub Actions）
 - コード構造: 変更先の兄弟entry、似た名前、責務の所有者、利用側の既存実装
 - security: dependency / secret scanning、secret providerの設定、env schemaとexample
-- delivery: repository visibility、`main` の保護設定、PR merge method・マージ後自動削除・必須Approve設定、Issue / PR / release branchの運用状況
-- docs: README / CONTRIBUTING / architecture / ADR
+- delivery: repository visibility、`main` の保護設定、PR merge method・自動削除・必須Approve設定、Issue / PR / release branchの運用状況
+- docs: README / CONTRIBUTING / architecture / ADR、[配置契約](./skills/onboarding/SKILL.md#2-mandatory-artifact-placement)との不整合・重複
 - 現在のerror / warning、branch、remote、userの未commit変更
 
 ## 2. 必要な全体変更をreconcileする
@@ -44,8 +44,8 @@ profileはdefaultであって目的ではありません。Constitutionのguaran
 
 - 正しい状態を作り直さない。変更不要も成功です。
 - userの未commit変更や、project-localにcustomizeされた内容を上書きしない。差分は統合します。
-- 既存のAgent Skillは、固定したrevisionまたは配布元のcurrent revisionと照合します。旧名のlockを移行する場合は、`skill-selection` の導入手順を参照してください。配布元や採用済みrevisionを確かめられない場合は、未確認の範囲を報告してください。
-- repository設定（`main` 保護、merge method、自動削除、必須Approve）は、今回の依頼に設定変更が含まれ、操作権限がある場合に修復します。調査・提案の依頼では現状と差分を報告してください。期待値は対象projectのprofileと `github-delivery` にあります。
+- 既存のAgent Skillは、固定したrevisionまたは配布元のcurrent revisionと照合します。旧名のlockを移行する場合は、[`skill-selection`](./skills/skill-selection/SKILL.md) の導入手順を参照してください。配布元や採用済みrevisionを確かめられない場合は、未確認の範囲を報告してください。
+- repository設定（`main` 保護、merge method、自動削除、必須Approve）は、今回の依頼に設定変更が含まれ、操作権限がある場合に修復します。調査・提案の依頼では現状と差分を報告してください。期待値は対象projectのprofileと [`github-delivery`](./skills/github-delivery/SKILL.md) にあります。
 
 ## 3. 何をどこへ反映するか
 
@@ -53,50 +53,49 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 
 | 領域 | 正本 |
 | --- | --- |
-| 実装判断の優先順位、userへ返す判断と返さない判断、設計・ADR・tool選定 | `engineering-decisions` |
-| 非自明なfeature / architecture / product designの実装前整理 | `design-refinement` |
-| Issue / ticket branch / PR lifecycle / stacked PR / release PR / `main` 保護 / merge method | `github-delivery`、profile |
-| release planning（標準profileではLinear） | profile、`linear-release-control` |
-| 中長期の見積もり | `agent-delivery-estimation` |
-| subagentの分解・委譲・immutable snapshot / result・並列化 | `parallel-orchestration` |
-| Herdrを使うSupervisor運用 | `herdr-runtime` |
-| 監督専用セッションの直接実装を権限分離で禁止する場合 | `supervisor-boundary`、`templates/supervisor-boundary/` |
-| Mac / Windows native / WSL の実行先選択、検証のOS適合、物理リソース分散と禁止事項 | `organization/execution-placement.md`、`herdr-runtime`、`quality-gate` |
-| top-level委譲時のharness/provider経路選択と強制 | `parallel-orchestration`、`herdr-runtime`、`templates/agent-routing/` |
-| workerごとの独立runtime、host / provider差の吸収 | `sandbox-runtime` |
-| Worktrunk、Rust / Cargoのbuild cache、frontendに依存しないworktree lifecycle | `worktree-workflow` |
-| ディスク・CPU・ネットワーク・時間の浪費を価値/品質/再現性/変更保全を維持して削減する判断 | `resource-efficiency` |
-| Orcaをfrontendとして併用する場合 | `orca-frontend` |
-| 要求保存・新規実装/追加時の全体整合・アンチケース排除・改善比較 | `system-quality` |
-| 新規実装・追加・変更時の責務・階層・識別子の命名 | `code-naming` |
-| quality gate、verification level、CI | `quality-gate` |
-| デバッグ・動作確認のheadless/background経路、実GUI・modal・alertの非干渉操作 | `debug-execution` |
-| 不変条件と最小十分な保証手段 | `correctness-assurance` |
-| 脆弱性情報の取り込みと優先度 | `security-maintenance` |
-| 未知のsecurity defectの能動探索 | `security-audit` |
-| secret value（Infisical） | `secrets-management` |
-| 中断からの復旧、checkpoint、fencing、外部side effect | `agent-recovery` |
-| fresh contributorが会話履歴なしで始められるdocs、`.tmp/` `.reference/` dotenv | `onboarding` |
-| README / ADR / Issue / PR / commit等、残る文章を書く時 | `writing-discipline`（rebuildup/writing-skills） |
-| userとのやりとり、質問の絞り方、blockerの見せ方 | `interaction-discipline` |
-| policy自体の評価、context budget | `policy-evaluation` |
-| 既存の延長ではない発想を求められた時 | `idea-discovery` |
-| 導入するSkillの選定（外部Skillを含む） | `skill-selection` |
+| 実装判断の優先順位、userへ返す判断と返さない判断、設計・ADR・tool選定 | [`engineering-decisions`](./skills/engineering-decisions/SKILL.md) |
+| 非自明なfeature / architecture / product designの実装前整理 | [`design-refinement`](./skills/design-refinement/SKILL.md) |
+| Issue / ticket branch / PR lifecycle / stacked PR / release PR / `main` 保護 / merge method | [`github-delivery`](./skills/github-delivery/SKILL.md)、profile |
+| release planning | profile、[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)、[`github-delivery`](./skills/github-delivery/SKILL.md) |
+| 中長期の見積もり | [`agent-delivery-estimation`](./skills/agent-delivery-estimation/SKILL.md) |
+| subagentの分解・委譲・immutable snapshot / result・並列化 | [`parallel-orchestration`](./skills/parallel-orchestration/SKILL.md) |
+| Herdrを使うSupervisor運用 | [`herdr-runtime`](./skills/herdr-runtime/SKILL.md) |
+| 監督専用セッションの直接実装を権限分離で禁止する場合 | [`supervisor-boundary`](./skills/supervisor-boundary/SKILL.md)、`templates/supervisor-boundary/` |
+| Mac / Windows native / WSL の実行先選択、検証のOS適合、物理リソース分散と禁止事項 | [`organization/execution-placement.md`](./organization/execution-placement.md)、[`herdr-runtime`](./skills/herdr-runtime/SKILL.md)、[`quality-gate`](./skills/quality-gate/SKILL.md) |
+| top-level委譲時のharness/provider経路選択と強制 | [`parallel-orchestration`](./skills/parallel-orchestration/SKILL.md)、[`herdr-runtime`](./skills/herdr-runtime/SKILL.md)、`templates/agent-routing/` |
+| workerごとの独立runtime、host / provider差の吸収 | [`sandbox-runtime`](./skills/sandbox-runtime/SKILL.md) |
+| Worktrunk、Rust / Cargoのbuild cache、frontendに依存しないworktree lifecycle | [`worktree-workflow`](./skills/worktree-workflow/SKILL.md) |
+| ディスク・CPU・ネットワーク・時間の浪費を価値/品質/再現性/変更保全を維持して削減する判断 | [`resource-efficiency`](./skills/resource-efficiency/SKILL.md) |
+| 要求保存・新規実装/追加時の全体整合・アンチケース排除・改善比較 | [`system-quality`](./skills/system-quality/SKILL.md) |
+| 新規実装・追加・変更時の責務・階層・識別子の命名 | [`code-naming`](./skills/code-naming/SKILL.md) |
+| quality gate、verification level、CI | [`quality-gate`](./skills/quality-gate/SKILL.md) |
+| デバッグ・動作確認のheadless/background経路、実GUI・modal・alertの非干渉操作 | [`debug-execution`](./skills/debug-execution/SKILL.md) |
+| 不変条件と最小十分な保証手段 | [`correctness-assurance`](./skills/correctness-assurance/SKILL.md) |
+| 脆弱性情報の取り込みと優先度 | [`security-maintenance`](./skills/security-maintenance/SKILL.md) |
+| 未知のsecurity defectの能動探索 | [`security-audit`](./skills/security-audit/SKILL.md) |
+| secret value（Infisical） | [`secrets-management`](./skills/secrets-management/SKILL.md) |
+| 中断からの復旧、checkpoint、fencing、外部side effect | [`agent-recovery`](./skills/agent-recovery/SKILL.md) |
+| fresh contributorが会話履歴なしで始められるdocs、必須配置契約、`.tmp/` dotenv | [`onboarding`](./skills/onboarding/SKILL.md) |
+| README / ADR / Issue / PR / commit等、残る文章を書く時 | [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)（rebuildup/writing-skills） |
+| userとのやりとり、質問の絞り方、blockerの見せ方 | [`interaction-discipline`](./skills/interaction-discipline/SKILL.md) |
+| policy自体の評価、context budget | [`policy-evaluation`](./skills/policy-evaluation/SKILL.md) |
+| 既存の延長ではない発想を求められた時 | [`idea-discovery`](./skills/idea-discovery/SKILL.md) |
+| 導入するSkillの選定（外部Skillを含む） | [`skill-selection`](./skills/skill-selection/SKILL.md) |
 
 mise・Cloudflare CLI（`cf`）・secret providerなどのtool defaultはprofileに定義されています。そのprojectで実際に意味がある場合だけ導入してください。使っていないtoolをpolicy上の形式だけで追加しないでください。
 
 ### 導入するSkillを選ぶ
 
-上の表はaude-skillsの運用判断と、`writing-discipline` など別repositoryが所有するSkillへの入口です。debugging、TDD、platform固有の知識、日本語の文章、visual designなどの候補は能力ごとに評価します。
+上の表はaude-skillsの運用判断と、[`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) など別repositoryが所有するSkillへの入口です。debugging、TDD、platform固有の知識、日本語の文章、visual designなどの候補は能力ごとに評価します。
 
-導入するSkillは `skill-selection` の手順で選んでください。手順の要点は次のとおりです。
+導入するSkillは [`skill-selection`](./skills/skill-selection/SKILL.md) の手順で選んでください。手順の要点は次のとおりです。
 
-- 必要な能力を `catalog/capabilities.tsv` の条件でprojectごとに判定します。コードがあるprojectでは単独のリネーム依頼がなくても `code-naming` を選定します。Web UI/ブラウザ側実装を含むprojectでは `web-platform` の候補を初回に優先評価します。 UI の代表タスクに関する機能美評価が必要なら `functional-ui-review` の候補も検討し、未 release / 未実測の候補は既定導入しません。
-- 候補を `catalog/candidates.tsv` と外部の探索から集めて評価し、能力ごとに担当を決めます。
+- 必要な能力を [`catalog/capabilities.tsv`](./catalog/capabilities.tsv) の条件でprojectごとに判定します。コードがあるprojectでは単独のリネーム依頼がなくても [`code-naming`](./skills/code-naming/SKILL.md) を選定します。Web UI/ブラウザ側実装を含むprojectでは `web-platform` の候補を初回に優先評価します。 UI の代表タスクに関する機能美評価が必要なら `functional-ui-review` の候補も検討し、未 release / 未実測の候補は既定導入しません。
+- 候補を [`catalog/candidates.tsv`](./catalog/candidates.tsv) と外部の探索から集めて評価し、能力ごとに担当を決めます。
 - 外部packの入口（router）は入れず、個別のSkillだけを入れます。
 - project-localに `--copy` で導入し、Skillのfileと `skills-lock.json` をcommitします。
 
-`candidates.tsv` は許可リストではありません。記録にないSkillも評価して構いません。project固有でない評価結果は、aude-skillsへPRとして戻してください。
+[`candidates.tsv`](catalog/candidates.tsv) は許可リストではありません。記録にないSkillも評価して構いません。project固有でない評価結果は、aude-skillsへPRとして戻してください。
 
 ## 4. root contractを生成する
 
@@ -105,17 +104,18 @@ mise・Cloudflare CLI（`cf`）・secret providerなどのtool defaultはprofile
 root contractに書くもの:
 
 - projectの目的と境界
+- [配置契約](./skills/onboarding/SKILL.md#2-mandatory-artifact-placement)へのpointerと承認済み例外、既存検査/CIでの拒否入口
 - source / workの正本: released state（`main`）、active release branch、Issue、secret providerがそれぞれどこか
 - bootstrapとvalidationの入口になるcommand（`mise install`、test / lint / buildのentry point等）
-- 作業開始の約束: Issue番号だけのbranch → 最初のmeaningful commit → push → すぐPR、という流れ。詳細は `github-delivery` へのpointerにする
-- userへ判断を返す条件は `engineering-decisions` にある、というpointer
-- 文章を残す前には `writing-discipline` を使う、というpointer
-- 2D視覚成果物・UIを新規設計または大きく再構成するprojectでは、導入済みで実fileが存在する `design-discipline` を配置・実装の前に読む短い条件付きpointerを置く（`design-skills` 公開tagへpinして `--copy` 導入し、未導入ならdangling pointerを置かない。既存の細部修正・確定済みCSS修正や文章のみのtaskには発火させない）
-- コードの初回実装・追加・変更では、既存の責務・階層を先に調べ、`code-naming` と `system-quality` に従い影響範囲を同じ変更で整合する、というpointer
-- GUIを伴い得るデバッグ・動作確認では、導入済みの `debug-execution` へ短いpointerを置く。実行経路を選ぶ場面だけ発火させ、実GUIが必要な検証を省略しない。
-- 復旧の入口: 会話履歴ではなくIssue / PR / branch / checkpointから再開する。詳細は `agent-recovery`
+- 作業開始の約束: Issue番号だけのbranch → 最初のmeaningful commit → push → すぐPR、という流れ。詳細は [`github-delivery`](./skills/github-delivery/SKILL.md) へのpointerにする
+- userへ判断を返す条件は [`engineering-decisions`](./skills/engineering-decisions/SKILL.md) にある、というpointer
+- 文章を残す前には [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) を使う、というpointer
+- 2D視覚成果物・UIを新規設計または大きく再構成するprojectでは、導入済みで実fileが存在する [`design-discipline`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/design-discipline/SKILL.md) を配置・実装の前に読む短い条件付きpointerを置く（`design-skills` 公開tagへpinして `--copy` 導入し、未導入ならdangling pointerを置かない。既存の細部修正・確定済みCSS修正や文章のみのtaskには発火させない）
+- コードの初回実装・追加・変更では、既存の責務・階層を先に調べ、[`code-naming`](./skills/code-naming/SKILL.md) と [`system-quality`](./skills/system-quality/SKILL.md) に従い影響範囲を同じ変更で整合する、というpointer
+- デバッグ・動作確認の実行経路を選ぶ場合は、導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md) へ短いpointerを置く。実行経路を選ぶ場面だけ発火させ、起動前のhard timeout保証・実入力の現interaction明示承認を必須とし、実GUIが必要な検証を省略しない。
+- 復旧の入口: 会話履歴ではなくIssue / PR / branch / checkpointから再開する。詳細は [`agent-recovery`](./skills/agent-recovery/SKILL.md)
 - top-level agent委譲を行うprojectでは、`templates/agent-routing/` のroute契約と起動CLIをproject-localにmaterializeする。runtime / provider を同じroot contractへ直接hardcodeせず、task roleと設定ファイルへのpointerだけを記す。無断provider fallbackやnative subagent置換を禁止する境界も指す
-- worktreeを使うprojectでは、作成・削除時の処理の入口（`mise run worktree:setup` / `worktree:teardown`）。aude-skillsの `scripts/worktree/`、`.config/wt.toml`、`orca.yaml` を写して調整する（`worktree-workflow`）
+- worktreeを使うprojectでは、作成・削除時の処理の入口（`mise run worktree:setup` / `worktree:teardown`）。aude-skillsの `scripts/worktree/`、`.config/wt.toml` を写して調整する（[`worktree-workflow`](./skills/worktree-workflow/SKILL.md)）
 - 下のhouse ruleのうち、そのprojectに該当するもの
 - 能力ごとの担当表：採用したSkill（外部Skillを含む）と使う場面。手動起動のSkillはpathも書く
 
@@ -143,7 +143,7 @@ profileやSkillに正本がない、このorganization共通の約束です。�
 - 導入したSkillのfileと `skills-lock.json` がcommitされ、fresh cloneにSkillが揃っている
 - `single` の能力ごとに担当が1つで、外部packのrouterが入っていない
 - コード変更時、今回追加した部分と影響する既存部分の責務・名前・階層が整合し、今回生んだ負債を先送りしていない
-- `system-quality`の要求保存・適用範囲・既存違反の処理・改善比較・再導入拒否を、実成果物と証拠で確認した。必須の未成立条件を説明で相殺しない
+- [`system-quality`](./skills/system-quality/SKILL.md)の要求保存・適用範囲・既存違反の処理・改善比較・再導入拒否を、実成果物と証拠で確認した。必須の未成立条件を説明で相殺しない
 - README / AGENTS / Skills / ADRの間に矛盾がない
 - `evals/` 等、policyを検査する仕組みがprojectにあれば通っている
 

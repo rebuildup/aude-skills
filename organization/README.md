@@ -2,6 +2,8 @@
 
 aude-skills は、具体的な開発手順より先にorganization semanticsを定義します。
 
+現行の正本管理は[GitHub-only source of truth](../docs/specs/github-only-source-of-truth.md)に従う。
+
 ## Constitution
 
 `../constitution/CONSTITUTION.md` が最上位です。
@@ -30,7 +32,6 @@ PracticeはOperating Modelを実現するtool/workflow implementationです。
 例:
 
 - GitHub Issues / Pull Requests
-- Linear
 - Worktrunk
 - CI provider
 - sandbox/runtime provider
@@ -62,4 +63,4 @@ agent capability向上によりSkillなしで同等以上のoutcomeが安定し�
 
 ## ソフトウェア全体の品質
 
-組織モデルの成立とソフトウェアの要求充足・最適性を分離する。[system-quality](../skills/system-quality/SKILL.md) が要求保存、代替構成、アンチケース排除、改善比較を結び付け、design-refinement / correctness-assurance / quality-gate / policy-evaluationが各責務を実現する。組織のTLA+モデルはソフトウェア実装の最適性を証明しない。
+組織モデルの成立とソフトウェアの要求充足・最適性を分離する。[system-quality](../skills/system-quality/SKILL.md) が要求保存、代替構成、アンチケース排除、改善比較を結び付け、[design-refinement](../skills/design-refinement/SKILL.md) / [correctness-assurance](../skills/correctness-assurance/SKILL.md) / [quality-gate](../skills/quality-gate/SKILL.md) / [policy-evaluation](../skills/policy-evaluation/SKILL.md)が各責務を実現する。組織のTLA+モデルはソフトウェア実装の最適性を証明しない。

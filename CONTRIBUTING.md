@@ -11,7 +11,7 @@
 3. Practice — replaceable tool/workflow implementation
 4. Skill — context-dependent judgment/playbook
 
-`constitution/CONSTITUTION.md` が最上位です。具体tool/cadence/branch shapeを、広く使っているという理由だけでConstitutionへ昇格させないでください。
+[`constitution/CONSTITUTION.md`](./constitution/CONSTITUTION.md) が最上位です。具体tool/cadence/branch shapeを、広く使っているという理由だけでConstitutionへ昇格させないでください。
 
 current defaultからのdeviationは、それ自体ではfailureではありません。applicable higher-level obligationを同等以上に満たすrefinementなら許容します。
 
@@ -19,15 +19,26 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 ## 基本方針
 
-初期化promptは `PROMPT.ja.md` の1本だけを保守します（ADR-0028）。promptは初期化手順とprofile / Skillへのroutingだけを持ち、詳細ruleを書き写しません。ruleを追加・変更する場合は正本（profile / Skill / ADR）を更新し、promptには必要ならpointerだけを足してください。
+[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)を現行の正本管理契約とする。
 
-`CODEX_ROLES.ja.md` と `CODEX_ROLES.en.md` もrole policyを変更する場合は同一変更で同期してください。
+初期化promptは [`PROMPT.ja.md`](./PROMPT.ja.md) の1本だけを保守します（ADR-0028）。promptは初期化手順とprofile / Skillへのroutingだけを持ち、詳細ruleを書き写しません。ruleを追加・変更する場合は正本（profile / Skill / ADR）を更新し、promptには必要ならpointerだけを足してください。
 
 通常task向けSkillを変更する場合はfull prompt / README / ADRと意味が矛盾しないようにしてください。
 
+## リポジトリ自身の検証
+
+- `bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は解析範囲・実行検査・違反混入の回帰を確認する。
+- `bun catalog/validate.mts`、`bun checks/quality/check-skill-lock.mts`、`bun checks/quality/check-context-budget.mts` はcatalogの整合、配布物のhash、context量を検査する。
+- `bash scripts/worktree/lifecycle.test.sh`、`bash scripts/skill-install/verify.test.sh` は実際のworktree lifecycleとinstallerの入力を検査する。残りの実装testは [package.json](package.json) と所有するcodeの隣に置く。
+- 判断能力・release authorityは実際のtask、GitHubの正本、実成果物で検証する。定型回答や自己申告recordの採点を代替にしない。
+
+## 文書参照
+
+現行のSkill・参考文書・方針・初期化導線から別のSkillや文書を明示的に参照する場合は、標準Markdownリンクを使う。単なる名前を参照経路にしない。独立配布されるSkill間・配布外の文書へは正本のHTTPSリンク、同梱ファイルやrepository内専用の参照には相対リンクを使う。実行コマンド、frontmatter、識別子、例示コードは変更しない。詳細と受入条件は [標準文書参照](docs/specs/standard-document-references.md) を参照。
+
 ## 全体品質
 
-要求変更・設計再構成は `system-quality` を適用する。要求充足、既知欠陥排除、候補間改善、最適性の証拠を分離する。Skillと参照、実行コード、検査・配布・受理経路まで同一変更で整合させる。`bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は実成果物に対する回帰を確認する。
+要求変更・設計再構成は [`system-quality`](./skills/system-quality/SKILL.md) を適用する。要求充足、既知欠陥排除、候補間改善、最適性の証拠を分離する。Skillと参照、実行コード、検査・配布・受理経路まで同一変更で整合させる。`bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は実成果物に対する回帰を確認する。
 
 ## 変更時に確認すること
 
@@ -44,7 +55,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - mechanical / localized taskへ不要なmulti-agent fan-outを強制していないか
 - judgment-heavy reviewへbuilderのprivate reasoningやnumeric self-ratingをquality evidenceとして持ち込んでいないか
 - root / always-loaded agent contextの肥大化を測らずprogressive disclosureを名目化していないか
-- `bun evals/policy-evaluation/context-budget.mts` がchecked-in baselineに対してroot/always-loaded contextと各conditional Skillの回帰を検出できるか
+- `bun checks/quality/check-context-budget.mts` がchecked-in baselineに対してroot/always-loaded contextと各conditional Skillの回帰を検出できるか
 - unit / smoke / integration / contract / E2Eの責務が混同されていないか
 - change riskからrequired verification levelを決めるmodelが維持されているか
 - quality gateを固定bundleへ戻していないか
@@ -77,11 +88,11 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - miseと `rust-toolchain.toml` 等のnative canonical version sourceに競合する二重pinがないか
 - miseをOS/system package、Nix/container、secret management、worker isolationの代替として扱っていないか
 - WSL自体をworker isolationとして扱っていないか
-- `.env` / `.tmp/` / `.reference/` policyと矛盾しないか
+- `.env` / `.tmp/` と [配置契約](skills/onboarding/SKILL.md#2-mandatory-artifact-placement)と矛盾しないか
 - canonical Git remote/refをsource SoTとして維持しているか
 - GitHub Issuesをdurable implementation/dependency SoTとして維持しているか
-- release planning / health / portfolio control planeをLinearに統一し、GitHub Projectsを標準運用へ再導入していないか
-- LinearへGitHub Issueを全面mirrorせずrelease-level stateへ限定しているか
+- release planning / health / portfolioをGitHub Issues / Milestones / committed recordsに固定しているか
+- 外部へのmirrorや二重正本を要求していないか
 - `main`をreleased source stateとして維持しているか
 - public repositoryで`main` protection/rulesetが有効か
 - public repositoryで`main`へのdirect push/editが禁止され、release branchからのrelease PRだけが正規更新経路になっているか
@@ -99,7 +110,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - stacked dependent ticketがexact predecessor snapshotへpinされているか
 - predecessor変更後にaffected downstream validationをcurrent SHAで再実行するか
 - stacked ticketをintermediate predecessor branchへのmergeだけでDoneにしていないか
-- target release trunkへのactual landing後にGitHub Issueをcloseし、Linearはrelease-level reconciliationだけを更新する
+- target release trunkへのactual landing後にGitHub Issueをcloseし。release-level stateはGitHubで更新する
 - implementation workerごとのexecution isolationを弱めていないか
 - worktree単体をisolation boundaryとして再導入していないか
 - Worktrunk / `hash_port` / `wt step tether`をruntime isolationの代替として扱っていないか
@@ -113,36 +124,36 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - competitive explorationを多数決でfan-inせず、evidence / measurement / validationで比較しているか
 - concurrent mutable candidateごとに独立ownership boundaryとimmutable result identityがあるか
 - Herdr lifecycle stateをtask completion / result admissionのSoTにしていないか
-- 中長期の工期・release date・agent scaling見積もりが `agent-delivery-estimation` のevidence / unknown handlingに従い、AIの主観値で埋められていないか
+- 中長期の工期・release date・agent scaling見積もりが [`agent-delivery-estimation`](./skills/agent-delivery-estimation/SKILL.md) のevidence / unknown handlingに従い、AIの主観値で埋められていないか
 
 ## Canonical ADRs
 
-- ADR-0003: isolated multi-agent execution
-- ADR-0004: release-version sprint / GitHub delivery / cross-platform runtime
-- ADR-0005: adaptive stack-aware quality gate compilation
-- ADR-0006: engineering decision hierarchy / verification taxonomy / security maintenance / onboarding
-- ADR-0007: durable interruption recovery / execution fencing / side-effect reconciliation
-- ADR-0008: weekly sprint cadence / dependency-aware stacked PR / durable PR state lifecycle
-- ADR-0009: cost-aware GitHub Actions without weakening quality gates
-- ADR-0010: evidence-based agent delivery forecasting / capacity estimation
-- ADR-0011: agent policy as evaluated executable contract (execution profile / cold review / context budget)
-- ADR-0012: release merge authorization boundary（ADR-0027によりticket PRへの一律適用はsuperseded）
-- ADR-0013: Worktrunk as default WSL/Linux worktree operations layer (branch base / port allocation contract)
-- ADR-0014: historical optional Linear control-plane decision (ADR-0016でsuperseded)
-- ADR-0015: active source security audit / advisory maintenance separation
-- ADR-0016: current release-driven profileのLinear / version intent / main protection / Worktrunk defaults
-- ADR-0017: Constitution / Operating Model / Practice / Skill hierarchy、refinement、policy decay、formal model
-- ADR-0018: merge-commit-only pull request landing
-- ADR-0019: logical Worker / Supervisor roles and tiered execution attempts
-- ADR-0020: verification executors and worktree-independent native validation
-- ADR-0021: Herdr as an optional agent runtime Practice
-- ADR-0022: mise as default project-local toolchain/bootstrap Practice
-- ADR-0023: Infisical-first application secret management
-- ADR-0024: Rust/Cargo worktree build-output isolation and bounded cache reuse
-- ADR-0025: adaptive agent-driven orchestration with Herdr
-- ADR-0026: cf-first Cloudflare CLI with explicit Wrangler compatibility fallback
-- ADR-0027: autonomous ticket landing / Issue close / branch cleanup / guarded release merge boundary
-- ADR-0035: dedicated non-authoring Supervisor capability boundary; prompt / hookをOS・remote APIの隔離証明にしない
+- [ADR-0003](docs/adr/ADR-0003.md): isolated multi-agent execution
+- [ADR-0004](docs/adr/ADR-0004.md): release-version sprint / GitHub delivery / cross-platform runtime
+- [ADR-0005](docs/adr/ADR-0005.md): adaptive stack-aware quality gate compilation
+- [ADR-0006](docs/adr/ADR-0006.md): engineering decision hierarchy / verification taxonomy / security maintenance / onboarding
+- [ADR-0007](docs/adr/ADR-0007.md): durable interruption recovery / execution fencing / side-effect reconciliation
+- [ADR-0008](docs/adr/ADR-0008.md): weekly sprint cadence / dependency-aware stacked PR / durable PR state lifecycle
+- [ADR-0009](docs/adr/ADR-0009.md): cost-aware GitHub Actions without weakening quality gates
+- [ADR-0010](docs/adr/ADR-0010.md): evidence-based agent delivery forecasting / capacity estimation
+- [ADR-0011](docs/adr/ADR-0011.md): agent policy as evaluated executable contract (execution profile / cold review / context budget)
+- [ADR-0012](docs/adr/ADR-0012.md): release merge authorization boundary（ADR-0027によりticket PRへの一律適用はsuperseded）
+- [ADR-0013](docs/adr/ADR-0013.md): Worktrunk as default WSL/Linux worktree operations layer (branch base / port allocation contract)
+- [ADR-0014](docs/adr/ADR-0014.md): historical planning decision (現行のGitHub-only規定で失効)
+- [ADR-0015](docs/adr/ADR-0015.md): active source security audit / advisory maintenance separation
+- [ADR-0016](docs/adr/ADR-0016.md): current release-driven profileのversion intent / main protection / Worktrunk defaults
+- [ADR-0017](docs/adr/ADR-0017.md): Constitution / Operating Model / Practice / Skill hierarchy、refinement、policy decay、formal model
+- [ADR-0018](docs/adr/ADR-0018.md): merge-commit-only pull request landing
+- [ADR-0019](docs/adr/ADR-0019.md): logical Worker / Supervisor roles and tiered execution attempts
+- [ADR-0020](docs/adr/ADR-0020.md): verification executors and worktree-independent native validation
+- [ADR-0021](docs/adr/ADR-0021.md): Herdr as an optional agent runtime Practice
+- [ADR-0022](docs/adr/ADR-0022.md): mise as default project-local toolchain/bootstrap Practice
+- [ADR-0023](docs/adr/ADR-0023.md): Infisical-first application secret management
+- [ADR-0024](docs/adr/ADR-0024.md): Rust/Cargo worktree build-output isolation and bounded cache reuse
+- [ADR-0025](docs/adr/ADR-0025.md): adaptive agent-driven orchestration with Herdr
+- [ADR-0026](docs/adr/ADR-0026.md): cf-first Cloudflare CLI with explicit Wrangler compatibility fallback
+- [ADR-0027](docs/adr/ADR-0027.md): autonomous ticket landing / Issue close / branch cleanup / guarded release merge boundary
+- [ADR-0035](docs/adr/ADR-0035.md): dedicated non-authoring Supervisor capability boundary; prompt / hookをOS・remote APIの隔離証明にしない
 
 これらのcanonical decisionを変更する場合はnew ADRまたは明示的revisionを追加してください。
 ADR-0008はADR-0004のticket PR base / sprint cadence / PR state lifecycleを拡張・revisionします。
@@ -152,12 +163,12 @@ ADR-0008はADR-0004のticket PR base / sprint cadence / PR state lifecycleを拡
 - Git remote / canonical ref = source SoT
 - GitHub Issues = durable implementation/dependency SoT
 - GitHub Issue dependency graph = durable dependency SoT
-- release planning / health / portfolio control plane = Linear Projects / Initiatives
+- release planning / health / portfolio = GitHub Issues / Milestones / committed records
 - `main` = released/integrated source state
 - GitHubの保護機能を利用できるrepositoryでは`main`をprotected branch/rulesetで保護する
 - `main`へのdirect push / direct web edit / force push / deletionを通常運用で禁止する
 - `main`への正規delivery pathは current `release-x-y-z -> main` release PRだけとする
-- required approving review countは0、CODEOWNERS・最新push・指定reviewerによる追加必須Approveは設定せず、conversation resolutionは必須、required status checksは既定で空とし、存在しないcheck名を固定しない。merge executorは`base=main`なら`head=current release-*`を要求する
+- required approving review countは0、追加の必須Approveなし、conversation resolutionは必須、required status checksは既定で空とし、存在しないcheck名を固定しない。merge executorは`base=main`なら`head=current release-*`を要求する
 - 週次planning checkpoint = 1週間（production publishを強制しない）
 - 1 release train = 1 target semantic version = 1 release integration branch。versionは公開内容/互換性から決定する
 - candidate選択は変更量・公開価値・滞留・実測CI/deploy cost・リスクを用い、freeze/current SHA/validation/承認を分離する
@@ -177,7 +188,7 @@ ADR-0008はADR-0004のticket PR base / sprint cadence / PR state lifecycleを拡
 - 意味のない自己reviewerや架空labelでmetadataを埋めない
 - non-release ticket PRはreadiness/quality gateを満たしreal blockerがなければ追加のuser merge authorizationを待たずmerge commitで自律landingする
 - stacked ticketはdependency順に自律landingするが、intermediate predecessor branchへのmergeだけではDoneにしない
-- ticket changesがtarget release trunkへactual landingしたことを確認後、closing keywordに依存せずlinked GitHub Issueを明示的にcloseする。Linearはticketを全面mirrorせず、release-level reconciliationだけを更新する
+- ticket changesがtarget release trunkへactual landingしたことを確認後、closing keywordに依存せずlinked GitHub Issueを明示的にcloseする。release-level stateもGitHubで更新する
 - target release trunkへland済みのticket branchは、open dependent PRがbase/headとして利用していなければ削除する。dependencyが残る場合はretarget/rebase + revalidation後に削除する
 - recovery/completion時にPRなしticket branch、Readyなのに未landingのticket PR、land済みなのにopenなIssue、merged/landed後の残存ticket branchをreconcileする
 - release branchは`main`とzero-diffの間だけDraft release PR不要
@@ -226,7 +237,7 @@ release authorizationはidentified release PR/actionへ限定し、別releaseや
 
 ## Verification / quality invariants
 
-`quality-gate` Skillは固定check listではなくproject-specific quality profile compilerです。
+[`quality-gate`](./skills/quality-gate/SKILL.md) Skillは固定check listではなくproject-specific quality profile compilerです。
 
 最低限のverification taxonomy:
 
@@ -253,7 +264,7 @@ validation resultはvalidated SHA/snapshotへpinします。stack rebase/update�
 - latent graderはnegative / regression / positive controlsを区別できなければquality evidenceとして使わない
 - critical must-notをaggregate scoreで相殺しない
 - execution profileは `mechanical / localized / cross-boundary / judgment-heavy` を標準とする
-- execution profileはorchestration/review強度を決め、quality-gateのverification risk taxonomyとは分離する
+- execution profileはorchestration/review強度を決め、[quality-gate](./skills/quality-gate/SKILL.md)のverification risk taxonomyとは分離する
 - cross-boundary / judgment-heavy workではcompleted artifactに対するbuilderと分離したindependent cold reviewを必須とする
 - `cross-boundary` と `judgment-heavy` が重なる場合は、dependency decompositionとevidence/rubric-first executionの両方を適用し、orchestration前にcombined routingを記録する
 - numeric self-ratingをrequired quality signalにしない
@@ -280,7 +291,7 @@ meaningful advisoryはGitHub Issueへ変換しtarget releaseを割り当てま�
 
 - native conversation/thread/subagent resumeはoptimizationでありcanonical SoTではない
 - fresh agentがchat historyなしでunfinished taskを再構成できる
-- durable recovery sourcesはIssue (canonical dependency SoT) / PR / Git refs / committed docs / immutable results / structured checkpoint。Linearはrelease planning / health / portfolio control planeでありimplementation/dependency SoTではない
+- durable recovery sourcesはIssue (canonical dependency SoT) / PR / Git refs / committed docs / immutable results / structured checkpoint。release planning / health / portfolioもGitHubを正本とする
 - checkpointへprivate chain-of-thoughtやsecretを保存しない
 - soft checkpointとprovider-lossに耐えるhard checkpointを区別する
 - active durable ticket branchではmeaningful stateがremoteで到達可能で、remote head identityとPR identity/stateを追跡できる
@@ -319,31 +330,29 @@ documented commandsは可能な限りfresh sandbox/CIで検証します。
 
 標準Skill:
 
-- `skills/parallel-orchestration/SKILL.md`
-- `skills/herdr-runtime/SKILL.md`
-- `skills/policy-evaluation/SKILL.md`
-- `skills/sandbox-runtime/SKILL.md`
-- `skills/github-delivery/SKILL.md`
-- `skills/agent-delivery-estimation/SKILL.md`
-- `skills/linear-release-control/SKILL.md`
-- `skills/quality-gate/SKILL.md`
-- `skills/engineering-decisions/SKILL.md`
-- `skills/design-refinement/SKILL.md`
-- `writing-discipline`（rebuildup/writing-skillsから導入。`.claude/skills/` の複製は直接編集せず、`bunx skills update` で更新する）
-- `skills/interaction-discipline/SKILL.md`
-- `skills/security-audit/SKILL.md`
-- `skills/secrets-management/SKILL.md`
-- `skills/security-maintenance/SKILL.md`
-- `skills/onboarding/SKILL.md`
-- `skills/agent-recovery/SKILL.md`
-- `skills/correctness-assurance/SKILL.md`
-- `skills/code-naming/SKILL.md`
-- `skills/worktree-workflow/SKILL.md`
-- `skills/skill-selection/SKILL.md`
-- `skills/idea-discovery/SKILL.md`
-- `skills/orca-frontend/SKILL.md`
+- [`skills/parallel-orchestration/SKILL.md`](./skills/parallel-orchestration/SKILL.md)
+- [`skills/herdr-runtime/SKILL.md`](./skills/herdr-runtime/SKILL.md)
+- [`skills/policy-evaluation/SKILL.md`](./skills/policy-evaluation/SKILL.md)
+- [`skills/sandbox-runtime/SKILL.md`](./skills/sandbox-runtime/SKILL.md)
+- [`skills/github-delivery/SKILL.md`](./skills/github-delivery/SKILL.md)
+- [`skills/agent-delivery-estimation/SKILL.md`](./skills/agent-delivery-estimation/SKILL.md)
+- [`skills/quality-gate/SKILL.md`](./skills/quality-gate/SKILL.md)
+- [`skills/engineering-decisions/SKILL.md`](./skills/engineering-decisions/SKILL.md)
+- [`skills/design-refinement/SKILL.md`](./skills/design-refinement/SKILL.md)
+- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)（rebuildup/writing-skillsから導入。`.claude/skills/` の複製は直接編集せず、`bunx skills update` で更新する）
+- [`skills/interaction-discipline/SKILL.md`](./skills/interaction-discipline/SKILL.md)
+- [`skills/security-audit/SKILL.md`](./skills/security-audit/SKILL.md)
+- [`skills/secrets-management/SKILL.md`](./skills/secrets-management/SKILL.md)
+- [`skills/security-maintenance/SKILL.md`](./skills/security-maintenance/SKILL.md)
+- [`skills/onboarding/SKILL.md`](./skills/onboarding/SKILL.md)
+- [`skills/agent-recovery/SKILL.md`](./skills/agent-recovery/SKILL.md)
+- [`skills/correctness-assurance/SKILL.md`](./skills/correctness-assurance/SKILL.md)
+- [`skills/code-naming/SKILL.md`](./skills/code-naming/SKILL.md)
+- [`skills/worktree-workflow/SKILL.md`](./skills/worktree-workflow/SKILL.md)
+- [`skills/skill-selection/SKILL.md`](./skills/skill-selection/SKILL.md)
+- [`skills/idea-discovery/SKILL.md`](./skills/idea-discovery/SKILL.md)
 
-`catalog/candidates.tsv` は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、`candidates.tsv` にも記録を足してください（`skill-catalog-contract.sh` が検査します）。
+[`catalog/candidates.tsv`](./catalog/candidates.tsv) は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、[`candidates.tsv`](catalog/candidates.tsv) にも記録を足してください（`bun catalog/validate.mts` が検査します）。
 
 通常taskでは必要なSkillだけをcontextへ入れます。
 
@@ -369,7 +378,7 @@ GitHubの保護機能を利用できる場合、`main`をprotected branch/rulese
 
 current release-driven profileではGitHub Pull Requestをmerge commitでlandします。squash merge / rebase mergeは使用しません。
 
-repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true` を標準とし、初期化/readiness reviewで実設定を確認します。自動削除を前提にstacked PRのbaseとrelease publicationをreconcileします。設定の作成・修復と差分の報告は [`github-delivery`](./skills/github-delivery/SKILL.md) の権限条件に従います。
+repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true` を標準とし、初期化/readiness reviewで実設定を確認します。設定の作成・修復と差分の報告は [`github-delivery`](./skills/github-delivery/SKILL.md) の権限条件に従います。
 
 Agent / automationがmerge APIを呼ぶ場合は `merge` methodを明示します。branch-local `git rebase` はPR rebase mergeとは別であり、stack maintenance / conflict解消のため既存policyに従って使用できます。
 
@@ -409,7 +418,7 @@ Ready前にacceptance criteria、required verification level、current SHA valid
 
 Ready/mergeableな**ticket-class** PRはreal blockerがなければ追加authorizationを待たずlandingへ進みます。**release-class `release-* -> main`** だけはReady/mergeableでもauthorizationを意味せず、explicit release authorizationがない場合ready-to-mergeで停止します。
 
-stacked ticketはimmediate predecessor branchへの通常mergeだけではDoneにしません。ticket changesがtarget release trunkへactual landingしたことを確認後、non-default integrationでは`Closes #<issue-number>`の自動closeに依存せず、linked GitHub Issueを明示的にcloseします。Linearはticketを全面mirrorせず、release-level Completed/Donenessをrelease完了時にreconcileします。
+stacked ticketはimmediate predecessor branchへの通常mergeだけではDoneにしません。ticket changesがtarget release trunkへactual landingしたことを確認後、non-default integrationでは`Closes #<issue-number>`の自動closeに依存せず、linked GitHub Issueを明示的にcloseします。release-level Completed/DonenessもGitHubの実証拠に基づいてreconcileします。
 
 ### Subagent / worker branches
 
@@ -481,8 +490,7 @@ current official sourceを確認すべき対象:
 
 変更後は最低限:
 
-- `PROMPT.ja.md` が詳細ruleを複製せず、正本へのroutingだけを持つ
-- role policy変更時の `CODEX_ROLES.*` 意味同値性
+- [`PROMPT.ja.md`](./PROMPT.ja.md) が詳細ruleを複製せず、正本へのroutingだけを持つ
 - full promptと標準Skill群の整合
 - README / CONTRIBUTING / ADR整合
 - current Infisical Practice変更時はself-host endpoint / Cloud fallback / project pointer semanticsがprofile・ADR・Skillで一貫
@@ -505,7 +513,7 @@ current official sourceを確認すべき対象:
 - security source/priority policyが一貫
 - security auditのcoverage-led discovery / structured verdict / fresh verifier / remediation handoffが一貫
 - onboarding docs generation/verification policyが一貫
-- persistent reader-facing proseがpre-writeで `writing-discipline` へroutingされ、conversation / execution scaffoldingやrecovery stateを通常本文へserializeしない
+- persistent reader-facing proseがpre-writeで [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) へroutingされ、conversation / execution scaffoldingやrecovery stateを通常本文へserializeしない
 - session loss / parent loss / sandbox lossからdurable recovery pathが存在する
 - execution fencing / side-effect retry policyが一貫
 

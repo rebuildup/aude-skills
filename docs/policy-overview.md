@@ -2,13 +2,15 @@
 
 AI coding agent の `/init` や新規リポジトリ初期化時に追加で渡す、project-local AI agent環境構築用のポリシープロンプトです。
 
+現行の正本管理契約は[GitHub-only source of truth](specs/github-only-source-of-truth.md)を参照。
+
 ## Policy hierarchy
 
 aude-skills のcanonical hierarchyは次です。
 
 1. **Constitution** — tool/provider-independentなorganizational property
 2. **Operating Model** — 現在のrole / planning / delivery / review / release topology
-3. **Practice** — Worktrunk / mise / GitHub / Linear / CI等による交換可能な実装
+3. **Practice** — Worktrunk / mise / GitHub / CI等による交換可能な実装
 4. **Skill** — context-dependent judgmentのprogressive disclosure
 
 [`constitution/CONSTITUTION.md`](../constitution/CONSTITUTION.md) が最上位contractです。current workflowは [`organization/profiles/release-driven-solo.md`](../organization/profiles/release-driven-solo.md) にまとめ、具体toolをConstitutionへ昇格させません。
@@ -17,63 +19,60 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 
 ## Files
 
-- `PROMPT.ja.md` — 初期化prompt。初期化手順と正本へのroutingだけを持つ。
-- `skills/parallel-orchestration/SKILL.md` — adaptive fan-out / fan-in、subagent分解・snapshot/result統合・stack-ready dependency execution。
-- `skills/herdr-runtime/SKILL.md` — Herdrをoptional Supervisor/session Practiceとして使うagent-driven orchestration adapter。
-- `skills/sandbox-runtime/SKILL.md` — isolated runtimeとmacOS / WSL/Linux portability。
-- `skills/debug-execution/SKILL.md` — デバッグ・動作確認のheadless/background経路、実GUI・modal・alertの非干渉操作。
-- `skills/github-delivery/SKILL.md` — Issues / weekly planning + adaptive release batching / stacked PR / PR state lifecycle / release integration。release planning control planeはLinear。
-- `skills/agent-delivery-estimation/SKILL.md` — Work Unit / dependency /実測throughput / human・CI・usage constraintsによる中長期delivery forecast。
-- `skills/system-quality/SKILL.md` — 要求保存・全体再構成・アンチケース排除・改善比較と実成果物challenge。
-- `skills/quality-gate/SKILL.md` — stack-aware quality profile、test taxonomy、動作確認gate。
-- `skills/engineering-decisions/SKILL.md` — project内の判断優先順位とuser escalation policy。
-- `skills/security-audit/SKILL.md` — unknown vulnerabilityのreconnaissance / coverage-led hunting / independent verification / structured reporting。
-- `skills/secrets-management/SKILL.md` — Infisical-firstのapplication secret SoT、self-hosted `https://secrets.rebuildup.dev` をcurrent default control planeとする運用、repository-controlled env schema、CLI-first runtime injection、Machine Identity / GitHub OIDC、agent least-privilege。
-- `skills/security-maintenance/SKILL.md` — framework/runtime脆弱性収集・priority・対応workflowとconfirmed findingのproject priority化。
-- `skills/onboarding/SKILL.md` — fresh contributor向けdocumentation設計・検証。
-- `skills/agent-recovery/SKILL.md` — session/sandbox/context中断からのdurable recovery。
-- `skills/correctness-assurance/SKILL.md` — 正しい答えを作る前提 / 不変条件・事前/事後条件の抽出 / 型・静的解析・runtime assertion・テスト・property/differential testing・formal verification・reviewからの最小十分な保証手段設計。
-- `skills/policy-evaluation/SKILL.md` — execution profile / cold review / deterministic vs latent eval / context-budget model / policy regression guard。
-- `skills/design-refinement/SKILL.md` — 実装前evidence-first design / unknown分解 / scope-risk調整 / trade-off documentation。
-- `writing-discipline` — reader-oriented writing。正本は rebuildup/writing-skills。このrepositoryは `.claude/skills/writing-discipline/` にlock付きで導入している。
-- `skills/interaction-discipline/SKILL.md` — agent ownership / blocker presentation / one-question escalation / tangent defer / persistent prose routing。
-- `skills/idea-discovery/SKILL.md` — 既存の延長ではない発想の進め方と、発見と後付けの正当化を区別する確認（仮説段階）。
-- `skills/orca-frontend/SKILL.md` — Orcaを任意のfrontendとして併用する時の扱い。lifecycleはrepositoryの入口、作業の正本はGitHub、orchestration stateはtelemetry。
-- `skills/skill-selection/SKILL.md` — 能力ごとの担当Skillの選定、外部Skillの個別導入、`skills-lock.json` と採否の記録。
-- `catalog/capabilities.tsv` / `catalog/candidates.tsv` — 能力の一覧と、Skill候補の評価記録。
-- `skills/linear-release-control/SKILL.md` — 標準profileのrelease planning / health / portfolioをLinearで扱う契約。
-- `skills/worktree-workflow/SKILL.md` — WorktrunkをWSL/Linuxのworktree操作layerとして使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle。
-- `CODEX_ROLES.ja.md` / `CODEX_ROLES.en.md` — 時点依存のCodex logical role policy。
-- `ADR-0001.md` — project-local / progressive disclosure / deterministic verification等の基本判断。
-- `ADR-0002.md` — 低コストsafeguardとtime-sensitive role分離。
-- `ADR-0003.md` — isolated multi-agent execution / Supervisor / snapshot-result integration。
-- `ADR-0004.md` — GitHub ticket-driven release sprint deliveryとcross-platform local runtime。
-- `ADR-0005.md` — framework/runtime固有のadaptive quality gate compilation。
-- `ADR-0006.md` — decision hierarchy / verification taxonomy / security maintenance / onboarding。
-- `ADR-0007.md` — durable agent interruption recovery / fencing / side-effect reconciliation。
-- `ADR-0008.md` — weekly sprint cadence / dependency-aware stacked PR / durable PR state lifecycle。
-- `ADR-0009.md` — quality gateを弱めないcost-aware GitHub Actions resource efficiency。
-- `ADR-0010.md` — evidence-based agent delivery forecasting / capacity estimation。
-- `ADR-0011.md` — agent policyをeval可能なexecutable contractとして扱うpolicy evaluation model。
-- `ADR-0012.md` — release mergeのexplicit human-authorization boundary。ticket PRへの一律適用はADR-0027でsuperseded。
-- `ADR-0027.md` — autonomous ticket landing / Issue close / branch cleanup / guarded release merge boundary。
-- `ADR-0028.md` — 初期化promptをroutingに縮約し、英語版を廃止。
-- `ADR-0029.md` — 能力の一覧と候補記録による、再現可能なSkill選定。
-- `ADR-0030.md` — writing-disciplineをwriting-skillsへ一本化し、導入した複製をhashで検査する。
-- `ADR-0031.md` — worktree lifecycleをfrontendから独立させ、Orcaを任意のfrontendとして併用する。
-- `ADR-0013.md` — WSL/Linuxのworktree運用をWorktrunkへ集約するdefault layer採用。
-- `ADR-0014.md` — GitHub execution stateをcanonicalとしたままLinearをoptional release control planeとして導入する境界。
-- `ADR-0015.md` — advisory maintenanceとactive source auditの責務分離、coverage-led security audit、independent verification。
-- `ADR-0016.md` — Linear標準化、release version intent、main protection baseline、Worktrunk default。
-- `ADR-0017.md` — Constitution / Operating Model / Practice / Skillの階層化とrefinement-based governance。
-- `ADR-0018.md` — current release-driven profileのPR landingをmerge commitへ固定し、repository merge settingsをreconcileする方針。
-- `ADR-0032.md` — 週次planningとproduction releaseを分離し、変更量・公開価値・滞留・実測コストによる適応的release候補選択。
-- `ADR-0022.md` — miseをproject-local toolchain/bootstrapの標準Practiceとして採用し、reproducibilityとnative version sourceとの責務境界を定義する方針。
-- `ADR-0023.md` — application secret valueをInfisicalへ集約するcurrent secret-management Practice。
-- `ADR-0024.md` — Rust/Cargo worktreeのmutable build output隔離、reflink seed、sccache、cleanup/profile tuningの標準Practice。
-- `ADR-0025.md` — adaptive fan-out / fan-inとHerdrによるagent-driven Supervisor loopの標準方針。
-- `ADR-0026.md` — Cloudflare利用projectで `cf` primary / Wrangler explicit compatibility fallbackを定義するcurrent Practice。
-- `CONTRIBUTING.md` — policy更新ルール。
+- [`PROMPT.ja.md`](../PROMPT.ja.md) — 初期化prompt。初期化手順と正本へのroutingだけを持つ。
+- [`skills/parallel-orchestration/SKILL.md`](../skills/parallel-orchestration/SKILL.md) — adaptive fan-out / fan-in、subagent分解・snapshot/result統合・stack-ready dependency execution。
+- [`skills/herdr-runtime/SKILL.md`](../skills/herdr-runtime/SKILL.md) — Herdrをoptional Supervisor/session Practiceとして使うagent-driven orchestration adapter。
+- [`skills/sandbox-runtime/SKILL.md`](../skills/sandbox-runtime/SKILL.md) — isolated runtimeとmacOS / WSL/Linux portability。
+- [`skills/debug-execution/SKILL.md`](../skills/debug-execution/SKILL.md) — デバッグ・動作確認のheadless/background経路、実GUI・modal・alertの非干渉操作。
+- [`skills/github-delivery/SKILL.md`](../skills/github-delivery/SKILL.md) — Issues / weekly planning + adaptive release batching / stacked PR / PR state lifecycle / release integration。release planningもGitHubを正本とする。
+- [`skills/agent-delivery-estimation/SKILL.md`](../skills/agent-delivery-estimation/SKILL.md) — Work Unit / dependency /実測throughput / human・CI・usage constraintsによる中長期delivery forecast。
+- [`skills/system-quality/SKILL.md`](../skills/system-quality/SKILL.md) — 要求保存・全体再構成・アンチケース排除・改善比較と実成果物challenge。
+- [`skills/quality-gate/SKILL.md`](../skills/quality-gate/SKILL.md) — stack-aware quality profile、test taxonomy、動作確認gate。
+- [`skills/engineering-decisions/SKILL.md`](../skills/engineering-decisions/SKILL.md) — project内の判断優先順位とuser escalation policy。
+- [`skills/security-audit/SKILL.md`](../skills/security-audit/SKILL.md) — unknown vulnerabilityのreconnaissance / coverage-led hunting / independent verification / structured reporting。
+- [`skills/secrets-management/SKILL.md`](../skills/secrets-management/SKILL.md) — Infisical-firstのapplication secret SoT、self-hosted `https://secrets.rebuildup.dev` をcurrent default control planeとする運用、repository-controlled env schema、CLI-first runtime injection、Machine Identity / GitHub OIDC、agent least-privilege。
+- [`skills/security-maintenance/SKILL.md`](../skills/security-maintenance/SKILL.md) — framework/runtime脆弱性収集・priority・対応workflowとconfirmed findingのproject priority化。
+- [`skills/onboarding/SKILL.md`](../skills/onboarding/SKILL.md) — fresh contributor向けdocumentation設計・検証。
+- [`skills/agent-recovery/SKILL.md`](../skills/agent-recovery/SKILL.md) — session/sandbox/context中断からのdurable recovery。
+- [`skills/correctness-assurance/SKILL.md`](../skills/correctness-assurance/SKILL.md) — 正しい答えを作る前提 / 不変条件・事前/事後条件の抽出 / 型・静的解析・runtime assertion・テスト・property/differential testing・formal verification・reviewからの最小十分な保証手段設計。
+- [`skills/policy-evaluation/SKILL.md`](../skills/policy-evaluation/SKILL.md) — execution profile / cold review / deterministic vs latent eval / context-budget model / policy regression guard。
+- [`skills/design-refinement/SKILL.md`](../skills/design-refinement/SKILL.md) — 実装前evidence-first design / unknown分解 / scope-risk調整 / trade-off documentation。
+- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) — reader-oriented writing。正本は rebuildup/writing-skills。このrepositoryは `.claude/skills/writing-discipline/` にlock付きで導入している。
+- [`skills/interaction-discipline/SKILL.md`](../skills/interaction-discipline/SKILL.md) — agent ownership / blocker presentation / one-question escalation / tangent defer / persistent prose routing。
+- [`skills/idea-discovery/SKILL.md`](../skills/idea-discovery/SKILL.md) — 既存の延長ではない発想の進め方と、発見と後付けの正当化を区別する確認（仮説段階）。
+- [`skills/skill-selection/SKILL.md`](../skills/skill-selection/SKILL.md) — 能力ごとの担当Skillの選定、外部Skillの個別導入、`skills-lock.json` と採否の記録。
+- [`catalog/capabilities.tsv`](../catalog/capabilities.tsv) / [`catalog/candidates.tsv`](../catalog/candidates.tsv) — 能力の一覧と、Skill候補の評価記録。
+- [`skills/worktree-workflow/SKILL.md`](../skills/worktree-workflow/SKILL.md) — WorktrunkをWSL/Linuxのworktree操作layerとして使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle。
+- [`ADR-0001.md`](adr/ADR-0001.md) — project-local / progressive disclosure / deterministic verification等の基本判断。
+- [`ADR-0002.md`](adr/ADR-0002.md) — 低コストsafeguardとtime-sensitive role分離。
+- [`ADR-0003.md`](adr/ADR-0003.md) — isolated multi-agent execution / Supervisor / snapshot-result integration。
+- [`ADR-0004.md`](adr/ADR-0004.md) — GitHub ticket-driven release sprint deliveryとcross-platform local runtime。
+- [`ADR-0005.md`](adr/ADR-0005.md) — framework/runtime固有のadaptive quality gate compilation。
+- [`ADR-0006.md`](adr/ADR-0006.md) — decision hierarchy / verification taxonomy / security maintenance / onboarding。
+- [`ADR-0007.md`](adr/ADR-0007.md) — durable agent interruption recovery / fencing / side-effect reconciliation。
+- [`ADR-0008.md`](adr/ADR-0008.md) — weekly sprint cadence / dependency-aware stacked PR / durable PR state lifecycle。
+- [`ADR-0009.md`](adr/ADR-0009.md) — quality gateを弱めないcost-aware GitHub Actions resource efficiency。
+- [`ADR-0010.md`](adr/ADR-0010.md) — evidence-based agent delivery forecasting / capacity estimation。
+- [`ADR-0011.md`](adr/ADR-0011.md) — agent policyをeval可能なexecutable contractとして扱うpolicy evaluation model。
+- [`ADR-0012.md`](adr/ADR-0012.md) — release mergeのexplicit human-authorization boundary。ticket PRへの一律適用はADR-0027でsuperseded。
+- [`ADR-0027.md`](adr/ADR-0027.md) — autonomous ticket landing / Issue close / branch cleanup / guarded release merge boundary。
+- [`ADR-0028.md`](adr/ADR-0028.md) — 初期化promptをroutingに縮約し、英語版を廃止。
+- [`ADR-0029.md`](adr/ADR-0029.md) — 能力の一覧と候補記録による、再現可能なSkill選定。
+- [`ADR-0030.md`](adr/ADR-0030.md) — [writing-discipline](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)をwriting-skillsへ一本化し、導入した複製をhashで検査する。
+- [`ADR-0031.md`](adr/ADR-0031.md) — worktree lifecycleのfrontend非依存性（旧frontend採用部分は撤廃）。
+- [`ADR-0013.md`](adr/ADR-0013.md) — WSL/Linuxのworktree運用をWorktrunkへ集約するdefault layer採用。
+- [`ADR-0014.md`](adr/ADR-0014.md) — historical planning decision（現行の正本規定で失効）。
+- [`ADR-0015.md`](adr/ADR-0015.md) — advisory maintenanceとactive source auditの責務分離、coverage-led security audit、independent verification。
+- [`ADR-0016.md`](adr/ADR-0016.md) — release version intent、main protection baseline、Worktrunk default。
+- [`ADR-0017.md`](adr/ADR-0017.md) — Constitution / Operating Model / Practice / Skillの階層化とrefinement-based governance。
+- [`ADR-0018.md`](adr/ADR-0018.md) — current release-driven profileのPR landingをmerge commitへ固定し、repository merge settingsをreconcileする方針。
+- [`ADR-0032.md`](adr/ADR-0032.md) — 週次planningとproduction releaseを分離し、変更量・公開価値・滞留・実測コストによる適応的release候補選択。
+- [`ADR-0022.md`](adr/ADR-0022.md) — miseをproject-local toolchain/bootstrapの標準Practiceとして採用し、reproducibilityとnative version sourceとの責務境界を定義する方針。
+- [`ADR-0023.md`](adr/ADR-0023.md) — application secret valueをInfisicalへ集約するcurrent secret-management Practice。
+- [`ADR-0024.md`](adr/ADR-0024.md) — Rust/Cargo worktreeのmutable build output隔離、reflink seed、sccache、cleanup/profile tuningの標準Practice。
+- [`ADR-0025.md`](adr/ADR-0025.md) — adaptive fan-out / fan-inとHerdrによるagent-driven Supervisor loopの標準方針。
+- [`ADR-0026.md`](adr/ADR-0026.md) — Cloudflare利用projectで `cf` primary / Wrangler explicit compatibility fallbackを定義するcurrent Practice。
+- [`CONTRIBUTING.md`](../CONTRIBUTING.md) — policy更新ルール。
 
 ## Purpose
 
@@ -89,7 +88,7 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 - Supervisor / subagent integration
 - interruption/recovery protocol
 - macOS / Windows+WSL / Linuxで再現可能なruntime
-- GitHub Issuesを実装・依存の正本とし、PRに統合と検証の証拠を残す。標準profileでは週次planningとadaptive release batchingをLinearで管理する
+- GitHub Issuesを実装・依存の正本とし、PRに統合と検証の証拠を残す。標準profileでは週次planningとadaptive release batchingもGitHubで管理する
 - dependency-aware stacked PR delivery
 - durable branchごとのremote publication + PR state lifecycleとPR metadata management
 - public repositoryのprotected `main` / release-only main integration
@@ -99,12 +98,12 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 - engineering decision precedence / autonomous escalation policy
 - vulnerability intake / triage / patch-release workflow
 - fresh contributor向けonboarding / architecture / development documentation
-- persistent reader-facing proseのpre-write `writing-discipline` routingとrecovery/checkpoint stateの分離
+- persistent reader-facing proseのpre-write [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) routingとrecovery/checkpoint stateの分離
 - architecture / ADR / CI/CD / release rules
 
 基本思想:
 
-> 最上位ではIdentity / Authority / Evidence / Mutable Ownership / Organizational Continuity / Canonical Consistency / Progressを守る。Git / GitHub / Linear / Worktrunk / mise / Supervisor / release branchはcurrent operating profileによる実装であり、Constitutionを満たす限り置換可能とする。
+> 最上位ではIdentity / Authority / Evidence / Mutable Ownership / Organizational Continuity / Canonical Consistency / Progressを守る。Git / GitHub / Worktrunk / mise / Supervisor / release branchはcurrent operating profileによる実装であり、Constitutionを満たす限り置換可能とする。
 
 ## Execution model
 
@@ -185,7 +184,7 @@ main
 - `<issue-number>`: 1 ticketのdurable branch
 - GitHub Issue dependency metadata: canonical dependency SoT
 - stacked PR: Issue dependency graphのlinear pathをGit/PR topologyへprojectionしたもの
-- release planning / health / portfolio control plane: Linear Projects / Initiatives。GitHub Issuesはimplementation/dependency SoTであり、GitHub Projectsは標準運用へ導入しない
+- release planning / health / portfolio: GitHub Issues / Milestones / committed records
 
 標準ライフサイクル:
 
@@ -241,7 +240,7 @@ Release complete
 
 - durable planning unitはGitHub Issue
 - short-lived nested subtaskはSupervisor taskでよい
-- Linearをrelease planning / health / portfolio control planeとして使い、GitHub Projectsは標準運用へ導入しない
+- release planning / health / portfolioもGitHubを正本とする
 - 通常sprintは1週間
 - planning windowとrelease versionは独立。versionはrelease intent・互換性・公開する変更の意味で判断し、週次経過だけでminor/patchを強制しない
 - release reviewではscope/依存/変更面/公開価値/最古の未公開変更/release-only CI・deploy実測/障害リスクを評価し、candidate freezeと次releaseへのcarry-overを管理する
@@ -371,7 +370,7 @@ coverageは有効なprojectでは利用しますが、一律thresholdを盲目�
 
 ## Security audit
 
-既知advisoryとは別に、source codeから未知のsecurity invariant failureを探す場合は `security-audit` を使用します。principal / trust boundary / entry surface / attack classからcoverage unitを作り、candidateを発見したhunterとは別のfresh verifierが反証します。source外factが決定的なら `needs_validation` とし、audit中にlive/shared environmentをprobeしません。confirmed findingは `security-maintenance` へ渡してproject priorityを決め、通常のIssue / remediation / quality / releaseへ接続します。
+既知advisoryとは別に、source codeから未知のsecurity invariant failureを探す場合は [`security-audit`](../skills/security-audit/SKILL.md) を使用します。principal / trust boundary / entry surface / attack classからcoverage unitを作り、candidateを発見したhunterとは別のfresh verifierが反証します。source外factが決定的なら `needs_validation` とし、audit中にlive/shared environmentをprobeしません。confirmed findingは [`security-maintenance`](../skills/security-maintenance/SKILL.md) へ渡してproject priorityを決め、通常のIssue / remediation / quality / releaseへ接続します。
 
 ## Security maintenance
 
@@ -398,7 +397,7 @@ AI agentの作業継続はconversation historyへ依存させません。
 
 native thread/session/subagent resumeは高速経路として利用できますが、canonical recoveryは次からfresh agentが再構成できることです。
 
-- Issue (canonical dependency SoT) / dependency state。release planning / health / portfolio control planeはLinear
+- Issue (canonical dependency SoT) / dependency state。release planning / health / portfolioもGitHubを正本とする
 - target release branch
 - ticket branch / remote commit graph
 - Draft/Ready PR / assignee / reviewer / labels / review / CI
@@ -441,7 +440,7 @@ fresh contributorや新しいagentが会話履歴・private memoryなしで開�
 
 repository-controlled docsから最低限、project purpose / architecture / bootstrap / run / migrate / validation / weekly sprint / Issue dependency / ticket branch / remote publication / immediate PR creation/state / PR metadata / stacked PR / protected main / decision precedence / ADR / troubleshooting / release/security/recovery workflowへ到達できるようにします。
 
-project規模に応じて `README.md`、`CONTRIBUTING.md`、`docs/architecture.md`、`docs/development.md`、`docs/troubleshooting.md`、`docs/release.md` 等へprogressive disclosureします。
+必要な文書だけを [必須配置契約](../skills/onboarding/SKILL.md#2-mandatory-artifact-placement) の位置へ置きます。
 
 必要ならMermaid等でarchitecture / data flow / trust boundariesを可視化します。
 
@@ -465,26 +464,24 @@ full promptを読むのは初回初期化とpolicy再構成時だけです。
 
 標準Skill:
 
-- `parallel-orchestration`
-- `sandbox-runtime`
-- `github-delivery`
-- `quality-gate`
-- `engineering-decisions`
-- `security-audit`
-- `secrets-management`
-- `security-maintenance`
-- `onboarding`
-- `agent-recovery`
-- `correctness-assurance`
-- `policy-evaluation`
-- `design-refinement`
-- `writing-discipline`
-- `interaction-discipline`
-- `linear-release-control`
-- `worktree-workflow`
-- `skill-selection`
-- `idea-discovery`
-- `orca-frontend`
+- [`parallel-orchestration`](../skills/parallel-orchestration/SKILL.md)
+- [`sandbox-runtime`](../skills/sandbox-runtime/SKILL.md)
+- [`github-delivery`](../skills/github-delivery/SKILL.md)
+- [`quality-gate`](../skills/quality-gate/SKILL.md)
+- [`engineering-decisions`](../skills/engineering-decisions/SKILL.md)
+- [`security-audit`](../skills/security-audit/SKILL.md)
+- [`secrets-management`](../skills/secrets-management/SKILL.md)
+- [`security-maintenance`](../skills/security-maintenance/SKILL.md)
+- [`onboarding`](../skills/onboarding/SKILL.md)
+- [`agent-recovery`](../skills/agent-recovery/SKILL.md)
+- [`correctness-assurance`](../skills/correctness-assurance/SKILL.md)
+- [`policy-evaluation`](../skills/policy-evaluation/SKILL.md)
+- [`design-refinement`](../skills/design-refinement/SKILL.md)
+- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)
+- [`interaction-discipline`](../skills/interaction-discipline/SKILL.md)
+- [`worktree-workflow`](../skills/worktree-workflow/SKILL.md)
+- [`skill-selection`](../skills/skill-selection/SKILL.md)
+- [`idea-discovery`](../skills/idea-discovery/SKILL.md)
 
 project固有のarchitecture / UI / release / debugging等は必要に応じて追加します。
 
@@ -493,7 +490,7 @@ project固有のarchitecture / UI / release / debugging等は必要に応じて�
 - Global plugin/configurationは原則使用せずproject scope前提。
 - local directoryではなくGit remote/refをsource SoTとする。
 - GitHub Issuesをdurable implementation/dependency SoTとする。
-- release planning / health / portfolio control planeはLinearに統一し、GitHub Projectsは標準運用へ導入しない。
+- release planning / health / portfolioもGitHubを唯一の正本とする。
 - `main`をreleased source stateとする。
 - public repositoryでは`main`をprotected branch/rulesetで保護し、direct push/editを禁止してrelease branchからのPRのみを正規更新経路にする。
 - 通常sprintは1週間。
@@ -521,16 +518,16 @@ project固有のarchitecture / UI / release / debugging等は必要に応じて�
 - GitHub Actions / Agent Skills / test toolingもproject固有の必要性に応じて初期化時に導入・修復する。
 - 導入済みAgent Skillのpresenceをfreshnessの証拠にしない。明示的なpin/freezeがなければcanonical sourceとの差分を確認し、変更があればproject-local customizationを保持してreconcile/updateする。確認不能をagent判断の据え置き理由にしない。
 - framework/runtime security advisoryをproject reachability込みでpriority化する。
-- unknown source vulnerabilityの探索は `security-audit` でcoverage-ledに行い、candidateをfresh verifierが反証してからfindingへ確定する。
+- unknown source vulnerabilityの探索は [`security-audit`](../skills/security-audit/SKILL.md) でcoverage-ledに行い、candidateをfresh verifierが反証してからfindingへ確定する。
 - fresh contributor/new agentがhidden contextなしで開発開始・復旧できるdocumentationを維持する。
 - significant architecture/tooling/runtime/workflow/quality/security/recovery decisionsはADRへ永続化。
-- temporary verification filesは `.tmp/`、external reference repositoriesは `.reference/`。
+- temporary verification filesは `.tmp/`、external reference repositoriesも `.tmp/runs/<attempt-id>/references/`。
 - new container definitionは `Containerfile`。
 - CI/CDは原則GitHub Actions。
 
 ## Usage
 
-新規または既存projectで通常の `/init` 相当処理と同時に `PROMPT.ja.md` を渡してください。
+新規または既存projectで通常の `/init` 相当処理と同時に [`PROMPT.ja.md`](../PROMPT.ja.md) を渡してください。
 
 初期化agentは全文をroot agent fileへコピーせず:
 
@@ -541,7 +538,7 @@ project固有のarchitecture / UI / release / debugging等は必要に応じて�
 - adaptive quality profile -> project-local commands / Skills / CI workflows
 - engineering decision/security/recovery policy -> dedicated Skills / config / Issues
 - onboarding knowledge -> repository-controlled documentation
-- durable work workflow -> GitHub Issues / PR configuration。標準profileのrelease planning control plane -> Linear
+- durable work workflow -> GitHub Issues / PR configuration。標準profileのrelease planning -> GitHub Issues / Milestones / committed records
 - main protection -> Pull Request required / approvals 0 / conversation resolution required / no fixed required status checks by default。GitHub ruleset単体ではPR head patternを制約できないため、release-source policyはmerge executor/release automationでpreflightし、machine-enforced範囲を誇張しない
 
 へ分解します。

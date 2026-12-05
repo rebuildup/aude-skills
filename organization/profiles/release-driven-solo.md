@@ -22,8 +22,8 @@
 
 ### Release planning
 
-- Linear Projects / Initiatives: release goal / target date / health / portfolio view
-- GitHub IssueをLinear Issueへ全面mirrorしない
+- GitHub Milestones / release-tracking Issues / committed release records: release goal / target date / health / portfolio view
+- [GitHub-only source of truth](../../docs/specs/github-only-source-of-truth.md)に従い、外部control plane・mirror・二重正本を要求しない
 - implementation/dependency factsはGitHub側のownershipを維持する
 
 ### Delivery defaults
@@ -49,7 +49,7 @@
 - `release-* -> main` のmergeだけはcurrent interactionのexplicit user authorizationを必須とし、generic merge/cleanup指示からrelease authorizationを推定しない
 - PR landing method: merge commit only
 - repository merge settings: `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true`
-- solo repositoryの必須Approve人数は0。追加の必須approvalを設定せず、`github-delivery` のbaselineで実設定をreconcileする
+- Solo: zero mandatory approvals (including extra approval rules). [Repository settings](../../skills/github-delivery/references/repository-settings.md) governs read-back and repair.
 - squash merge / rebase mergeは使用しない。branch-local `git rebase` はstack maintenance等のbranch mechanicsとして別扱い
 - stacked/native landingはmerge commit semanticsを保持できる場合だけ使用する
 - ticket landingはADR-0027に従い自律実行する（candidate freeze中の一時停止を除く）。release-class `release-* -> main` landingだけADR-0012/ADR-0027のexplicit authorization boundaryを維持する
@@ -66,8 +66,7 @@
 - mise unavailable/incompatible時は同等のversion/reproducibility guaranteeを持つ明示的fallbackを使用する
 - WSL/Linux worktree frontend: Worktrunk
 - Worktrunk unavailable/incompatible時: native Git worktree fallback
-- worktreeのsetup / teardown / port決定はrepository-controlledな入口に置き、Worktrunk・Orca・plain gitのどのfrontendからも同じ入口を呼ぶ
-- Orcaは任意のUI / agent terminal frontendとして併用できる。Orcaのworkspace・orchestration stateはSoTにせず、Orcaなしでも同じ状態を作れることを保つ（`orca-frontend`）
+- worktreeのsetup / teardown / port決定はrepository-controlledな入口に置き、Worktrunk・plain gitのどのfrontendからも同じ入口を呼ぶ
 - Rust/Cargo projectではconcurrent worktree間で`target-dir` / `build.build-dir`を共有せず、Cargo registry/git cacheと必要に応じたbounded `sccache`を共有候補とする
 - short-lived agent worktreeのincremental compilationはreuse期間とdisk footprintを見て`CARGO_INCREMENTAL=0`を選べる。long-lived interactive checkoutへ機械的に伝播させない
 - Rust `target/`はdirect sharingしない。Worktrunk ignored-file copyは`--require-include` + repository-controlled `.worktreeinclude` allowlistを必須とし、承認済みnon-secret cache pathだけを対象にする。reflink対応filesystemでのみCoW seedを許容し、full-copy hostでは除外する。cleanupはselective `cargo clean`とworktree lifecycleを優先する
@@ -75,7 +74,7 @@
 - cross-boundary / judgment-heavy workで独立したtop-level workが複数ある場合、Herdrをoptional adaptive Supervisor runtimeとして使用できる
 - Mac / Windows native / WSL間で作業を配置する場合は [execution placement](../execution-placement.md) を適用する。OS固有機能の一致、物理ホスト共有資源（Windows + そのWSLは同じ資源群）、実行権限/lease、証拠SHAを判定し、別端末での実行を負荷分散と無条件に同一視しない。Herdr/SSHは実行場所への接続手段であり、Supervisor権限・mutable ownership・GUI実機証拠を生成しない
 - fan-outはsmallest useful fan-outから開始し、Ready work / uncertainty / WIP / resource / human-review / CI bottleneckを見て増減する。agent数自体をoptimization targetにしない
-- 単独で済む軽量taskに不要な委譲を増やさない。ただし project-local で dedicated non-authoring Supervisor profile を選択した場合、軽量taskは単独Worker/限定executorへ送る。Supervisor自身が実装する例外にはせず、委譲不能ならblockedとする（`supervisor-boundary` / ADR-0035）。このprofileは明示導入であり、通常のcombined actorを無条件に禁止しない。external delegationが必要なroleについてはproject-localでresolved routeを先に固定し、Herdrと統一`agent` launcherが利用可能な場合はその経路を使う。provider/budgetの分離が必要な委譲をnative subagentで代替しない
+- 単独で済む軽量taskに不要な委譲を増やさない。ただし project-local で dedicated non-authoring Supervisor profile を選択した場合、軽量taskは単独Worker/限定executorへ送る。Supervisor自身が実装する例外にはせず、委譲不能ならblockedとする（[`supervisor-boundary`](../../skills/supervisor-boundary/SKILL.md) / ADR-0035）。このprofileは明示導入であり、通常のcombined actorを無条件に禁止しない。external delegationが必要なroleについてはproject-localでresolved routeを先に固定し、Herdrと統一`agent` launcherが利用可能な場合はその経路を使う。provider/budgetの分離が必要な委譲をnative subagentで代替しない
 - native subagentはroute制約のない短命な観測・探索作業に限り選択可能。既存のproject-local delegation policyがexternal Workerを指定するroleではnative subagentをdefaultにしない
 - 現在のroute選択・起動preflight・fail-closedの参照実装は`templates/agent-routing/`。モデル・credentialの定義は引き続きdotfilesの統一`agent` launcherをSoTとし、aude-skillsに複製しない
 - implementation workerのmutable runtimeは適切に分離する
@@ -113,7 +112,7 @@ Cloudflareを利用するprojectでは、Cloudflare control plane / resource API
 - GitHub Actionsは利用可能ならOIDC + scoped Machine Identityを使用し、long-lived master credentialをdefaultにしない
 - generic CIへproduction secretを渡さない
 - NixOS / dotfiles / bootstrap等 encrypted secret-in-Git がexplicit requirementならSOPS等へdeviateできる
-- provider-specific procedureは `secrets-management` Skillへprogressive disclosureする
+- provider-specific procedureは [`secrets-management`](../../skills/secrets-management/SKILL.md) Skillへprogressive disclosureする
 
 ### Quality / evidence
 
@@ -179,7 +178,7 @@ explicit user/project decisionとして固定されたrelease scope/version/publ
 次の場合はprofile全体または一部を見直します。
 
 - agent/runtimeが同等以上のisolation/recovery/review semanticsをより単純に提供する
-- GitHub/Linear/Worktrunk/miseの役割を別systemが置換する
+- Worktrunk/miseの役割を別systemが置換する（GitHub正本の変更は明示的な方針改定を要する）
 - release branch modelがcontinuous delivery等に対して逆効果になる
 - weekly cadenceがproject objectiveへ合わない
 - eval/実績から特定procedureの追加価値が消えた

@@ -32,7 +32,7 @@ merge前に:
 3. semantic changeならADR/revision referenceを示す
 4. intentional removalならreason / impactを示す
 5. location/revision/removal recordのないruleをblockerとして扱う
-6. `PROMPT.ja.md` が正本のruleを複製せずroutingしていることを確認する
+6. [`PROMPT.ja.md`](../PROMPT.ja.md) が正本のruleを複製せずroutingしていることを確認する
 7. README / CONTRIBUTING / Skills / ADR / policy overviewとの矛盾を確認する
 8. generated root contractやinitialization completion条件からdetailへのdiscovery pathを確認する
 
@@ -47,40 +47,35 @@ wording、section number、file pathを固定する必要はない。
 
 ただし、旧ruleが防いでいたfailure modeが新policyでも防がれることを説明できなければならない。
 
-## Baseline audit
+## Historical audit and retention
 
-2026-09-09の初回lost-rule audit:
+大規模migrationでは直前のcanonical stateと変更差分を比較し、必要なsemantic regressionを確認する。過去の監査は [2026-09-09](https://github.com/rebuildup/aude-skills/blob/43d6393ba5bc2fe62df3123ccea9492ce51c4b04/docs/audits/2026-09-09-lost-rule-audit.md) と [2026-10-17](https://github.com/rebuildup/aude-skills/blob/43d6393ba5bc2fe62df3123ccea9492ce51c4b04/docs/audits/2026-10-17-prompt-routing-audit.md) の履歴から再参照できる。現行treeの依存先ではない。
 
-- [`audits/2026-09-09-lost-rule-audit.md`](./audits/2026-09-09-lost-rule-audit.md)
-- [`audits/2026-10-17-prompt-routing-audit.md`](./audits/2026-10-17-prompt-routing-audit.md) — ADR-0028のprompt縮約に対するaudit
-
-このauditは初期commit `06c99b1adb2ff8d1c5cd70028498ebe35e72f64a` と当時のcurrent policyを比較したbaselineである。
-
-将来の大規模migrationでは、過去全文を機械的に復元するのではなく、直前canonical stateとcurrent baseline auditを使ってsemantic regressionを確認する。
+新規の追跡fileには、持続する責務・利用経路・削除時の具体的な不利益が必要。run結果、候補SHAの承認、採点結果、移行途中報告はIssue/PR・CI・既存Git履歴に記録し、現行treeへ恒久配置しない。再利用するregression fixture・実行可能な検証・正式な仕様や判断理由とは区別する。歴史的結果のfile存在を現行のquality gateにしない。
 
 ## Canonical restored detail locations
 
 2026-09-09 auditで復元したdetailは主に次へprogressive disclosureした。
 
-- `skills/engineering-decisions/SKILL.md`
+- [`skills/engineering-decisions/SKILL.md`](../skills/engineering-decisions/SKILL.md)
   - naming / responsibility / directory width
   - design-first detailed lifecycle
   - ADR lifecycle
   - early-stage compatibility boundary
   - dependency/tool/license adoption decision
   - mode / permission / trust boundary
-- `skills/quality-gate/SKILL.md`
+- [`skills/quality-gate/SKILL.md`](../skills/quality-gate/SKILL.md)
   - dependency/static-analysis goals
   - UI information architecture
   - rendered UI verification
   - build/container/deliverable verification
-- `skills/onboarding/SKILL.md`
+- [`skills/onboarding/SKILL.md`](../skills/onboarding/SKILL.md)
   - `.tmp/` temporary artifact contract
-  - `.reference/` external reference contract
+  - `.tmp/runs/` external reference contract
   - dotenv / `.gitignore` hygiene
   - fresh-clone audit
   - initialization completion report
-- `skills/github-delivery/SKILL.md`
+- [`skills/github-delivery/SKILL.md`](../skills/github-delivery/SKILL.md)
   - tag-triggered release version/SHA consistency
 
 このmappingを変更する場合も同じintegrity gateを適用する。
