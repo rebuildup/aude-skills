@@ -43,7 +43,6 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 - [`skills/skill-selection/SKILL.md`](../skills/skill-selection/SKILL.md) — 能力ごとの担当Skillの選定、外部Skillの個別導入、`skills-lock.json` と採否の記録。
 - [`catalog/capabilities.tsv`](../catalog/capabilities.tsv) / [`catalog/candidates.tsv`](../catalog/candidates.tsv) — 能力の一覧と、Skill候補の評価記録。
 - [`skills/worktree-workflow/SKILL.md`](../skills/worktree-workflow/SKILL.md) — WorktrunkをWSL/Linuxのworktree操作layerとして使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle。
-- [`CODEX_ROLES.ja.md`](roles/CODEX_ROLES.ja.md) / [`CODEX_ROLES.en.md`](roles/CODEX_ROLES.en.md) — 時点依存のCodex logical role policy。
 - [`ADR-0001.md`](adr/ADR-0001.md) — project-local / progressive disclosure / deterministic verification等の基本判断。
 - [`ADR-0002.md`](adr/ADR-0002.md) — 低コストsafeguardとtime-sensitive role分離。
 - [`ADR-0003.md`](adr/ADR-0003.md) — isolated multi-agent execution / Supervisor / snapshot-result integration。
@@ -441,7 +440,7 @@ fresh contributorや新しいagentが会話履歴・private memoryなしで開�
 
 repository-controlled docsから最低限、project purpose / architecture / bootstrap / run / migrate / validation / weekly sprint / Issue dependency / ticket branch / remote publication / immediate PR creation/state / PR metadata / stacked PR / protected main / decision precedence / ADR / troubleshooting / release/security/recovery workflowへ到達できるようにします。
 
-project規模に応じて `README.md`、`CONTRIBUTING.md`、`docs/architecture.md`、`docs/development.md`、`docs/troubleshooting.md`、`docs/release.md` 等へprogressive disclosureします。
+必要な文書だけを [必須配置契約](../skills/onboarding/SKILL.md#2-mandatory-artifact-placement) の位置へ置きます。
 
 必要ならMermaid等でarchitecture / data flow / trust boundariesを可視化します。
 
@@ -522,7 +521,7 @@ project固有のarchitecture / UI / release / debugging等は必要に応じて�
 - unknown source vulnerabilityの探索は [`security-audit`](../skills/security-audit/SKILL.md) でcoverage-ledに行い、candidateをfresh verifierが反証してからfindingへ確定する。
 - fresh contributor/new agentがhidden contextなしで開発開始・復旧できるdocumentationを維持する。
 - significant architecture/tooling/runtime/workflow/quality/security/recovery decisionsはADRへ永続化。
-- temporary verification filesは `.tmp/`、external reference repositoriesは `.reference/`。
+- temporary verification filesは `.tmp/`、external reference repositoriesも `.tmp/runs/<attempt-id>/references/`。
 - new container definitionは `Containerfile`。
 - CI/CDは原則GitHub Actions。
 

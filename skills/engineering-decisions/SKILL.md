@@ -149,6 +149,8 @@ ancestor path / namespace / ownerも名前の一部として評価し、上位�
 
 ## 8. Design-first lifecycle
 
+計画・要求差分・受入条件はIssue。永続設計だけをdocsの[正規位置](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/SKILL.md#2-mandatory-artifact-placement)に反映し、日付付きplanを別正本にしない。
+
 design / specificationがcanonical sourceとして存在し、変更がそのsemanticsへ影響する場合は次の順で進める。
 
 1. current designを読む

@@ -19,7 +19,7 @@ Layer: **Operating Model + Practice**
 
 - released source state: `main`
 - active sprint/release integration state: `release-x-y-z`
-- durable implementation work state: GitHub Issues
+- durable work state: GitHub Issues (Goal, plan, acceptance; no plan files)
 - dependency state: GitHub Issue dependency metadata
 - release planning / health / portfolio state: GitHub Milestones / release-tracking Issues / committed records
 - ticket review/integration: Pull Requests
