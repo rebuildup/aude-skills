@@ -10,6 +10,10 @@ Resolve the physical project management root before any agent-created scratch wr
 
 Use stable identities and create only needed subdirectories. Gitignore .tmp/ at every checkout. No ad hoc root-level smoke/eval/evidence/logs folders, OS temp, home, Desktop or sibling project writes. Tracked source, permanent tests/fixtures/specs, required delivery artifacts and minimal durable proof retain canonical locations. Promote only necessary reproducible artifacts, not bulk trial logs. Existing Git metadata, toolchain installations and host-managed caches have separate ownership; no unapproved external scratch exception.
 
+## Host ownership
+
+Respect explicit host/user/tool placement and permission rules; they are not permission to write outside the admitted project scratch boundary. Do not invent persistent host roots or personal absolute paths. Resolve ownership, allowed location and write authority non-destructively before modifying existing data. Never move, delete or overwrite another user's or session's assets without authority. If a required external persistent location is unknown, use existing host-provisioned routes or stop that operation; do not invent a fallback or widen sandbox rights.
+
 ## Admission and enforcement
 
 - Set TEMP/TMP/TMPDIR and backend output/profile/cache paths before starting children. Variables, gitignore and after-the-fact inventory do not enforce writes. Resolve physical paths, reject symlink/junction/reparse-point and absolute/relative traversal; enforce with actual sandbox/ACL/runner permissions. Separate authorized source writes from scratch writes. If the boundary cannot be enforced, reject the route.
