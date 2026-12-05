@@ -58,6 +58,8 @@ integrationはstate/session detectionを改善するPracticeであり、project 
 
 Herdrの `worktree create` 等をWorktrunkの自動代替として使わない。workspace mechanismを変更する場合はADR-0017のrefinement contractで比較する。
 
+**実行場所の選択（どの device で実行するか）はこのSkillの責務外**で、[`resource-efficiency` の execution-placement reference](https://github.com/rebuildup/aude-skills/blob/main/skills/resource-efficiency/references/execution-placement.md) が正本。Herdrの到達性は接続の手段であり、実行してよいことの根拠ではない。
+
 ## Mapping
 
 aude-skills logical capabilityからHerdrへmappingする場合のcurrent shape:
