@@ -230,7 +230,7 @@ reviewerはartifactをfreshに読み、実際に存在する結果から評価�
 
 progressive disclosureは構造だけでなく、always-loaded context量でも監視する。
 
-このrepositoryでは `bun scripts/quality/check-context-budget.mts` をdeterministic regression checkとして実行する。checked-in [`scripts/quality/context-budget.tsv`](https://github.com/rebuildup/aude-skills/blob/main/scripts/quality/context-budget.tsv) とroot instruction files / total always-on instructions / 各conditional `skills/*/SKILL.md` を比較し、各surfaceのbyte growthがbaselineの10%または512 bytesの大きい方を超えた場合はFAILする。outputはmachine-readable TSVとし、intentionalなbaseline更新はreview対象にする。
+このrepositoryでは `bun checks/quality/check-context-budget.mts` をdeterministic regression checkとして実行する。checked-in [`checks/quality/context-budget.tsv`](https://github.com/rebuildup/aude-skills/blob/main/checks/quality/context-budget.tsv) とroot instruction files / total always-on instructions / 各conditional `skills/*/SKILL.md` を比較し、各surfaceのbyte growthがbaselineの10%または512 bytesの大きい方を超えた場合はFAILする。outputはmachine-readable TSVとし、intentionalなbaseline更新はreview対象にする。
 
 初期化・policy再構成・root agent fileの大幅変更時に最低限確認する:
 
@@ -380,7 +380,7 @@ policy change完了時は、該当する範囲で次を示す。
 - latent eval結果と使用したmodel/runtime identity when known
 - current policy revision / SHA
 - evalで確認できないknown limitation
-- `bun scripts/quality/check-context-budget.mts` の結果とcontext budgetへの影響
+- `bun checks/quality/check-context-budget.mts` の結果とcontext budgetへの影響
 - execution profileの変更有無
 
 latent evalを実行できない環境では、未実施を明示し、deterministic controlsだけでlatent behaviorまで証明したと報告しない。

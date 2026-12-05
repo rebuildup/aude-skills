@@ -18,5 +18,6 @@
   "README.md",
   "scripts/worktree",
   "scripts/skill-install",
-  "templates/quality"
+  "templates/quality",
+  "checks/github-only"
 ]

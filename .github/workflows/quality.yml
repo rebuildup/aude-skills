@@ -60,6 +60,8 @@ jobs:
           bun catalog/validate.mts
           bun checks/quality/check-skill-lock.mts
           bun checks/quality/check-context-budget.mts
+      - name: Verify GitHub-only source of truth
+        run: node --test checks/github-only/sot.test.mts
       - name: Test worktree lifecycle
         run: bash scripts/worktree/lifecycle.test.sh
       - name: Test skill materialization validation

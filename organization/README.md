@@ -2,6 +2,8 @@
 
 aude-skills は、具体的な開発手順より先にorganization semanticsを定義します。
 
+現行の正本管理は[GitHub-only source of truth](../docs/specs/github-only-source-of-truth.md)に従う。
+
 ## Constitution
 
 `../constitution/CONSTITUTION.md` が最上位です。
@@ -30,7 +32,6 @@ PracticeはOperating Modelを実現するtool/workflow implementationです。
 例:
 
 - GitHub Issues / Pull Requests
-- Linear
 - Worktrunk
 - CI provider
 - sandbox/runtime provider
