@@ -147,6 +147,8 @@ ancestor path / namespace / ownerも名前の一部として評価し、上位�
 
 同一directory階層でparallel entryが**おおむね10を超える**場合は構造を調べるheuristicとする。数は合否条件ではない。類似名の兄弟、責務の重複、親子の語の反復は少数でも問題になり得る。新しいentryが既存の構造を不整合にするなら、その既存側も同じ変更で統合・再配置する。数合わせの中間directoryは作らない。
 
+For host-side placement and ownership, use [temporary artifacts](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/references/temporary-artifacts.md); do not infer write authority from directory existence.
+
 ## 8. Design-first lifecycle
 
 計画・要求差分・受入条件はIssue。永続設計だけをdocsの[正規位置](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/SKILL.md#2-mandatory-artifact-placement)に反映し、日付付きplanを別正本にしない。
