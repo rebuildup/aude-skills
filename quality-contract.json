@@ -4,8 +4,7 @@
   "organization",
   "skills",
   "catalog",
-  "scripts/quality",
-  "evals",
+  "checks/quality",
   "formal",
   "PROMPT.ja.md",
   "CONTRIBUTING.md",
@@ -16,5 +15,9 @@
   ".claude/skills",
   "skills-lock.json",
   ".config",
-  "README.md"
+  "README.md",
+  "scripts/worktree",
+  "scripts/skill-install",
+  "templates/quality",
+  "checks/github-only"
 ]

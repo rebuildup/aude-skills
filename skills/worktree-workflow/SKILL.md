@@ -104,7 +104,7 @@ wt config create --project
 
 universalなdev commandを決め打ちしない。initializerはpackage scripts、framework docs/config、existing startup commandを調査して、port override方法を特定する。
 
-Worktrunk専用のdev server例（Orca/plain gitでは展開されない）:
+Worktrunk専用のdev server例（plain gitでは展開されない）:
 
 ```toml
 # .config/wt.toml
@@ -119,7 +119,7 @@ url = "http://localhost:{{ branch | hash_port }}"
 
 ## Frontend independence
 
-worktreeを作るfrontendはWorktrunk以外（Orca、plain git等）も使われる。frontendごとにsetupが違うと、同じbranchでも作り方によって状態がずれる。そのため、作成・削除時の処理はfrontendに書かず、repository-controlledな入口（例：`mise run worktree:setup` / `mise run worktree:teardown`）に置く。frontendはその入口を呼ぶだけにする。
+worktreeを作るfrontendはWorktrunk以外（plain git等）も使われる。frontendごとにsetupが違うと、同じbranchでも作り方によって状態がずれる。そのため、作成・削除時の処理はfrontendに書かず、repository-controlledな入口（例：`mise run worktree:setup` / `mise run worktree:teardown`）に置く。frontendはその入口を呼ぶだけにする。
 
 ```toml
 # .config/wt.toml
@@ -132,10 +132,10 @@ teardown = "mise run worktree:teardown"
 
 - portなどworktreeごとの値は、frontendのtemplate（`hash_port` 等）ではなく入口の中でbranch名から決める。
 - 入口は何度実行しても同じ状態になるようにする。どのfrontendから、何回呼ばれても壊れないためである。
-- `.worktreeinclude` はliteralなpathだけで書く。globはOrcaが無視する。
+- `.worktreeinclude` はliteralなpathだけで書く。移植性のためglobを使わない。
 - 全frontendで使える入口がなければ、plain gitで作ったworktreeで手動実行できる形にする。
 
-参照実装はaude-skillsの `scripts/worktree/`、`mise.toml`、`.config/wt.toml`、`orca.yaml` にある。projectへ写してから、project固有のsetupを入口に足す。Orcaを併用する手順は [`orca-frontend`](https://github.com/rebuildup/aude-skills/blob/main/skills/orca-frontend/SKILL.md) Skillを参照する。
+参照実装はaude-skillsの `scripts/worktree/`、`mise.toml`、`.config/wt.toml` にある。projectへ写してから、project固有のsetupを入口に足す。
 
 ## Rust / Cargo build output and cache
 
@@ -229,7 +229,7 @@ recursive cleaner等のthird-party toolはhost convenienceとして使ってよ�
 
 ## Port allocation
 
-Worktrunk専用の `{{ branch | hash_port }}` はbranch名からportを決める。Orca/plain gitと併用する場合は使わず、共通setup入口でportを決める。
+Worktrunk専用の `{{ branch | hash_port }}` はbranch名からportを決める。plain gitと併用する場合は使わず、共通setup入口でportを決める。
 
 ただしhash-based allocationは絶対的なuniqueness guaranteeではない。dev server / runtimeはbind failureを明示的に検出し、必要ならproject-specificなport reservationまたはcollision-resolutionを追加する。既に別processが占有しているportを「自分のbranch用」と仮定して継続してはいけない。
 
