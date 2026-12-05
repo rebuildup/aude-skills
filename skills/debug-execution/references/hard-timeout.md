@@ -20,6 +20,12 @@ The entrypoint (existing project runner/task, not necessarily a new tool) MUST g
 
 Do not assume that the OS mechanism, a shell timeout, process tree snapshot or a library's per-call timeout alone meets the contract. Do not install a privileged service or create an isolated session merely to evade the approval boundary.
 
+## macOS admission
+
+macOS does not provide a general unprivileged Job Object/cgroup equivalent. A process group, launchd label, PID inventory or timeout wrapper alone cannot contain arbitrary native GUI descendants. Do not certify such a route from a finite smoke run.
+
+For an existing isolated macOS executor, a task-owned VM is a candidate for headless or isolated app verification: provision the guest before launch, prohibit host helper spawning and uncontrolled host-side writes, enforce the deadline independently on the host, and require actual VM shutdown plus zero owned host helper/resource membership by D. A guest result does not certify interaction with the user's native desktop. For host-native GUI, admit only an existing route with an enforceable, explicitly bounded set of launch APIs, helpers and privileges that prevents untracked descendants (including launchd/XPC); absent this capability, mark that route BLOCKED while continuing qualified headless or isolated work. Never weaken the termination invariant to make a host-native route available.
+
 ## Qualification and adoption
 
 Keep a machine-readable project route record: platform/backend version, entrypoint, target identity, allowed capabilities, containment, T/D, ownership and output roots, cleanup and result semantics, evidence and stage. The record is not enforcement: use the actual execution boundary, deny unknown commands and bypass routes, and demonstrate the protection before enabling.

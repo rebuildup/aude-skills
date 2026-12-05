@@ -1,12 +1,8 @@
 # Standard document references — specification
 
-Status: accepted product requirements (2026-12-03 owner instruction); implementation pending.
-Tracking: [#258](https://github.com/rebuildup/aude-skills/issues/258).
-Target: release-0-15-3, based on released v0.15.2. No dependency on skill-graph.
-
 ## Goal and non-goals
 
-Every authored reference that directs a reader or agent to another skill or document is a real, navigable standard Markdown link. A skill consumer must be able to follow the intended reference without guessing a name, installing a proprietary plugin, or interpreting custom metadata. Preserve the existing meaning, conditions, authority, progressive disclosure, license and release boundaries. Do not turn every mention into a mandatory load, rewrite historical evidence, modify third-party vendored content directly, or introduce a new link syntax.
+Every authored reference that directs a reader or agent to another skill or document is a real, navigable standard Markdown link. A skill consumer must be able to follow the intended reference without guessing a name, installing a proprietary plugin, or interpreting custom metadata. Preserve the existing meaning, conditions, authority, progressive disclosure, license and release boundaries. Do not turn every mention into a mandatory load, modify third-party vendored content directly, or introduce a new link syntax.
 
 ## User stories and acceptance scenarios
 
@@ -33,12 +29,3 @@ Every authored reference that directs a reader or agent to another skill or docu
 - AC-03 Negative mutation controls (bare routing, wrong target, missing anchor, nonportable sibling link) fail with specific diagnostics; positive controls (valid links, literal code/metadata, correct packaged links) pass.
 - AC-04 Affected structure/reference checks, local regression tests and relevant context-budget checks pass on current ticket SHA. Existing heavier release-wide validation stays at freeze. Evidence records commands, counts, source/target identities and any unperformed verification.
 - AC-05 No new dependency on skill-graph, new metadata, custom format, broad suppressions or quality regressions. Current public install contract remains coherent.
-
-## Plan and work units
-
-1. Inventory and classify all authoritative current source surfaces; establish expected target map and distribution contract (FR-01/03/05).
-2. Migrate all first-party routing references; update authoring and install guidance, preserve vendor locks and historical evidence (FR-02/04/07).
-3. Extend existing gate and prove negative/positive cases; verify actual install layouts (FR-06/08).
-4. Reconcile current release branch, review whole-scope evidence against AC-01–05 and land through normal ticket workflow. Release candidate and public publication remain separate approval boundaries.
-
-These are mandatory requirements, not optional recommendations; if scope requires subtickets, maintain complete traceability and do not close #258 until all criteria hold.

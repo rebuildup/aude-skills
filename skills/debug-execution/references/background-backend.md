@@ -4,7 +4,7 @@ Use CLI/API/headless first when equivalent. For actual native GUI, the standard 
 
 ## Admission and commands
 
-Use an existing qualified project entrypoint with the [hard timeout](hard-timeout.md) contract. Do not run raw backend commands outside it. At initial qualification or version changes check installed `agent-desktop version`, `status`, `skills get desktop`, `skills get platform` and command help; no permission requests. Set AGENT_DESKTOP_HOME to the attempt-specific absolute .tmp/runs/.../agent-desktop path before starting any invocation, confirm state root, and keep captures/logs there. Use a separately owned app instance, session and refmap.
+Use an existing qualified project entrypoint with the [hard timeout](hard-timeout.md) contract. Do not run raw backend commands outside it. At initial qualification or version changes check installed `agent-desktop version`, `status`, `skills get desktop`, `skills get platform` and command help; no permission requests. Resolve the management root using the [project-local temporary artifacts contract](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/references/temporary-artifacts.md). Set AGENT_DESKTOP_HOME to its absolute .tmp/runs/<attempt-id>/agent-desktop path before starting any invocation, confirm state root, and keep captures/logs there. Use a separately owned app instance, session and refmap.
 
 Example argument vectors within that entrypoint (actual IDs/refs from observations, quote refs in PowerShell):
 

@@ -19,7 +19,6 @@ policy-evaluation	rebuildup/aude-skills	skills/policy-evaluation/SKILL.md	policy
 herdr-runtime	rebuildup/aude-skills	skills/herdr-runtime/SKILL.md	supervisor-runtime	default	auto	MIT	read	self	2026-10-17	Herdrを使う場合のSupervisor adapter
 sandbox-runtime	rebuildup/aude-skills	skills/sandbox-runtime/SKILL.md	execution-isolation	default	auto	MIT	read	self	2026-10-17	workerごとの独立runtimeとhost差の吸収
 worktree-workflow	rebuildup/aude-skills	skills/worktree-workflow/SKILL.md	workspace-lifecycle	default	auto	MIT	read	self	2026-10-17	Worktrunkを使う場合のworktree lifecycleとRust build cache
-linear-release-control	rebuildup/aude-skills	skills/linear-release-control/SKILL.md	release-planning	default	auto	MIT	read	self	2026-10-17	Linearでrelease planningをする場合
 natural-japanese	rebuildup/writing-skills	skills/natural-japanese/SKILL.md	prose-japanese	default	auto	MIT	skimmed	7ba09d1	2026-10-17	writing-disciplineの上に重ねる日本語の自然さ。lintはuvでPythonを実行する。比較評価は未実施
 writing-discipline	rebuildup/writing-skills	skills/writing-discipline/SKILL.md	prose-artifact	default	auto	MIT	read	a11bb3b	2026-10-17	writing-skillsが正本。どのprojectでも必要になる
 skill-authoring	rebuildup/writing-skills	skills/skill-authoring/SKILL.md	skill-authoring	default	auto	MIT	skimmed	7ba09d1	2026-10-17	Skillをprose artifactとして書くための指針
@@ -70,10 +69,6 @@ pdf	anthropics/skills	skills/pdf/SKILL.md	document-formats	default	auto	Propriet
 skill-selection	rebuildup/aude-skills	skills/skill-selection/SKILL.md	skill-selection	default	auto	MIT	read	self	2026-10-17	aude-skillsの正本
 yomiyasu	nanaism/yomiyasu	skills/yomiyasu/SKILL.md	prose-japanese	reference	auto	MIT	skimmed	1bc21f9	2026-10-17	AIが書いた日本語を構造から推敲する。SKILL.md単体で約110KBあり、起動のたびに重い。意味保持などの考え方はwriting-skillsのnatural-japaneseへ取り込む（writing-skills#30）
 idea-discovery	rebuildup/aude-skills	skills/idea-discovery/SKILL.md	ideation	default	auto	MIT	read	self	2026-10-17	長い探究から残った仮説にもとづく。発火場面を狭く絞ったガードレール。直接答えた場合との比較評価は未実施
-orca-frontend	rebuildup/aude-skills	skills/orca-frontend/SKILL.md	workspace-frontend	default	auto	MIT	read	self	2026-10-17	Orcaを使うprojectだけで使う。lifecycle・正本・orchestration stateをOrcaに持たせない
-orca-cli	stablyai/orca	skills/orca-cli/SKILL.md	workspace-frontend	watch	auto	MIT	skimmed	38131048	2026-10-17	Orca実行中だけ動くdiscovery stub。Orcaのbuildと版を合わせるため、machine単位でOrcaのupdaterに任せる。projectのlockには入れない
-orchestration	stablyai/orca	skills/orchestration/SKILL.md	supervisor-runtime	alternative	auto	MIT	skimmed	38131048	2026-10-17	OrcaのRun / Task / Dispatch。experimentalで、stateはtelemetryとして扱う。herdr-runtimeと同じworkerを管理させない
-orca-per-workspace-env	stablyai/orca	skills/orca-per-workspace-env/SKILL.md	execution-isolation	alternative	auto	MIT	skimmed	38131048	2026-10-17	workspaceごとのVM / container / SSH hostをOrcaが作る。sandbox-runtimeの担当を置き換えるかは比較してから決める
 supervisor-boundary	rebuildup/aude-skills	skills/supervisor-boundary/SKILL.md	supervisor-authority	default	auto	MIT	read	self	2026-11-02	専用Supervisorの実行権限を分離する正本（Claude hookは参考実装）
 system-quality	rebuildup/aude-skills	skills/system-quality/SKILL.md	system-quality	default	auto	MIT	read	self	2026-11-17	要求保存と全体改善を接続し、実成果物challengeを同梱
 resource-efficiency	rebuildup/aude-skills	skills/resource-efficiency/SKILL.md	resource-efficiency	default	auto	MIT	read	self	2026-11-28	ディスク・CPU・時間の浪費を価値/品質/再現性/変更保全を維持して削減する判断原則。res#18 REQ-SKL対応

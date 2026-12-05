@@ -55,6 +55,6 @@ Normal ticket PR → release trunk is autonomous once its actual gate passes. Cu
 
 ## Real-world migration and evaluation
 
-Update canonical quality profiles, GitHub Actions, rulesets, hooks and Issue acceptance wording **together**. For every removed/moved mandatory check document the old failure mode, new stage, trigger, identity and evidence. Existing check names are not automatically valid after workflow changes. See [policy migration audit](https://github.com/rebuildup/aude-skills/blob/main/docs/audits/2026-11-16-verification-placement-audit.md).
+Update canonical quality profiles, GitHub Actions, rulesets, hooks and Issue acceptance wording **together**. For every removed/moved mandatory check document the old failure mode, new stage, trigger, identity and evidence. Existing check names are not automatically valid after workflow changes. See [policy migration audit](https://github.com/rebuildup/aude-skills/blob/43d6393ba5bc2fe62df3123ccea9492ce51c4b04/docs/audits/2026-11-16-verification-placement-audit.md).
 
 Measure before and after: PR landing latency, CI runner-minutes, duplicate builds, GUI/device occupancy, freeze/test reruns, escaped defects, rollback and rework. Correct the policy if late defects and repairs outweigh saved feedback cost; there is no assumed universal optimum.

@@ -50,3 +50,5 @@ Layer: **Practice**（判断原則。特定ツールや製品の操作手順で�
 - 「再生成できる」を根拠に、再生成コスト（時間・ネットワーク・認証）を見積もらず削除する
 - 進行中のエージェント/CIが使用中のworktree・ポート・キャッシュを対象にする
 - 効果を測らず「すっきりした」だけで完了とする
+
+一時生成物の配置・保持・回収は [project-local .tmp contract](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/references/temporary-artifacts.md) に従う。既存資産を無断削除しない。
