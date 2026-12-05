@@ -48,7 +48,8 @@
 - `main`へのnormal integrationはcurrent release branchからのrelease PRだけ。release PRはbulk/autonomous ticket landingから常に除外する
 - `release-* -> main` のmergeだけはcurrent interactionのexplicit user authorizationを必須とし、generic merge/cleanup指示からrelease authorizationを推定しない
 - PR landing method: merge commit only
-- repository merge settings: `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false`
+- repository merge settings: `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true`
+- Solo: zero mandatory approvals (including extra approval rules). [Repository settings](../../skills/github-delivery/references/repository-settings.md) governs read-back and repair.
 - squash merge / rebase mergeは使用しない。branch-local `git rebase` はstack maintenance等のbranch mechanicsとして別扱い
 - stacked/native landingはmerge commit semanticsを保持できる場合だけ使用する
 - ticket landingはADR-0027に従い自律実行する（candidate freeze中の一時停止を除く）。release-class `release-* -> main` landingだけADR-0012/ADR-0027のexplicit authorization boundaryを維持する

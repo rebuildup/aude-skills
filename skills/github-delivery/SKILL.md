@@ -57,7 +57,7 @@ quality gateは「candidateがlanding可能な品質か」を判定する。tick
 
 ## Pull Request merge method
 
-current release-driven profileでは、GitHub PR landingは **merge commit (`merge`) のみ**（ADR-0018）。repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` へreconcileし、権限不足なら差分をblocker/limitationとして報告する。Agent / automationはmerge APIでmethodを暗黙選択せず `merge` を明示する。
+current release-driven profileでは、GitHub PR landingは **merge commit (`merge`) のみ**（ADR-0018）。repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true` へreconcileし、権限不足なら差分をblocker/limitationとして報告する。Agent / automationはmerge APIでmethodを暗黙選択せず `merge` を明示する。
 
 squash merge / rebase mergeは使用しない。branch-local `git rebase` はstack maintenance / conflict解消のbranch mechanicsとして許可する。stack landingがmerge commit semanticsを保証できない場合はordered merge-commit landingへfallbackする。method固定からauthorizationを導出しない。
 #### Orchestrated workflow landing boundary
@@ -90,7 +90,7 @@ GitHubの標準branch protection/rulesetではPR head branch patternを直接制
 
 readiness reportでは `ruleset enforced` と `merge-executor policy enforced` を区別する。外部guardがない場合、GitHub UIで任意headからのPR mergeを完全に禁止できるとは報告しない。Agentがmerge APIを呼ぶ直前には必ずbase/headを再取得してpreflightする。
 
-初期化時にrepositoryのmain protection/rulesetとmerge methodを確認する。今回の依頼に設定変更が含まれ、操作権限がある場合は上記baselineへ作成・修復する。調査・提案では現状と差分を報告する。依頼に含まれる変更が権限不足で行えない場合は、その差分をblockerとして報告する。
+初期化・再setup時の実設定の取得、必須Approve解除、自動削除、権限内修復とread-backは [repository settings](references/repository-settings.md) に従う。release承認境界は維持する。
 
 ## Weekly planning / adaptive release batching
 
@@ -160,7 +160,7 @@ release planning / health / portfolioもGitHubを唯一の正本とする。GitH
 15. explicit release-merge authorizationがなければrelease merge前で停止する。authorizationがある場合だけrelease PRを `merge` methodで `main` へmergeし、merge commit / resulting `main` SHAを確認する。
 16. project-local release contractに従い、version tag / GitHub Release / package / deploy / store artifact等のpublication処理を実行する。release PR mergeだけでrelease completeとしない。
 17. publication artifactをprovider/APIから再取得し、expected version・expected release SHA・draft/prerelease state・artifact availabilityを検証する。publicationが欠落・stale・別SHAならrelease blockerとして閉じるまで継続する。
-18. publication/post-release verification完了後、safeならmerged release branchを削除する。
+18. immutable merge SHAでpublicationを検証し、merged headの自動削除を確認。残存時のみsafe cleanup。
 19. 候補外の未完了ticket/stackは次releaseへ明示的にretarget/rebaseし、dependencyとvalidationをreconcileする。release後はpublication済み `main` を基準に次のrelease trainを開始する。
 
 ## Release publication invariant
@@ -367,7 +367,7 @@ target release trunk landing後は次を同じticket operationとして実行す
 2. linked GitHub Issueをcompletedとして明示closeする
 3. downstream/open PRがlanded ticket branchをbase/headとして使用していないか確認する
 4. dependencyがあればsurviving baseへretarget/rebaseし、affected validationを再実行する
-5. dependencyがなくなったlanded ticket branchをremoteから削除する
+5. native retarget/deletionを再取得して照合し、残存branchのみ安全に削除する
 
 Issue closeやbranch cleanupを「後で行う任意housekeeping」にしない。削除権限/APIが利用できない場合はcleanup debtをdurableに残してblocker/limitationとして報告するが、黙ってstale branchを正常状態にしない。
 
