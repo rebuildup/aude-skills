@@ -76,3 +76,10 @@
 - **副作用/再生成コスト**: 再インストール時間＋ネットワーク。オフライン環境では致命的。
 - **効果確認**: 再生成後に install/build/test が通ること。
 - **適用禁止条件**: lockfileと実体が乖離している可能性がある（`npm ls` 等で不整合がないか先に確認）。
+
+## 長寿命 CI runner の Cargo fingerprint 蓄積
+
+- **適用条件**: 古い build script output の増加を実測した場合。年齢だけで削除権限を判断しない。
+- **観測**: `cargo metadata --no-deps --format-version 1` の `target_directory` を起点に、各 profile の `build/<pkg>-<hash>/out`、`deps`、`incremental` の容量と全共有利用者・実行中ジョブを確認する。cache restore/save の実挙動も確認する。
+- **対処**: 利用者の idle と保全を確認した上で、上記の選択的 clean と retention を適用する。補助ツールは導入済みの版の help と dry-run を確認する。cargo-sweep を必須にしない。CI の debug 情報肥大は `CARGO_PROFILE_TEST_STRIP=debuginfo` を CI 限定で検証し、ローカルのデバッグを変更しない。仮想ディスク自体の回収は別責務とし、[OS固有の容量管理](https://learn.microsoft.com/en-us/windows/wsl/disk-space)の適用条件と保全を確認する。
+- **確認**: 容量・空き領域・次回 build 時間・診断と backtrace の必要性を比較する。利用中の共有 target は削除しない。
