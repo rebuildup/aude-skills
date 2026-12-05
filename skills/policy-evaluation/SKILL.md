@@ -265,17 +265,17 @@ failureだけでなく、繰り返し成功しているmanual flowも自動化�
 
 output style、interaction policy、judgment routing等のlatent behaviorを評価する場合、candidate単独のabsolute scoreだけで改善を主張しない。
 
-baselineとcandidateを比較できる場合は、**同じtask distributionに対するpaired comparative eval**を優先する。
+規則追加は実開発で生じた失敗・費用を起点とする。必要な比較は同一task分布のpaired evalとし、発火・実成果物・context・時間を測る。設計reviewと効果実証を区別する。
 
 ### Condition parity
 
 比較するcondition間で最低限そろえる。
 
-- cases / prompts
+- independent held-out cases / prompts (candidate作成用と分離)
 - model family / exact model identity when configurable
 - effort / sampling等、behaviorへmaterialなgeneration settings
 - trial count
-- rubric / blocker definition
+- independent rubric / blocker definition (candidate作成用と分離)
 - tool availability / sandbox / network policy
 - provider/runtimeの主要version
 
