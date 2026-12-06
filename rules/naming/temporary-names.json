@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "title": "Reject temporary-intent tokens in ordinary source names",
+  "summary": "Deny registered tokens that mark a name as temporary (new, old, tmp, backup, copy, v2 and similar) in ordinary source paths. Officially versioned APIs and other permanent contracts are excluded through exceptions.",
+  "rationale": "Names that announce their own temporariness invite the file to be forgotten; permanent names force an explicit decision when the temporary state ends.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.token",
+      "granularity": "file-local",
+      "config": {
+        "map": {
+          "new": "temporary marker",
+          "old": "temporary marker",
+          "tmp": "temporary marker",
+          "backup": "temporary marker",
+          "copy": "temporary marker",
+          "v2": "temporary marker"
+        },
+        "match": "any-segment"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "**/CHANGELOG.md",
+      "reason": "Release notes legitimately discuss versioned history.",
+      "contract": "keep-a-changelog convention"
+    },
+    {
+      "path": "docs/**",
+      "reason": "Documentation may describe temporary states and migration steps.",
+      "contract": "prose documentation scope"
+    },
+    {
+      "path": "**/api/v[0-9]*/**",
+      "reason": "Officially versioned API surfaces keep version segments as part of the public contract.",
+      "contract": "public API versioning"
+    },
+    {
+      "path": ".agents/**",
+      "reason": "Vendored skill package internals under .agents are owned by upstream skill packages, not by this repository.",
+      "contract": "vendored Agent Skills package layout"
+    },
+    {
+      "path": ".claude/**",
+      "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".devin/**",
+      "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
+      "contract": "agent tooling managed directory"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/config.ts",
+      "src/api/v2/handler.ts",
+      "docs/migration.md"
+    ],
+    "invalid": [
+      { "path": "src/new-config.ts", "note": "new marks temporariness" },
+      { "path": "src/old-parser.ts", "note": "old marks temporariness" },
+      { "path": "src/tmp-output.ts", "note": "tmp marks temporariness" },
+      { "path": "src/config-backup.ts", "note": "backup marks temporariness" },
+      { "path": "src/copy-of-status.ts", "note": "copy marks temporariness" },
+      { "path": "src/v2-draft.ts", "note": "v2 marks temporariness outside a versioned API contract" }
+    ]
+  },
+  "message": "{path}: temporary-intent token in an ordinary source name; give the entry a permanent name or remove it",
+  "required": true
+}

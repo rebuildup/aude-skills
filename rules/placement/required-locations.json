@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "title": "Enforce placement of release documents and transient directories",
+  "summary": "Release documents must live under docs/, and transient material under .tmp/ or .reference/ must never be tracked in the Git index. Web-public asset placement and framework import assets are distinguished by per-repository contract and are not decided by this rule.",
+  "rationale": "Placement rules keep reader-facing documents and disposable material in predictable locations so that tracking and publishing never depend on guesswork.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.placement",
+      "granularity": "file-local",
+      "config": {
+        "rules": [
+          {
+            "paths": [".tmp/**", ".reference/**"],
+            "forbid_tracked": true
+          },
+          {
+            "paths": ["**/CHANGELOG*", "**/RELEASE*"],
+            "require_prefix": "docs/"
+          }
+        ]
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": ".gitignore",
+      "reason": "The ignore file itself documents the transient directories and must be tracked.",
+      "contract": "gitignore contract"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "docs/releases/v0.1.0.md",
+      "docs/CHANGELOG.md",
+      "src/index.ts"
+    ],
+    "invalid": [
+      { "path": ".tmp/scratch.txt", "note": "transient material must not be tracked" },
+      { "path": ".reference/upstream/file.ts", "note": "external clones must not be tracked" },
+      { "path": "CHANGELOG.md", "note": "release documents belong under docs/" }
+    ]
+  },
+  "message": "{path}: violates the placement rule; move it to the required location or untrack it",
+  "required": true,
+  "limitations": [
+    "Identifying which files are web-public assets versus framework import assets requires per-repository contract knowledge; adopting repositories declare their asset contracts as repository rules. Only the docs/ placement for release documents and the transient-directory bans are machine-checked here."
+  ]
+}

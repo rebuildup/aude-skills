@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "title": "Avoid multiple hyphens in arbitrary basenames",
+  "summary": "Reject basenames with two or more hyphens in arbitrary names. Extensions, mandated names, and public contracts are handled separately through scope and exceptions.",
+  "rationale": "Directory boundaries carry structure better than long hyphenated basenames; the rule keeps arbitrary names short and lets the hierarchy express grouping.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.pattern",
+      "granularity": "file-local",
+      "config": {
+        "pattern": "^[^./\\-][^/\\\\]*-[^/\\\\]*-[^/\\\\]*$",
+        "target": "basename"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "docs/adr/ADR-*.md",
+      "reason": "ADR file names follow the mandated ADR-NNNN-slug convention.",
+      "contract": "repository ADR convention"
+    },
+    {
+      "path": "**/*.min.js",
+      "reason": "Generated or vendored artifacts keep producer-assigned names.",
+      "contract": "third-party artifact naming"
+    },
+    {
+      "path": "skills-lock.json",
+      "reason": "Tool-generated lock file name is fixed by the skills CLI.",
+      "contract": "skills CLI output contract"
+    },
+    {
+      "path": "**/*.md",
+      "reason": "Markdown files are prose documents; filenames are reader-facing titles governed by the document naming convention, not identifier rules.",
+      "contract": "prose document naming convention"
+    },
+    {
+      "path": "docs/evidence/**",
+      "reason": "Evidence logs are generated artifacts whose names are assigned by the evidence tooling.",
+      "contract": "evidence generation contract"
+    },
+    {
+      "path": "rules/**",
+      "reason": "Rule file names are contract identifiers derived from rule IDs and cannot be renamed independently of the catalog.",
+      "contract": "guard rule catalog contract"
+    },
+    {
+      "path": "evals/**",
+      "reason": "Evaluation scenario files are harness-referenced test data mirroring external repository states, not this repository's structure.",
+      "contract": "evaluation fixture data contract"
+    },
+    {
+      "path": ".agents/**",
+      "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".claude/**",
+      "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".devin/**",
+      "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
+      "contract": "agent tooling managed directory"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/git/status.ts",
+      "src/git-status.ts",
+      "docs/adr/ADR-0001-rule-engine-responsibility-boundaries.md"
+    ],
+    "invalid": [
+      { "path": "src/git-repository-status.ts", "note": "two hyphens; prefer nested directories or a single hyphen" },
+      { "path": "src/very-long-descriptive-name.ts", "note": "multiple hyphens in an arbitrary basename" }
+    ]
+  },
+  "message": "{path}: arbitrary basename must not contain two or more hyphens; use a directory boundary or a single hyphen",
+  "required": true
+}

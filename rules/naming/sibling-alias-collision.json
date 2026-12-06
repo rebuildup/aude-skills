@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "title": "Reject sibling entries that collide after alias normalization",
+  "summary": "Within the same directory, reject entries whose names become identical after applying the registered alias normalization (for example config.ts next to configuration.ts). Only entries that normalize to the same name are violations; merely similar responsibilities are not decided by string comparison alone.",
+  "rationale": "Two sibling entries that resolve to the same canonical name force readers and tooling to disambiguate by convention rather than by name.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.sibling",
+      "granularity": "directory-local",
+      "config": {
+        "aliases": {
+          "configuration": "config",
+          "repository": "repo",
+          "initialization": "init",
+          "environment": "env",
+          "temporary": "tmp",
+          "identifier": "id",
+          "specification": "spec",
+          "synchronization": "sync"
+        }
+      }
+    }
+  ],
+  "exceptions": [],
+  "examples": {
+    "valid": [
+      "src/config.ts",
+      "src/config/loader.ts",
+      "src/repo/status.ts"
+    ],
+    "invalid": [
+      { "path": "src/configuration.ts", "note": "collides with sibling src/config.ts after normalization" },
+      { "path": "src/repository.ts", "note": "collides with sibling src/repo.ts after normalization" }
+    ]
+  },
+  "message": "{path}: sibling entries collide after alias normalization; keep a single canonical name",
+  "required": true
+}

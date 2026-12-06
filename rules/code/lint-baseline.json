@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Enforce code conventions through existing analyzers",
+  "summary": "Delegate identifier, unused-binding, reference, and lint enforcement to the repository's existing analyzers (oxlint, Biome, Clippy, ast-grep) using only rules those tools actually implement. Semantic judgments that no existing rule or explicit syntax pattern can express are declared unsupported rather than claimed.",
+  "rationale": "Reimplementing language analysis inside guard produces false positives and duplicated maintenance; existing analyzers own parsing, and guard owns only which rules are mandatory.",
+  "scope": {
+    "include": ["**/*.{ts,tsx,js,jsx,mjs,cjs,rs,py,go,java,kt,swift}"],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "oxlint",
+      "granularity": "project-global",
+      "requires": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
+      "config": {
+        "rules": ["eslint/no-debugger", "eslint/no-unused-vars", "eslint/no-var", "eslint/eqeqeq", "eslint/prefer-const"]
+      }
+    },
+    {
+      "engine": "external",
+      "adapter": "clippy",
+      "granularity": "project-global",
+      "requires": ["**/Cargo.toml"],
+      "config": {
+        "lints": ["clippy::all"]
+      }
+    }
+  ],
+  "exceptions": [],
+  "examples": {
+    "valid": [
+      { "path": "src/status.ts", "content": "export function status(): string {\n  return 'ok';\n}", "note": "passes the configured analyzer rules" }
+    ],
+    "invalid": [
+      { "path": "src/status.ts", "content": "const unused = 1;\nexport function status() { return unused; }", "note": "illustrative only; actual rule set is per-adapter" }
+    ]
+  },
+  "message": "{path}: violates the configured analyzer rule set",
+  "required": true,
+  "limitations": [
+    "The concrete rule list is stack-dependent and finalized per repository at adoption time; the common catalog fixes only the adapter contract and representative rules. Adapters that are not installed or whose required rules are unavailable fail closed rather than passing silently.",
+    "Judgments such as receiver-duplicating semantics are enforced only where an existing analyzer rule or explicit ast-grep syntax pattern covers them; everything else is unsupported."
+  ]
+}
