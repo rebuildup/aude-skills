@@ -54,6 +54,16 @@
       "path": ".agents/**",
       "reason": "Vendored skill package internals under .agents are owned by upstream skill packages, not by this repository.",
       "contract": "vendored Agent Skills package layout"
+    },
+    {
+      "path": ".claude/**",
+      "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".devin/**",
+      "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
+      "contract": "agent tooling managed directory"
     }
   ],
   "examples": {
