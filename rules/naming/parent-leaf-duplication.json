@@ -36,6 +36,36 @@
       "path": "**/index.ts",
       "reason": "Package and framework entry conventions may fix the leaf name.",
       "contract": "package.json exports / framework routing conventions"
+    },
+    {
+      "path": "docs/adr/ADR-*.md",
+      "reason": "ADR file names follow the mandated ADR-NNNN-slug convention inside the adr directory.",
+      "contract": "repository ADR convention"
+    },
+    {
+      "path": "**/CONSTITUTION.md",
+      "reason": "The constitution file name is mandated by the organization constitution convention.",
+      "contract": "organization constitution convention"
+    },
+    {
+      "path": "**/SKILL.md",
+      "reason": "SKILL.md is the mandated entry filename of the Agent Skills package format, including vendored skills.",
+      "contract": "Agent Skills package format"
+    },
+    {
+      "path": "docs/roles/CODEX_ROLES.*.md",
+      "reason": "Role catalog documents keep the CODEX_ROLES base name inside the roles directory by convention.",
+      "contract": "role catalog document convention"
+    },
+    {
+      "path": "schema/**",
+      "reason": "JSON Schema artifact filenames under schema/ are contract identifiers referenced by $id and documentation.",
+      "contract": "JSON Schema artifact contract"
+    },
+    {
+      "path": "evals/**",
+      "reason": "Evaluation scenario files are harness-referenced test data mirroring external repository states, not this repository's structure.",
+      "contract": "evaluation fixture data contract"
     }
   ],
   "examples": {

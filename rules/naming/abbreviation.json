@@ -41,6 +41,11 @@
       "path": "**/*.md",
       "reason": "Prose documents may quote long forms when explaining the rule itself or external contracts.",
       "contract": "docs are reader-facing prose; identifiers inside code spans remain governed by code rules"
+    },
+    {
+      "path": "rules/**",
+      "reason": "Rule file names are contract identifiers derived from rule IDs and cannot be renamed independently of the catalog.",
+      "contract": "guard rule catalog contract"
     }
   ],
   "examples": {

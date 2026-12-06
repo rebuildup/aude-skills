@@ -49,6 +49,11 @@
       "path": "**/api/v[0-9]*/**",
       "reason": "Officially versioned API surfaces keep version segments as part of the public contract.",
       "contract": "public API versioning"
+    },
+    {
+      "path": ".agents/**",
+      "reason": "Vendored skill package internals under .agents are owned by upstream skill packages, not by this repository.",
+      "contract": "vendored Agent Skills package layout"
     }
   ],
   "examples": {

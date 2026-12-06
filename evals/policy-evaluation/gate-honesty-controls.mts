@@ -24,7 +24,7 @@ assert.deepEqual(
 // 2. Real node --test TAP execution count >= 1 verification
 const tapRun = spawnSync(
   "node",
-  ["--test", "--test-reporter=tap", join(root, "scripts/gate-honesty/gate-honesty.test.mts")],
+  ["--test", "--test-reporter=tap", join(root, "scripts/gate-honesty/suite.test.mts")],
   { encoding: "utf8", cwd: root },
 );
 assert.equal(tapRun.status, 0, tapRun.stderr || tapRun.stdout);

@@ -33,6 +33,76 @@
       "path": "src/**/index.ts",
       "reason": "Package, module, and route boundaries may require a directory that currently holds one entry.",
       "contract": "package.json exports / framework routing conventions"
+    },
+    {
+      "path": "skills/*/",
+      "reason": "An Agent Skills package root may validly contain only SKILL.md.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "skills/*/references/",
+      "reason": "An Agent Skills references directory may validly hold a single supporting document.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": ".agents/",
+      "reason": "The .agents directory holds vendored agent skills materialized by the skills CLI.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".agents/**",
+      "reason": "Vendored skill package internals under .agents are owned by upstream skill packages, not by this repository.",
+      "contract": "vendored Agent Skills package layout"
+    },
+    {
+      "path": ".claude/",
+      "reason": "The .claude directory layout is managed by agent tooling.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".claude/**",
+      "reason": "Nested directories under .claude are managed by agent tooling, including vendored skill links.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".config/",
+      "reason": "The .config directory holds tool-managed configuration files.",
+      "contract": "tool configuration directory contract"
+    },
+    {
+      "path": ".github/",
+      "reason": "The .github directory layout is mandated by GitHub (workflows and friends).",
+      "contract": "GitHub repository layout contract"
+    },
+    {
+      "path": "constitution/",
+      "reason": "The constitution directory holds the single mandated CONSTITUTION.md.",
+      "contract": "organization constitution convention"
+    },
+    {
+      "path": "organization/profiles/",
+      "reason": "The profiles directory holds organization operating profiles; a single active profile is a valid state.",
+      "contract": "organization structure convention"
+    },
+    {
+      "path": "docs/evidence/**",
+      "reason": "Evidence archive directories group per-issue verification records and may hold a single entry.",
+      "contract": "evidence archive layout convention"
+    },
+    {
+      "path": "schema/",
+      "reason": "The schema directory holds JSON Schema contract artifacts; a single artifact is a valid state.",
+      "contract": "JSON Schema artifact contract"
+    },
+    {
+      "path": "rules/**",
+      "reason": "Rule catalog namespace directories may contain a single rule file while the catalog is small.",
+      "contract": "guard rule catalog contract"
+    },
+    {
+      "path": "evals/**",
+      "reason": "Evaluation fixture trees mirror external repository states and are test data, not this repository's structure.",
+      "contract": "evaluation fixture data contract"
     }
   ],
   "examples": {

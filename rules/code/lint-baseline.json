@@ -18,6 +18,7 @@
       "engine": "external",
       "adapter": "oxlint",
       "granularity": "project-global",
+      "requires": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
       "config": {
         "rules": ["eslint/no-debugger", "eslint/no-unused-vars", "eslint/no-var", "eslint/eqeqeq", "eslint/prefer-const"]
       }
@@ -26,6 +27,7 @@
       "engine": "external",
       "adapter": "clippy",
       "granularity": "project-global",
+      "requires": ["**/Cargo.toml"],
       "config": {
         "lints": ["clippy::all"]
       }

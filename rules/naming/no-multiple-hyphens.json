@@ -42,6 +42,26 @@
       "path": "skills-lock.json",
       "reason": "Tool-generated lock file name is fixed by the skills CLI.",
       "contract": "skills CLI output contract"
+    },
+    {
+      "path": "**/*.md",
+      "reason": "Markdown files are prose documents; filenames are reader-facing titles governed by the document naming convention, not identifier rules.",
+      "contract": "prose document naming convention"
+    },
+    {
+      "path": "docs/evidence/**",
+      "reason": "Evidence logs are generated artifacts whose names are assigned by the evidence tooling.",
+      "contract": "evidence generation contract"
+    },
+    {
+      "path": "rules/**",
+      "reason": "Rule file names are contract identifiers derived from rule IDs and cannot be renamed independently of the catalog.",
+      "contract": "guard rule catalog contract"
+    },
+    {
+      "path": "evals/**",
+      "reason": "Evaluation scenario files are harness-referenced test data mirroring external repository states, not this repository's structure.",
+      "contract": "evaluation fixture data contract"
     }
   ],
   "examples": {
