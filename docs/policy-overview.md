@@ -278,7 +278,7 @@ Release complete
 
 current release-driven profileでは、GitHub Pull Requestのlanding methodを **merge commit** に固定します。
 
-repository merge settingsは、repository visibilityに関係なく次へreconcileします。
+repository merge settingsは、設定変更が依頼に含まれる場合、repository visibilityに関係なく次へreconcileします。調査・提案だけの依頼では現状と差分を報告し変更しません。
 
 ```text
 allow_merge_commit = true
