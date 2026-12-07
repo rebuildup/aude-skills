@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "title": "Use registered abbreviations in JavaScript identifiers",
+  "summary": "Reject JavaScript identifiers containing complete registered long-form tokens when the naming catalog defines a canonical abbreviation.",
+  "rationale": "The shared naming catalog already requires these canonical terms in paths. AST identifier matching applies that explicit dictionary to code names without scanning prose or string values.",
+  "scope": {
+    "include": [
+      "**/*.{js,jsx,mjs,cjs}"
+    ],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      "vendor/**",
+      "generated/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "ast-grep",
+      "granularity": "file-local",
+      "config": {
+        "rules": [
+          {
+            "id": "javascript-registered-long-form-token",
+            "language": "JavaScript",
+            "rule": {
+              "any": [
+                {
+                  "kind": "identifier"
+                },
+                {
+                  "kind": "property_identifier"
+                },
+                {
+                  "kind": "shorthand_property_identifier"
+                },
+                {
+                  "kind": "shorthand_property_identifier_pattern"
+                }
+              ],
+              "regex": "(?:^|[^\\p{L}\\p{N}])(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}])|(?:[a-z0-9_])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|(?:[A-Z])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|^(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|^(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|(?:^|[^\\p{L}\\p{N}])(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])|^(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "exceptions": [],
+  "examples": {
+    "valid": [
+      {
+        "path": "src/repo.js",
+        "content": "export function loadRepo() {}"
+      }
+    ],
+    "invalid": [
+      {
+        "path": "src/member.js",
+        "content": "const userRepository = getRepository();",
+        "note": "repository has the registered canonical abbreviation repo"
+      },
+      {
+        "path": "src/member.js",
+        "content": "const userRepository_id = getRepository();",
+        "note": "underscore is a token boundary; repository has the registered canonical abbreviation repo"
+      },
+      {
+        "path": "src/cache.js",
+        "content": "const hit = cache.userRepository;",
+        "note": "property identifiers are code names too; repository has the registered canonical abbreviation repo"
+      }
+    ]
+  },
+  "message": "{path}: JavaScript identifier contains a registered long-form token; use its canonical abbreviation",
+  "required": true,
+  "limitations": [
+    "This rule enforces only the registered token map. It does not judge whether shortening a public or local identifier preserves meaning; external contracts and repository-specific exceptions require explicit review.",
+    "Only JavaScript-family files are covered; TypeScript is covered by the separate TypeScript rule."
+  ]
+}

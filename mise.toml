@@ -1,3 +1,6 @@
+[tools]
+"npm:@ast-grep/cli" = "0.51.3"
+
 [tasks."worktree:setup"]
 description = "Prepare this worktree; every worktree frontend calls this"
 run = "bash scripts/worktree/setup.sh"
