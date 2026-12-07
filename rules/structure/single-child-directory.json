@@ -255,6 +255,11 @@
       "path": "spikes/",
       "reason": "spikes/ is a series directory for disposable proof-of-concept harnesses; a single spike is a valid intermediate state while the series grows.",
       "contract": "spike harness series layout convention"
+    },
+    {
+      "path": "bin/",
+      "reason": "bin/ is the npm package binary directory mandated by the package.json bin contract; a single executable entry is a valid state.",
+      "contract": "npm bin field contract"
     }
   ],
   "examples": {
