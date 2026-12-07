@@ -270,6 +270,31 @@
       "path": "portfolio-assets/**",
       "reason": "Generated portfolio snapshot content is owned by the portfolio tooling, not by this repository's structure rules.",
       "contract": "portfolio tooling generated content contract"
+    },
+    {
+      "path": "src/app/**",
+      "reason": "Next.js App Router route segments are framework-mandated directories (app/<segment>/page.tsx); single-child states are inherent to the routing contract.",
+      "contract": "Next.js app router layout"
+    },
+    {
+      "path": "app/**",
+      "reason": "Next.js App Router route segments at repository root are framework-mandated directories; single-child states are inherent to the routing contract.",
+      "contract": "Next.js app router layout"
+    },
+    {
+      "path": "tests/",
+      "reason": "Test suite root directories legitimately hold a single suite subtree (e2e/, unit/) while the suite grows.",
+      "contract": "test suite directory contract"
+    },
+    {
+      "path": "tests/**",
+      "reason": "Test suite subtrees group spec files by runner convention; single-child states are valid during suite growth.",
+      "contract": "test suite directory contract"
+    },
+    {
+      "path": "src/styles/",
+      "reason": "src/styles/ is the design-system module directory (Panda recipes/tokens/patterns); a single module is a valid state while the system grows.",
+      "contract": "design system styles directory convention"
     }
   ],
   "examples": {
