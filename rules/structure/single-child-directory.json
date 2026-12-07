@@ -13,7 +13,9 @@
       ".reference/**",
       "dist/**",
       "build/**",
-      "coverage/**"
+      "coverage/**",
+      ".mise",
+      ".mise/**"
     ]
   },
   "checks": [
@@ -33,6 +35,11 @@
       "path": "src/**/index.ts",
       "reason": "Package, module, and route boundaries may require a directory that currently holds one entry.",
       "contract": "package.json exports / framework routing conventions"
+    },
+    {
+      "path": "**/src/",
+      "reason": "src/ is the source root mandated by Cargo (main.rs/lib.rs) and package conventions (index.ts); a minimal package legitimately holds a single entry file.",
+      "contract": "Cargo target layout / package entry conventions"
     },
     {
       "path": "skills/*/",
@@ -95,6 +102,11 @@
       "contract": "GitHub repository layout contract"
     },
     {
+      "path": ".github/workflows/",
+      "reason": "GitHub mandates the workflows directory for Actions; a single workflow file is a valid state.",
+      "contract": "GitHub Actions repository layout"
+    },
+    {
       "path": "constitution/",
       "reason": "The constitution directory holds the single mandated CONSTITUTION.md.",
       "contract": "organization constitution convention"
@@ -130,6 +142,66 @@
       "contract": "evaluation fixture data contract"
     },
     {
+      "path": "home/**",
+      "reason": "The home/ tree mirrors the user HOME directory verbatim; single-child directories reflect the real machine layout.",
+      "contract": "dotfiles home mirror contract"
+    },
+    {
+      "path": "scripts/fixtures/**",
+      "reason": "Fixture trees mirror scenario layout where single-child levels are part of the data contract.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "quality/fixtures/**",
+      "reason": "Fixture trees mirror scenario layout where single-child levels are part of the data contract.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "test/fixtures/**",
+      "reason": "Fixture trees mirror scenario layout where single-child levels are part of the data contract.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "external/**",
+      "reason": "Vendored upstream trees keep producer-assigned layout.",
+      "contract": "vendored upstream project contract"
+    },
+    {
+      "path": "skills/**",
+      "reason": "Vendored skill packages keep upstream-assigned layout.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": "public/**",
+      "reason": "Served asset trees mirror URL structure where single-child levels are part of the URL contract.",
+      "contract": "static asset URL contract"
+    },
+    {
+      "path": "release-assets/**",
+      "reason": "Release snapshots reproduce the upstream published directory shape verbatim; intermediate single-child levels are part of the mirror contract.",
+      "contract": "release asset snapshot contract"
+    },
+    {
+      "path": "docs/verification/**",
+      "reason": "Verification evidence trees mirror report structure; single-child levels are produced by the capture tooling layout.",
+      "contract": "verification evidence generation contract"
+    },
+    {
+      "path": ".cloudflare/",
+      "reason": "Tool-managed Wrangler types output directory.",
+      "contract": "Cloudflare tooling managed directory"
+    },
+    {
+      "path": ".codex/",
+      "reason": "Agent tooling directory owned by Codex configuration.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".vscode/",
+      "reason": "Editor tooling directory owned by VS Code configuration.",
+      "contract": "editor tooling managed directory"
+    },
+    {
       "path": "crates/*/tests/",
       "reason": "Cargo integration test directories are a mandated target location; a single test file is a valid state.",
       "contract": "Cargo target layout"
@@ -153,6 +225,36 @@
       "path": "eval/corpus/*/src/",
       "reason": "Eval corpus entries are Cargo fixture crates; src/main.rs is the Cargo binary layout the corpus mirrors.",
       "contract": "eval corpus fixture crate layout"
+    },
+    {
+      "path": "scripts/tty-evidence/**",
+      "reason": "TTY evidence fixtures reproduce captured workspace trees verbatim, including placeholder dirs; collapsing them would falsify the evidence.",
+      "contract": "verification evidence fixture contract"
+    },
+    {
+      "path": "quality/",
+      "reason": "The quality directory holds the single quality-gate profile.yaml by project convention.",
+      "contract": "quality gate profile contract"
+    },
+    {
+      "path": ".cloudflare/**",
+      "reason": "Tool-managed Wrangler types output; nested dirs are generated layout.",
+      "contract": "Cloudflare tooling managed directory"
+    },
+    {
+      "path": "src/vendor/**",
+      "reason": "Vendored upstream trees keep producer-assigned layout.",
+      "contract": "vendored upstream project contract"
+    },
+    {
+      "path": "src/keyboard/sources/**",
+      "reason": "Keyboard source data mirrors upstream tool repository layouts verbatim.",
+      "contract": "upstream source data mirror contract"
+    },
+    {
+      "path": "spikes/",
+      "reason": "spikes/ is a series directory for disposable proof-of-concept harnesses; a single spike is a valid intermediate state while the series grows.",
+      "contract": "spike harness series layout convention"
     }
   ],
   "examples": {
@@ -162,8 +264,14 @@
       "src/workspace/state.ts"
     ],
     "invalid": [
-      { "path": "src/parser/", "note": "contains only token.ts; collapse to src/token.ts" },
-      { "path": "src/feature/", "note": "contains only index.ts after siblings were deleted; collapse or restore structure" }
+      {
+        "path": "src/parser/",
+        "note": "contains only token.ts; collapse to src/token.ts"
+      },
+      {
+        "path": "src/feature/",
+        "note": "contains only index.ts after siblings were deleted; collapse or restore structure"
+      }
     ]
   },
   "message": "{path}: directory has a single child entry; collapse the redundant level",
