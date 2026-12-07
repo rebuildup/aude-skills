@@ -13,7 +13,8 @@
       ".reference/**",
       "dist/**",
       "build/**",
-      "coverage/**"
+      "coverage/**",
+      ".mise/**"
     ]
   },
   "checks": [

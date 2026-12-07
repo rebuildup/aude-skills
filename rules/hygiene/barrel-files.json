@@ -15,7 +15,8 @@
       "target/**",
       "dist/**",
       "build/**",
-      "coverage/**"
+      "coverage/**",
+      ".mise/**"
     ]
   },
   "checks": [
@@ -23,7 +24,7 @@
       "engine": "external",
       "adapter": "knip",
       "granularity": "project-global",
-      "requires": ["**/package.json", "**/deno.json", "**/deno.jsonc"],
+      "requires": ["package.json", "deno.json", "deno.jsonc"],
       "config": {
         "issue_types": ["exports", "types", "cycles", "files"]
       }
@@ -48,7 +49,7 @@
   ],
   "exceptions": [
     {
-      "path": "**/package.json",
+      "path": "package.json",
       "reason": "Files listed in package.json exports are public API boundaries.",
       "contract": "package.json exports contract"
     },
