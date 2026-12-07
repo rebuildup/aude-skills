@@ -43,6 +43,11 @@
       "contract": "repository ADR convention"
     },
     {
+      "path": "docs/requirements/**",
+      "reason": "Requirements documents are preserved verbatim design inputs; filenames are fixed by the organization template contract.",
+      "contract": "organization requirements document template"
+    },
+    {
       "path": "**/CONSTITUTION.md",
       "reason": "The constitution file name is mandated by the organization constitution convention.",
       "contract": "organization constitution convention"
