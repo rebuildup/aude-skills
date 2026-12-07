@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "title": "Use registered abbreviations in TypeScript identifiers",
+  "summary": "Reject TypeScript identifiers containing complete registered long-form tokens when the naming catalog defines a canonical abbreviation.",
+  "rationale": "The shared naming catalog already requires these canonical terms in paths. AST identifier matching applies that explicit dictionary to code names without scanning prose or string values.",
+  "scope": {
+    "include": [
+      "**/*.{ts,tsx,mts,cts}"
+    ],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      "vendor/**",
+      "generated/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "ast-grep",
+      "granularity": "file-local",
+      "config": {
+        "rules": [
+          {
+            "id": "typescript-registered-long-form-token",
+            "language": "TypeScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "(?:^|[^A-Za-z0-9])(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^A-Za-z0-9])|(?:[a-z0-9])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z])|(?:[A-Z])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z])|^(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^A-Za-z0-9]|[A-Z])|^(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[^A-Za-z0-9]|[A-Z])|(?:^|[^A-Za-z0-9])(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^A-Za-z0-9])|^(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^A-Za-z0-9])"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "scripts/review-findings/ledger.mts",
+      "reason": "The repository property is a persisted and GitHub-facing identity field. Renaming it changes the ledger schema and external record contract.",
+      "contract": "review-finding ledger repository key"
+    },
+    {
+      "path": "scripts/review-findings/cli.mts",
+      "reason": "The repository property is part of the persisted ledger and GitHub record contract; the CLI already exposes the canonical --repo spelling.",
+      "contract": "review-finding ledger repository key and CLI flags"
+    }
+  ],
+  "examples": {
+    "valid": [
+      {
+        "path": "src/repo.ts",
+        "content": "export function loadRepo() {}"
+      },
+      {
+        "path": "src/style.ts",
+        "content": "background.toGridStyle(input); backgroundToGridStyle(input); createUser(input);"
+      }
+    ],
+    "invalid": [
+      {
+        "path": "src/member.ts",
+        "content": "const userRepository = getRepository();",
+        "note": "repository has the registered canonical abbreviation repo"
+      },
+      {
+        "path": "src/member.ts",
+        "content": "function normalizeIdentifier() {}",
+        "note": "identifier has the registered canonical abbreviation id"
+      }
+    ]
+  },
+  "message": "{path}: TypeScript identifier contains a registered long-form token; use its canonical abbreviation",
+  "required": true,
+  "limitations": [
+    "This rule enforces only the registered token map. It does not judge whether shortening a public or local identifier preserves meaning; external contracts and repository-specific exceptions require explicit review.",
+    "Only TypeScript-family files are covered; JavaScript is covered by the separate JavaScript rule."
+  ]
+}
