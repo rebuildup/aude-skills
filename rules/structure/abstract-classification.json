@@ -46,6 +46,16 @@
       "path": "**/internal/**",
       "reason": "Package-internal source directories may be mandated by the package manager or framework.",
       "contract": "package manager / framework layout contract"
+    },
+    {
+      "path": ".agents/skills/**",
+      "reason": "Vendored Agent Skills package content; names are owned upstream and pinned by skills-lock.json.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": ".claude/skills/**",
+      "reason": "Vendored Agent Skills package content mirrored for Claude Code; names are owned upstream and pinned by skills-lock.json.",
+      "contract": "vendored Agent Skills package contract"
     }
   ],
   "examples": {

@@ -66,6 +66,16 @@
       "path": "evals/**",
       "reason": "Evaluation scenario files are harness-referenced test data mirroring external repository states, not this repository's structure.",
       "contract": "evaluation fixture data contract"
+    },
+    {
+      "path": ".agents/skills/**",
+      "reason": "Vendored Agent Skills packages materialized under .agents repeat grouping tokens by upstream convention and are pinned by skills-lock.json.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": ".claude/skills/**",
+      "reason": "Vendored Agent Skills packages mirrored under .claude repeat grouping tokens by upstream convention and are pinned by skills-lock.json.",
+      "contract": "vendored Agent Skills package contract"
     }
   ],
   "examples": {

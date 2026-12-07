@@ -64,6 +64,11 @@
       "path": ".devin/**",
       "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
       "contract": "agent tooling managed directory"
+    },
+    {
+      "path": "crates/ac/src/tui/v2.rs",
+      "reason": "v2 names the second-generation TUI module, a versioned UI contract referenced by migration docs and evidence rather than a temporary marker.",
+      "contract": "versioned UI generation name"
     }
   ],
   "examples": {

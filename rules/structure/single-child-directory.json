@@ -128,6 +128,31 @@
       "path": "evals/**",
       "reason": "Evaluation fixture trees mirror external repository states and are test data, not this repository's structure.",
       "contract": "evaluation fixture data contract"
+    },
+    {
+      "path": "crates/*/tests/",
+      "reason": "Cargo integration test directories are a mandated target location; a single test file is a valid state.",
+      "contract": "Cargo target layout"
+    },
+    {
+      "path": "crates/*/examples/",
+      "reason": "Cargo example target directories are a mandated target location; a single example is a valid state.",
+      "contract": "Cargo target layout"
+    },
+    {
+      "path": "crates/*/tests/fixtures/",
+      "reason": "Test fixture bundles mirror external artifacts and may validly hold a single snapshot.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "crates/*/resources/",
+      "reason": "Crate runtime resource directories hold packaged data files owned by the crate contract.",
+      "contract": "crate runtime resource contract"
+    },
+    {
+      "path": "eval/corpus/*/src/",
+      "reason": "Eval corpus entries are Cargo fixture crates; src/main.rs is the Cargo binary layout the corpus mirrors.",
+      "contract": "eval corpus fixture crate layout"
     }
   ],
   "examples": {
