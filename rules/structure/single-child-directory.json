@@ -147,6 +147,11 @@
       "contract": "dotfiles home mirror contract"
     },
     {
+      "path": "script/agent/*/",
+      "reason": "OpenCode plugin directories contain a single server.ts entry by the configured-plugin contract; configured local plugin paths must be directories.",
+      "contract": "OpenCode plugin directory contract"
+    },
+    {
       "path": "scripts/fixtures/**",
       "reason": "Fixture trees mirror scenario layout where single-child levels are part of the data contract.",
       "contract": "fixture scenario data contract"
