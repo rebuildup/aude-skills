@@ -11,7 +11,8 @@
       "node_modules/**",
       "dist/**",
       "build/**",
-      "coverage/**"
+      "coverage/**",
+      ".mise/**"
     ]
   },
   "checks": [

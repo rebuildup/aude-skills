@@ -4,7 +4,9 @@
   "summary": "Deny registered tokens that mark a name as temporary (new, old, tmp, backup, copy, v2 and similar) in ordinary source paths. Officially versioned APIs and other permanent contracts are excluded through exceptions.",
   "rationale": "Names that announce their own temporariness invite the file to be forgotten; permanent names force an explicit decision when the temporary state ends.",
   "scope": {
-    "include": ["**"],
+    "include": [
+      "**"
+    ],
     "exclude": [
       ".git/**",
       "target/**",
@@ -13,7 +15,8 @@
       ".reference/**",
       "dist/**",
       "build/**",
-      "coverage/**"
+      "coverage/**",
+      ".mise/**"
     ]
   },
   "checks": [
@@ -64,6 +67,36 @@
       "path": ".devin/**",
       "reason": "Agent tooling directories hold vendored or tool-managed content whose names are owned upstream.",
       "contract": "agent tooling managed directory"
+    },
+    {
+      "path": "scripts/fixtures/**",
+      "reason": "Fixture scenario names use words like copy/tmp as test-content meaning, not temporary markers.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "quality/fixtures/**",
+      "reason": "Fixture scenario names use words like copy/tmp as test-content meaning, not temporary markers.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "test/fixtures/**",
+      "reason": "Fixture scenario names use words like copy/tmp as test-content meaning, not temporary markers.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "copy/**",
+      "reason": "The copy/ directory holds editorial copy resources; here copy is the content meaning, not a duplication marker.",
+      "contract": "editorial resource directory contract"
+    },
+    {
+      "path": "public/**",
+      "reason": "Public asset basenames are URL and upstream-assigned names (e.g. font family names), not temporary markers.",
+      "contract": "static asset URL contract"
+    },
+    {
+      "path": "crates/ac/src/tui/v2.rs",
+      "reason": "v2 names the second-generation TUI module, a versioned UI contract referenced by migration docs and evidence rather than a temporary marker.",
+      "contract": "versioned UI generation name"
     }
   ],
   "examples": {
@@ -73,12 +106,30 @@
       "docs/migration.md"
     ],
     "invalid": [
-      { "path": "src/new-config.ts", "note": "new marks temporariness" },
-      { "path": "src/old-parser.ts", "note": "old marks temporariness" },
-      { "path": "src/tmp-output.ts", "note": "tmp marks temporariness" },
-      { "path": "src/config-backup.ts", "note": "backup marks temporariness" },
-      { "path": "src/copy-of-status.ts", "note": "copy marks temporariness" },
-      { "path": "src/v2-draft.ts", "note": "v2 marks temporariness outside a versioned API contract" }
+      {
+        "path": "src/new-config.ts",
+        "note": "new marks temporariness"
+      },
+      {
+        "path": "src/old-parser.ts",
+        "note": "old marks temporariness"
+      },
+      {
+        "path": "src/tmp-output.ts",
+        "note": "tmp marks temporariness"
+      },
+      {
+        "path": "src/config-backup.ts",
+        "note": "backup marks temporariness"
+      },
+      {
+        "path": "src/copy-of-status.ts",
+        "note": "copy marks temporariness"
+      },
+      {
+        "path": "src/v2-draft.ts",
+        "note": "v2 marks temporariness outside a versioned API contract"
+      }
     ]
   },
   "message": "{path}: temporary-intent token in an ordinary source name; give the entry a permanent name or remove it",

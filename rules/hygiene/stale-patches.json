@@ -10,7 +10,8 @@
       "target/**",
       "dist/**",
       "build/**",
-      "coverage/**"
+      "coverage/**",
+      ".mise/**"
     ]
   },
   "checks": [
@@ -33,6 +34,11 @@
       "path": "patches/**",
       "reason": "Package-manager patch directories (for example pnpm patchedDependencies) are consumed by the build and are permanent inputs.",
       "contract": "package manager patch contract"
+    },
+    {
+      "path": "migrations/**",
+      "reason": "Root migrations/ is the persistent D1 migration history; applied migrations are never temporary and remain required for reproduction.",
+      "contract": "database migration tooling contract"
     }
   ],
   "examples": {
