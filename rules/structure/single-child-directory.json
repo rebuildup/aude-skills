@@ -35,6 +35,11 @@
       "contract": "package.json exports / framework routing conventions"
     },
     {
+      "path": "**/src/",
+      "reason": "src/ is the source root mandated by Cargo (main.rs/lib.rs) and package conventions (index.ts); a minimal package legitimately holds a single entry file.",
+      "contract": "Cargo target layout / package entry conventions"
+    },
+    {
       "path": "skills/*/",
       "reason": "An Agent Skills package root may validly contain only SKILL.md.",
       "contract": "Agent Skills package layout"
