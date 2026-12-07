@@ -28,8 +28,54 @@
             "id": "typescript-registered-long-form-token",
             "language": "TypeScript",
             "rule": {
-              "kind": "identifier",
-              "regex": "(?:^|[^A-Za-z0-9])(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^A-Za-z0-9])|(?:[a-z0-9])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z])|(?:[A-Z])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z])|^(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^A-Za-z0-9]|[A-Z])|^(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[^A-Za-z0-9]|[A-Z])|(?:^|[^A-Za-z0-9])(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^A-Za-z0-9])|^(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^A-Za-z0-9])"
+              "any": [
+                {
+                  "kind": "identifier"
+                },
+                {
+                  "kind": "type_identifier"
+                },
+                {
+                  "kind": "property_identifier"
+                },
+                {
+                  "kind": "shorthand_property_identifier"
+                },
+                {
+                  "kind": "private_property_identifier"
+                },
+                {
+                  "kind": "shorthand_property_identifier_pattern"
+                }
+              ],
+              "regex": "(?:^|[^\\p{L}\\p{N}])(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}])|(?:[a-z0-9_])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|(?:[A-Z])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|^(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|^(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|(?:^|[^\\p{L}\\p{N}])(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])|^(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])"
+            }
+          },
+          {
+            "id": "tsx-registered-long-form-token",
+            "language": "Tsx",
+            "rule": {
+              "any": [
+                {
+                  "kind": "identifier"
+                },
+                {
+                  "kind": "type_identifier"
+                },
+                {
+                  "kind": "property_identifier"
+                },
+                {
+                  "kind": "shorthand_property_identifier"
+                },
+                {
+                  "kind": "private_property_identifier"
+                },
+                {
+                  "kind": "shorthand_property_identifier_pattern"
+                }
+              ],
+              "regex": "(?:^|[^\\p{L}\\p{N}])(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}])|(?:[a-z0-9_])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|(?:[A-Z])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|^(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|^(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|(?:^|[^\\p{L}\\p{N}])(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])|^(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])"
             }
           }
         ]
@@ -69,6 +115,26 @@
         "path": "src/member.ts",
         "content": "function normalizeIdentifier() {}",
         "note": "identifier has the registered canonical abbreviation id"
+      },
+      {
+        "path": "src/view.tsx",
+        "content": "export const userRepository = 1;",
+        "note": "tsx files are in scope; repository has the registered canonical abbreviation repo"
+      },
+      {
+        "path": "src/member.ts",
+        "content": "const userRepository_id = getRepository();",
+        "note": "underscore is a token boundary; repository has the registered canonical abbreviation repo"
+      },
+      {
+        "path": "src/types.ts",
+        "content": "type UserRepository = {};",
+        "note": "type identifiers are code names too; repository has the registered canonical abbreviation repo"
+      },
+      {
+        "path": "src/cache.ts",
+        "content": "const hit = cache.userRepository;",
+        "note": "property identifiers are code names too; repository has the registered canonical abbreviation repo"
       }
     ]
   },
