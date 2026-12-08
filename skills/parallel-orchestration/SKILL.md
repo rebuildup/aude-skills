@@ -13,6 +13,10 @@ Constitutional requirementは「1 worker = 1 particular sandbox」ではなく *
 
 より強いagent/runtimeが同等以上のguaranteeを別mechanismで提供する場合は、ADR-0017のrefinement contractに従って置換できる。Worker / Supervisor のlogical roleと observational / mutable / durable attempt の分類は [`organization/execution-roles.md`](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-roles.md) と ADR-0019 をcanonical sourceとする。Herdrをselected runtime Practiceとして使う場合は [`herdr-runtime`](https://github.com/rebuildup/aude-skills/blob/main/skills/herdr-runtime/SKILL.md) Skillを適用するが、Herdr lifecycle stateをcanonical task/result stateにしない。
 
+## Optional activity sharing
+
+Operator/project opt-in がある場合は [activity sharing](references/activity-sharing.md) を共通client procedureとして適用し、spawn・実送信・観測・handoff・終了時に公開可能な活動記録を同期する。未設定・到達不能でも通常の実行を止めず、共有記録をfencing・authority・canonical task stateにしない。
+
 ## Attempt-class routing
 
 spawn前にroleだけでなくexecution attempt classを決める。
