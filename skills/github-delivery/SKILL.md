@@ -114,9 +114,7 @@ release train開始時に`main`からbranchを切る。緊急patchもrelease PR�
 - material unknown時は `complete/conditional/unavailable` を維持し日付を捏造しない
 - sprint実績を次回calibrationへ戻す
 
-## Optional activity projection
-
-Operator/project opt-in がある場合、[optional activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) に従い、Issue/PRの実際の変更を共有Goalに反映できる。GitHubが唯一の開発正本であり、共有storeの状態・順序・actor labelでIssue closureやrelease mergeを許可しない。
+Opt-in時のIssue/PR投影は [activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) に従う。
 
 ## Issue
 
