@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "title": "Enforce identifier case conventions in TypeScript declarations",
-  "summary": "Reject lowercase type-level declaration names (class, interface, type alias, enum) and snake_case binding names (functions, methods, variables) in TypeScript and TSX.",
-  "rationale": "Case is the observable part of the naming contract that AST matching can enforce without judgment: type-level declarations are PascalCase and value-level bindings are camelCase or UPPER_SNAKE. PascalCase function and const names stay allowed because component conventions legitimately use them; only the unambiguous snake_case shape is rejected for bindings.",
+  "summary": "Reject lowercase type-level declaration names (class, interface, type alias, enum) and snake_case binding names (functions, methods, variables, parameters, destructured bindings, and imports) in TypeScript and TSX.",
+  "rationale": "Case is the observable part of the naming contract that AST matching can enforce without judgment: type-level declarations are PascalCase and value-level bindings — declarations, parameters, destructured names, and import aliases — are camelCase or UPPER_SNAKE. PascalCase function and const names stay allowed because component conventions legitimately use them; only the unambiguous snake_case shape is rejected for bindings.",
   "scope": {
     "include": [
       "**/*.{ts,tsx,mts,cts}"
@@ -98,6 +98,9 @@
                 },
                 {
                   "kind": "property_identifier"
+                },
+                {
+                  "kind": "shorthand_property_identifier_pattern"
                 }
               ],
               "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
@@ -114,6 +117,49 @@
                   },
                   {
                     "kind": "method_definition"
+                  },
+                  {
+                    "kind": "required_parameter"
+                  },
+                  {
+                    "kind": "optional_parameter"
+                  },
+                  {
+                    "kind": "catch_clause"
+                  },
+                  {
+                    "kind": "object_pattern"
+                  },
+                  {
+                    "kind": "array_pattern"
+                  },
+                  {
+                    "kind": "rest_pattern"
+                  },
+                  {
+                    "kind": "import_clause"
+                  },
+                  {
+                    "kind": "import_specifier"
+                  },
+                  {
+                    "kind": "namespace_import"
+                  }
+                ],
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "typescript-snake-case-destructured-value-name",
+            "language": "TypeScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "any": [
+                  {
+                    "kind": "pair_pattern"
                   }
                 ],
                 "stopBy": "neighbor"
@@ -130,6 +176,9 @@
                 },
                 {
                   "kind": "property_identifier"
+                },
+                {
+                  "kind": "shorthand_property_identifier_pattern"
                 }
               ],
               "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
@@ -146,6 +195,49 @@
                   },
                   {
                     "kind": "method_definition"
+                  },
+                  {
+                    "kind": "required_parameter"
+                  },
+                  {
+                    "kind": "optional_parameter"
+                  },
+                  {
+                    "kind": "catch_clause"
+                  },
+                  {
+                    "kind": "object_pattern"
+                  },
+                  {
+                    "kind": "array_pattern"
+                  },
+                  {
+                    "kind": "rest_pattern"
+                  },
+                  {
+                    "kind": "import_clause"
+                  },
+                  {
+                    "kind": "import_specifier"
+                  },
+                  {
+                    "kind": "namespace_import"
+                  }
+                ],
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "tsx-snake-case-destructured-value-name",
+            "language": "Tsx",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "any": [
+                  {
+                    "kind": "pair_pattern"
                   }
                 ],
                 "stopBy": "neighbor"
