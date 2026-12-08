@@ -5,13 +5,9 @@ description: AI agent/session/sandbox interruptionからticket workを安全に�
 
 # Agent Recovery
 
-AI agentの復旧は「同じ会話を再開できること」に依存させない。
+同一会話に依存しない。native session/thread/subagent resumeは高速経路とし、**別agent/process/sandboxでもdurable project stateから再構成可能**をcanonical recovery pathとする。
 
-native session/thread/subagent resumeが利用できる場合は高速経路として使ってよいが、**別agent・別process・別sandboxでもdurable project stateから再構成できること**をcanonical recovery pathとする。
-
-## Optional activity reconciliation
-
-Operator/project opt-in がある場合、[optional activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) に従い、既存session identityとactual runtimeを照合して再開・引継ぎ・終了を同期する。共有記録の欠落・破損・競合はcanonical recovery pathを変更せず、重複実行やstale ownershipを許可しない。
+Opt-in時は [activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) を適用。
 
 ## 1. Recovery goals
 
