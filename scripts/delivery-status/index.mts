@@ -7,7 +7,7 @@
 // that were never deleted.
 //
 // Usage:
-//   node scripts/delivery-status/delivery-status.mts [--repo owner/name ...] [--json]
+//   node scripts/delivery-status/index.mts [--repo owner/name ...] [--json]
 //     [--snapshot-out path] [--prev-snapshot path]
 //
 // Read-only by construction: only `gh api` GraphQL queries and REST GETs are
@@ -498,7 +498,7 @@ export function parseArgs(argv: readonly string[]): Args {
   return args;
 }
 
-const USAGE = `Usage: node scripts/delivery-status/delivery-status.mts [--repo owner/name ...] [--json] [--snapshot-out path] [--prev-snapshot path]
+const USAGE = `Usage: node scripts/delivery-status/index.mts [--repo owner/name ...] [--json] [--snapshot-out path] [--prev-snapshot path]
 
   --repo owner/name      repository to inspect (repeatable; default: ${DEFAULT_REPOS.join(', ')})
   --json                 print the report as JSON instead of tables

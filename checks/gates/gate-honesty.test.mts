@@ -6,9 +6,9 @@ import {
   checkWorkflowHonesty,
   verifyCssMirror,
   verifySchemaIndexes,
-} from "./check-gate-honesty.mts";
+} from "./gate-honesty.mts";
 
-test("checks/quality/check-gate-honesty.mts facade exposes deterministic gate honesty verifiers", () => {
+test("checks/gates/gate-honesty.mts facade exposes deterministic gate honesty verifiers", () => {
   const validSha = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 
   const execRes = checkTestExecution({

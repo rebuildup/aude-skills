@@ -11,7 +11,7 @@ try {
     suite,
     JSON.stringify(
       {
-        command: [process.execPath, resolve("checks/quality/check.mts"), "."],
+        command: [process.execPath, resolve("checks/structure/check.mts"), "."],
         timeoutMs: 30000,
         cases: [
           {

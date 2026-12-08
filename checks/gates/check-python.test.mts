@@ -13,16 +13,19 @@ import {
   loadExceptions,
   POLICY_REFERENCE,
   readFirstLineFromGitObject,
-} from "./check-new-python.mts";
+} from "./check-python.mts";
 
-const SCRIPT_PATH = resolve(fileURLToPath(import.meta.url), "..", "check-new-python.mts");
+const SCRIPT_PATH = resolve(fileURLToPath(import.meta.url), "..", "check-python.mts");
 
 async function withTempRepo(fn: (dir: string) => Promise<void> | void): Promise<void> {
-  const dir = mkdtempSync(join(tmpdir(), "new-python-guard-"));
+  const dir = mkdtempSync(join(tmpdir(), "python-guard-"));
   try {
     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: dir });
     execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: dir });
     execFileSync("git", ["config", "user.name", "Test User"], { cwd: dir });
+    // Fixture commits must not run the developer's global hook shims; the
+    // fixtures intentionally contain policy-violating shapes.
+    execFileSync("git", ["config", "core.hooksPath", join(dir, ".no-hooks")], { cwd: dir });
     await fn(dir);
   } finally {
     rmSync(dir, { recursive: true, force: true });

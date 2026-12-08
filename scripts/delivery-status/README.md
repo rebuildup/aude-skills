@@ -10,11 +10,11 @@ Issue → PR → release branch → `main` の経路で滞留している作業�
 ## 使い方
 
 ```sh
-node scripts/delivery-status/delivery-status.mts                      # 既定の3リポジトリ
-node scripts/delivery-status/delivery-status.mts --repo owner/name    # 対象を指定（繰り返し可）
-node scripts/delivery-status/delivery-status.mts --json               # JSON 出力
-node scripts/delivery-status/delivery-status.mts --snapshot-out .tmp/delivery-day1.json --prev-snapshot .tmp/delivery-day0.json --json
-node scripts/delivery-status/delivery-status.mts --prev-snapshot .tmp/delivery-day0.json # テキスト形式にも Delta 表を表示
+node scripts/delivery-status/index.mts                      # 既定の3リポジトリ
+node scripts/delivery-status/index.mts --repo owner/name    # 対象を指定（繰り返し可）
+node scripts/delivery-status/index.mts --json               # JSON 出力
+node scripts/delivery-status/index.mts --snapshot-out .tmp/delivery-day1.json --prev-snapshot .tmp/delivery-day0.json --json
+node scripts/delivery-status/index.mts --prev-snapshot .tmp/delivery-day0.json # テキスト形式にも Delta 表を表示
 ```
 
 `--snapshot-out` / `--prev-snapshot` は既存の読み取り専用観測を拡張し、per-release の evidence snapshot（release 単位にスコープされた open PR 集計・`branchHeadSha`・`tagPublished`・`estimationInputs`）と連続 2 回の再現可能な delta を算出します（Issue #122）。

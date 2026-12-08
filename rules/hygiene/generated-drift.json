@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "title": "Reject generated files that drift from their registered generators",
+  "summary": "For outputs covered by a registered generation contract, reject any index content that differs from what the generator produces from the current inputs. Generation runs inside an isolated snapshot and never modifies the index or working tree.",
+  "rationale": "Generated files that drift from their inputs create two sources of truth; regenerating from the index snapshot proves the committed output is current.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".mise/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "command",
+      "granularity": "project-global",
+      "config": {
+        "contracts": []
+      }
+    }
+  ],
+  "exceptions": [],
+  "examples": {
+    "valid": [
+      { "path": "src/schema.generated.ts", "note": "matches the output of the repository's registered generator for the current inputs" }
+    ],
+    "invalid": [
+      { "path": "src/schema.generated.ts", "note": "differs from the registered generator output for the current index inputs" }
+    ]
+  },
+  "message": "{path}: generated output does not match the registered generator result",
+  "required": true,
+  "limitations": [
+    "This rule is a contract shell: the common catalog carries no registered contracts, so it has no targets. Repositories enforce actual generation contracts through their own repository rule files that reference registered contract IDs (#10/#12). Repositories without registered generators have no generated-drift obligations."
+  ]
+}

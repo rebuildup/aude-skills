@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "title": "Do not repeat the parent directory token in a child name",
+  "summary": "Reject hierarchies where a child entry repeats a token already carried by its parent directory (workspace/workspace-state.ts). Framework-mandated names are exempt through exceptions, not through this check.",
+  "rationale": "A name that repeats information the path already supplies adds no distinction and obscures the real responsibility of the entry.",
+  "scope": {
+    "include": [
+      "**"
+    ],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".mise/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.hierarchy",
+      "granularity": "directory-local",
+      "config": {
+        "relation": "parent-child-shared-token"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "**/mod.rs",
+      "reason": "Rust module entry files are framework-mandated names.",
+      "contract": "Rust module system"
+    },
+    {
+      "path": "**/index.ts",
+      "reason": "Package and framework entry conventions may fix the leaf name.",
+      "contract": "package.json exports / framework routing conventions"
+    },
+    {
+      "path": "docs/adr/ADR-*.md",
+      "reason": "ADR file names follow the mandated ADR-NNNN-slug convention inside the adr directory.",
+      "contract": "repository ADR convention"
+    },
+    {
+      "path": "**/CONSTITUTION.md",
+      "reason": "The constitution file name is mandated by the organization constitution convention.",
+      "contract": "organization constitution convention"
+    },
+    {
+      "path": "**/SKILL.md",
+      "reason": "SKILL.md is the mandated entry filename of the Agent Skills package format, including vendored skills.",
+      "contract": "Agent Skills package format"
+    },
+    {
+      "path": "docs/roles/CODEX_ROLES.*.md",
+      "reason": "Role catalog documents keep the CODEX_ROLES base name inside the roles directory by convention.",
+      "contract": "role catalog document convention"
+    },
+    {
+      "path": "schema/**",
+      "reason": "JSON Schema artifact filenames under schema/ are contract identifiers referenced by $id and documentation.",
+      "contract": "JSON Schema artifact contract"
+    },
+    {
+      "path": "evals/**",
+      "reason": "Evaluation scenario files are harness-referenced test data mirroring external repository states, not this repository's structure.",
+      "contract": "evaluation fixture data contract"
+    },
+    {
+      "path": "home/**",
+      "reason": "Names under home/ reproduce real user-HOME and platform paths whose parent/leaf repetition is externally fixed.",
+      "contract": "dotfiles home mirror contract"
+    },
+    {
+      "path": "scripts/fixtures/**",
+      "reason": "Fixture scenario names repeat grouping tokens by data convention.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "quality/fixtures/**",
+      "reason": "Fixture scenario names repeat grouping tokens by data convention.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "test/fixtures/**",
+      "reason": "Fixture scenario names repeat grouping tokens by data convention.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "external/**",
+      "reason": "Vendored upstream tree names repeat grouping tokens by upstream convention.",
+      "contract": "vendored upstream project contract"
+    },
+    {
+      "path": "skills/**",
+      "reason": "Vendored skill package names repeat grouping tokens by upstream convention.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": ".agents/skills/**",
+      "reason": "Vendored Agent Skills packages materialized under .agents repeat grouping tokens by upstream convention and are pinned by skills-lock.json.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": ".claude/skills/**",
+      "reason": "Vendored Agent Skills packages mirrored under .claude repeat grouping tokens by upstream convention and are pinned by skills-lock.json.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": "docs/verification/**",
+      "reason": "Capture artifact basenames embed scenario tokens that repeat their grouping directory by tooling convention.",
+      "contract": "verification evidence generation contract"
+    },
+    {
+      "path": "release-assets/**",
+      "reason": "Snapshot mirror paths repeat version and project tokens because they reproduce the published release layout verbatim.",
+      "contract": "release asset snapshot contract"
+    },
+    {
+      "path": "test/*.test.*",
+      "reason": "The .test. infix is a file-type marker mandated by the test runner convention; it does not repeat the test/ directory's domain token.",
+      "contract": "test runner file naming convention"
+    },
+    {
+      "path": "tests/*.test.*",
+      "reason": "The .test. infix is a file-type marker mandated by the test runner convention; it does not repeat the tests/ directory's domain token.",
+      "contract": "test runner file naming convention"
+    },
+    {
+      "path": "test/*.spec.*",
+      "reason": "The .spec. infix is a file-type marker mandated by the test runner convention; it does not repeat the test/ directory's domain token.",
+      "contract": "test runner file naming convention"
+    },
+    {
+      "path": "docs/requirements/**",
+      "reason": "Requirements documents are preserved verbatim design inputs; filenames are fixed by the organization template contract.",
+      "contract": "organization requirements document template"
+    },
+    {
+      "path": "plugins/*/.claude-plugin/*",
+      "reason": "Claude plugin manifest filenames (plugin.json) are fixed by the agent plugin specification.",
+      "contract": "agent plugin manifest contract"
+    },
+    {
+      "path": "plugins/*/hooks/*",
+      "reason": "Plugin hook registration filenames (hooks.json, codex-hooks.json) are fixed by the agent plugin specification.",
+      "contract": "agent plugin hook contract"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/workspace/state.ts",
+      "src/parser/token.ts",
+      "src/git/status.ts"
+    ],
+    "invalid": [
+      {
+        "path": "src/workspace/workspace-state.ts",
+        "note": "workspace repeats the parent token"
+      },
+      {
+        "path": "src/git/git-status.ts",
+        "note": "git repeats the parent token"
+      }
+    ]
+  },
+  "message": "{path}: child name repeats a token already carried by its parent directory",
+  "required": true
+}

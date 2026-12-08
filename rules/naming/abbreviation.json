@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "title": "Use registered abbreviations in place of long forms",
+  "summary": "Deny the registered long-form tokens in arbitrary file and directory names; the canonical short forms (config, repo, init, env, tmp, id, spec, sync) must be used instead. Partial substring replacement is not a substitute: only complete tokens are matched.",
+  "rationale": "Consistent short forms keep names readable and make the same concept identifiable across repositories. This is a stricter form of the code-naming naming rules and is owned here as common organizational convention.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".mise/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.token",
+      "granularity": "file-local",
+      "config": {
+        "map": {
+          "configuration": "config",
+          "repository": "repo",
+          "initialization": "init",
+          "environment": "env",
+          "temporary": "tmp",
+          "identifier": "id",
+          "specification": "spec",
+          "synchronization": "sync"
+        },
+        "match": "any-segment"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "**/*.md",
+      "reason": "Prose documents may quote long forms when explaining the rule itself or external contracts.",
+      "contract": "docs are reader-facing prose; identifiers inside code spans remain governed by code rules"
+    },
+    {
+      "path": "rules/**",
+      "reason": "Rule file names are contract identifiers derived from rule IDs and cannot be renamed independently of the catalog.",
+      "contract": "guard rule catalog contract"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/config.ts",
+      "src/repo/status.ts",
+      "crates/guard/src/main.rs",
+      "docs/setup.md"
+    ],
+    "invalid": [
+      { "path": "src/configuration.ts", "note": "configuration -> config" },
+      { "path": "src/repository/status.ts", "note": "repository -> repo" },
+      { "path": "src/initialization.rs", "note": "initialization -> init" },
+      { "path": "src/environment/env.ts", "note": "environment -> env" },
+      { "path": "src/temporary/output.txt", "note": "temporary -> tmp" },
+      { "path": "src/identifier/schema.ts", "note": "identifier -> id" },
+      { "path": "src/specification/doc.ts", "note": "specification -> spec" },
+      { "path": "src/synchronization/sync.ts", "note": "synchronization -> sync" }
+    ]
+  },
+  "message": "{path}: use the registered short form instead of the long-form token",
+  "required": true
+}

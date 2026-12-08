@@ -23,7 +23,7 @@ Do not duplicate live endpoint secrets, private keys, host inventory, model/prov
 
 1. **Classify work**: `actor_role` / `function` / observational-mutable-durable attempt, expected output, exact input commit/artifact SHA and deadline. A short, local, single-process task needs no remote placement.
 2. **Match hard capabilities**: required OS/architecture, native GUI/interactive logon, SDK/tool/license/hardware, target data, security boundary, network reachability, permissions, workspace/sandbox isolation, lease/ownership, budget/provider route. Unsupported capability is a blocker, not a guess.
-3. **Evaluate capacity only when material**: observed CPU/RAM/IO/GPU/VRAM/disk, physical-host group, other running jobs, power/thermal/sleep state, network transfer/setup overhead, interactive responsiveness, relevant singleton leases. Probe **candidate** machines on demand, not a perpetual full-mesh background scan. If unknown, either probe or state uncertainty.
+3. **Evaluate capacity only when material**: observed CPU/RAM/IO/GPU/VRAM/disk, physical-host group, other running **or queued** jobs, power/thermal/sleep state, network transfer/setup overhead, interactive responsiveness, relevant singleton leases. Probe **candidate** machines on demand, not a perpetual full-mesh background scan. If unknown, either probe or state uncertainty.
 4. **Choose smallest useful route**: local first where equivalent; use target OS for native verification; use another *physical host* for actual resource relief only when the marginal benefit exceeds transfer, setup, supervision and recovery cost. Capacity is not permission; Herdr availability is not ownership.
 5. **Materialize before execution**: for mutable work, assign exclusive mutable workspace/service ownership and fencing before spawning; for verification, pin clean candidate + environment, acquire singleton GUI/device lease where required, and avoid authoring.
 6. **Attach and run**: use the installed dotfiles `devices` / native SSH / Herdr remote interface only after confirming the target logical node, OS/user/instance/session and supported CLI version. Never infer destination from tab title or silently fall back. Start the process *on the intended host* and record its identity.
@@ -69,6 +69,30 @@ devices herdr <id>    # Attach to its intended remote Herdr session
 ```
 
 These are commands from the *separate* dotfiles Practice, **not** an installation or an implementation of `devices` by aude-skills. For a remote GUI test, Herdr is the terminal/log/agent channel; use a separately authorized GUI automation/human observation path. For non-intrusive GUI execution and modal/alert handling, apply the installed [`debug-execution`](../skills/debug-execution/SKILL.md) skill when applicable. Verify actual tool versions, session identity and behavior before using this in unattended operation.
+
+## Capacity, margin and generation
+
+A placement that ignores the target's own capacity contract fails in the same way as the capacity problem: the device is selected while it still has room, and the job then writes its output until the margin is gone.
+
+| Rule | Meaning |
+| --- | --- |
+| Margin is a device contract | Each device defines the free space and memory it must keep for safe continued development. The margin is met by bringing the device above it; a threshold is never relaxed to make a check pass. |
+| Free space is read with the generation rate | 50 GiB free against 30 GiB per day is two days of headroom, not a margin. |
+| The job's own consumption counts | Compare free space against the margin **plus** what the job will write. A device above its margin today can be below it after the build. |
+| Queued work counts too | Work already waiting on the same device will consume capacity before or together with the new job. Include the queued work's expected consumption, not only the running one. |
+| Physical host group counts once | Windows native and its WSL guest share one budget (see above). |
+| Unobserved is not free | Probe the candidate or state the uncertainty; never schedule heavy work on an unmeasured device. |
+| Regenerable output is reclaimed, not assumed | Device hygiene mechanisms reclaim regenerable build output on a device-specific schedule. A device that generates faster than its reclaim window keeps less headroom; that difference is a placement signal, never a reason to lower the margin. |
+
+Observed snapshot (2026-12-05, personal development environment; an example of measurements, not a constant):
+
+| Device | Free space | Memory | Note |
+| --- | --- | --- | --- |
+| macOS | 44 GiB (margin 30 GiB) | 56% free | 460 GB disk shared by the checkout fleet and parallel Rust builds; about 30 GiB of output generated per day |
+| WSL | 158 GiB (margin 100 GiB) | 17 GiB available | Linux toolchain and self-hosted CI runners; shares the host budget with Windows |
+| Windows | 53 GiB (margin 20 GiB) | 12 GiB available | Native GUI and Windows-specific builds; shares the budget with WSL |
+
+Re-read the current measurement for every decision; the margin values belong to each device's own contract.
 
 ## Non-negotiable negative contract
 
