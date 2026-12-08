@@ -207,6 +207,11 @@
       "contract": "editor tooling managed directory"
     },
     {
+      "path": "crates/",
+      "reason": "crates/ is the Cargo workspace member directory; a single-member workspace legitimately keeps the conventional layout before sibling crates land.",
+      "contract": "Cargo workspace layout convention"
+    },
+    {
       "path": "crates/*/tests/",
       "reason": "Cargo integration test directories are a mandated target location; a single test file is a valid state.",
       "contract": "Cargo target layout"
