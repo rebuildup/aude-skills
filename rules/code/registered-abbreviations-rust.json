@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "title": "Use registered abbreviations in Rust identifiers",
+  "summary": "Reject Rust identifiers containing complete registered long-form tokens when the naming catalog defines a canonical abbreviation.",
+  "rationale": "The shared naming catalog already requires these canonical terms in paths. AST identifier matching applies that explicit dictionary to code names without scanning prose or string values.",
+  "scope": {
+    "include": [
+      "**/*.rs"
+    ],
+    "exclude": [
+      "target/**",
+      "dist/**",
+      "build/**",
+      "vendor/**",
+      "generated/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "ast-grep",
+      "granularity": "file-local",
+      "config": {
+        "rules": [
+          {
+            "id": "rust-registered-long-form-token",
+            "language": "Rust",
+            "rule": {
+              "any": [
+                {
+                  "kind": "identifier"
+                },
+                {
+                  "kind": "type_identifier"
+                },
+                {
+                  "kind": "field_identifier"
+                }
+              ],
+              "regex": "(?:^|[^\\p{L}\\p{N}])(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}])|(?:[a-z0-9_])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|(?:[A-Z])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|^(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|^(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|(?:^|[^\\p{L}\\p{N}])(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])|^(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "exceptions": [],
+  "examples": {
+    "valid": [
+      {
+        "path": "src/repo.rs",
+        "content": "fn load_repo() {}"
+      }
+    ],
+    "invalid": [
+      {
+        "path": "src/member.rs",
+        "content": "let user_repository = get_repository();",
+        "note": "repository has the registered canonical abbreviation repo"
+      },
+      {
+        "path": "src/member.rs",
+        "content": "struct UserRepository;",
+        "note": "type identifiers are code names too; repository has the registered canonical abbreviation repo"
+      },
+      {
+        "path": "src/member.rs",
+        "content": "struct Cache { user_repository: u32 }",
+        "note": "field identifiers are code names too; repository has the registered canonical abbreviation repo"
+      }
+    ]
+  },
+  "message": "{path}: Rust identifier contains a registered long-form token; use its canonical abbreviation",
+  "required": true,
+  "limitations": [
+    "This rule enforces only the registered token map. It does not judge whether shortening a public or local identifier preserves meaning; external contracts and repository-specific exceptions require explicit review.",
+    "Rust identifiers are covered; other languages require their own analyzer rule and fixture."
+  ]
+}

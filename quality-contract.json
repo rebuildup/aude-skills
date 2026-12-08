@@ -4,7 +4,7 @@
   "organization",
   "skills",
   "catalog",
-  "checks/quality",
+  "checks",
   "formal",
   "PROMPT.ja.md",
   "CONTRIBUTING.md",
@@ -18,6 +18,5 @@
   "README.md",
   "scripts/worktree",
   "scripts/skill-install",
-  "templates/quality",
-  "checks/github-only"
+  "templates/quality"
 ]
