@@ -520,15 +520,9 @@
               "inside": {
                 "kind": "export_specifier",
                 "field": "name",
-                "stopBy": "neighbor"
-              },
-              "not": {
-                "inside": {
-                  "kind": "export_specifier",
-                  "has": {
-                    "kind": "identifier",
-                    "field": "alias"
-                  }
+                "stopBy": "neighbor",
+                "not": {
+                  "regex": "\\s+as\\b"
                 }
               }
             }
@@ -567,15 +561,9 @@
               "inside": {
                 "kind": "export_specifier",
                 "field": "name",
-                "stopBy": "neighbor"
-              },
-              "not": {
-                "inside": {
-                  "kind": "export_specifier",
-                  "has": {
-                    "kind": "identifier",
-                    "field": "alias"
-                  }
+                "stopBy": "neighbor",
+                "not": {
+                  "regex": "\\s+as\\b"
                 }
               }
             }
