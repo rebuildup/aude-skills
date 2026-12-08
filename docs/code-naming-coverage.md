@@ -42,6 +42,7 @@ rename の参照整合・外部契約維持・verification は各 repository の
 
 `rules/code/identifier-case-{ts,js}.json` の `limitations` に記録済みのもの:
 
-- re-export specifier（`export {x as snake_name}`）
+- 名前が意味を保つかどうかの判断（case shape のみを強制する）
+- Rust（snake_case が canonical であり、`lint-baseline` の rustc lint が担当）
 
-re-export specifier の未対応は ast-grep の表現力に起因する。一律禁止への置き換えは行わない。
+re-export specifier（`export {x as snake_name}`・`export * as snake_ns`・alias なし shorthand）は `export_specifier.alias`/`name`・`namespace_export` を対象に含めており、対応済みである。
