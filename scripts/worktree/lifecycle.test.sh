@@ -58,9 +58,14 @@ grep -qx 'WORKTREE_KEY=124' "$tmp/.tmp/worktree.env" || fail "setup did not reke
 
 [ ! -e "$tmp/.worktree.env" ] || fail "setup wrote legacy root file"
 mv "$tmp/.tmp" "$tmp/saved-tmp"
-ln -s "$tmp/saved-tmp" "$tmp/.tmp"
-if (cd "$tmp" && bash scripts/worktree/setup.sh); then fail "setup accepted symlinked .tmp"; fi
-rm "$tmp/.tmp"
+# MSYS/Git Bash defaults ln -s to a file copy; winsymlinks:nativestrict creates a real symlink. The env var is ignored elsewhere.
+MSYS=winsymlinks:nativestrict ln -s "$tmp/saved-tmp" "$tmp/.tmp" 2>/dev/null || ln -s "$tmp/saved-tmp" "$tmp/.tmp"
+if [ -L "$tmp/.tmp" ]; then
+  if (cd "$tmp" && bash scripts/worktree/setup.sh); then fail "setup accepted symlinked .tmp"; fi
+else
+  printf 'worktree lifecycle: SKIP: platform cannot create directory symlinks; symlink rejection untested\n' >&2
+fi
+rm -rf "$tmp/.tmp"
 mv "$tmp/saved-tmp" "$tmp/.tmp"
 
 # Exercise actual linked worktrees, including paths with spaces.
