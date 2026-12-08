@@ -97,6 +97,11 @@
       "path": "crates/ac/src/tui/v2.rs",
       "reason": "v2 names the second-generation TUI module, a versioned UI contract referenced by migration docs and evidence rather than a temporary marker.",
       "contract": "versioned UI generation name"
+    },
+    {
+      "path": "**/contracts/v[0-9]*/**",
+      "reason": "Versioned contract directories are frozen schema artifacts; the version segment is part of the contract identity, not a temporary marker.",
+      "contract": "versioned contract artifact layout"
     }
   ],
   "examples": {

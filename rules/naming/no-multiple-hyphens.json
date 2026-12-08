@@ -123,6 +123,16 @@
       "path": "public/**",
       "reason": "Files under public/ are served verbatim at their path; basenames are public URL contracts, including upstream-assigned font and icon names.",
       "contract": "static asset URL contract"
+    },
+    {
+      "path": "**/contracts/v[0-9]*/**",
+      "reason": "Schema filenames under versioned contract directories are contract identifiers referenced by $id and consumers; they cannot be renamed independently.",
+      "contract": "versioned contract artifact layout"
+    },
+    {
+      "path": "plugins/*/bin/*",
+      "reason": "Bundled platform binaries keep the npm optional-dependency package naming (name-os-arch) that publish tooling and the plugin shim resolve by.",
+      "contract": "npm platform package naming"
     }
   ],
   "examples": {
