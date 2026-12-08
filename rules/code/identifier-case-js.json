@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "title": "Enforce identifier case conventions in JavaScript declarations",
+  "summary": "Reject lowercase class names and snake_case binding names (functions, methods, variables) in JavaScript, JSX, MJS, and CJS.",
+  "rationale": "Case is the observable part of the naming contract that AST matching can enforce without judgment: class names are PascalCase and value-level bindings are camelCase or UPPER_SNAKE. PascalCase function and const names stay allowed because component conventions legitimately use them; only the unambiguous snake_case shape is rejected for bindings.",
+  "scope": {
+    "include": [
+      "**/*.{js,jsx,mjs,cjs}"
+    ],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      "vendor/**",
+      "generated/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "ast-grep",
+      "granularity": "file-local",
+      "config": {
+        "rules": [
+          {
+            "id": "javascript-pascal-case-class-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z]",
+              "inside": {
+                "kind": "class_declaration",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-binding-name",
+            "language": "JavaScript",
+            "rule": {
+              "any": [
+                {
+                  "kind": "identifier"
+                },
+                {
+                  "kind": "property_identifier"
+                }
+              ],
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "any": [
+                  {
+                    "kind": "function_declaration"
+                  },
+                  {
+                    "kind": "function_expression"
+                  },
+                  {
+                    "kind": "variable_declarator"
+                  },
+                  {
+                    "kind": "method_definition"
+                  }
+                ],
+                "stopBy": "neighbor"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "examples": {
+    "valid": [
+      {
+        "path": "src/model.js",
+        "content": "class UserRepo {}\nconst camelName = 1;\nconst UPPER_SNAKE = 2;\nfunction PascalComponent() {}\nfunction helperName() {}\nconst obj = { snake_key: 1 };"
+      }
+    ],
+    "invalid": [
+      {
+        "path": "src/model.js",
+        "content": "class bad_class {}",
+        "note": "class names are PascalCase"
+      },
+      {
+        "path": "src/util.js",
+        "content": "function snake_func() {}",
+        "note": "binding names reject snake_case"
+      },
+      {
+        "path": "src/util.js",
+        "content": "const snake_case_var = 1;",
+        "note": "variable names reject snake_case; UPPER_SNAKE constants stay allowed"
+      },
+      {
+        "path": "src/view.jsx",
+        "content": "class Widget { snake_method() {} }",
+        "note": "method names reject snake_case; jsx files are in scope"
+      }
+    ]
+  },
+  "message": "{path}: identifier case violates the JavaScript declaration convention (PascalCase class names, no snake_case bindings)",
+  "required": true
+}

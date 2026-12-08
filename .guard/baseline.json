@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "rule": "code/registered-abbreviations-ts",
+      "path": "scripts/delivery-status/cli.test.mts",
+      "code": "typescript-registered-long-form-token",
+      "message": "isCrossRepository"
+    },
+    {
+      "rule": "code/registered-abbreviations-ts",
+      "path": "scripts/delivery-status/index.mts",
+      "code": "typescript-registered-long-form-token",
+      "message": "isCrossRepository"
+    },
+    {
+      "rule": "code/registered-abbreviations-ts",
+      "path": "scripts/delivery-status/index.mts",
+      "code": "typescript-registered-long-form-token",
+      "message": "repository"
+    },
+    {
+      "rule": "code/registered-abbreviations-ts",
+      "path": "scripts/quality/check.mts",
+      "code": "typescript-registered-long-form-token",
+      "message": "identifier"
+    },
+    {
+      "rule": "code/registered-abbreviations-ts",
+      "path": "scripts/review-findings/ledger.test.mts",
+      "code": "typescript-registered-long-form-token",
+      "message": "repository"
+    }
+  ]
+}

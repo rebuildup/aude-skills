@@ -92,6 +92,26 @@
       "path": "scripts/review-findings/cli.mts",
       "reason": "The repository property is part of the persisted ledger and GitHub record contract; the CLI already exposes the canonical --repo spelling.",
       "contract": "review-finding ledger repository key and CLI flags"
+    },
+    {
+      "path": "scripts/review-findings/ledger.test.mts",
+      "reason": "Test fixtures mirror the persisted ledger repository key, which is already excepted in ledger.mts and cli.mts.",
+      "contract": "review-finding ledger repository key"
+    },
+    {
+      "path": "scripts/delivery-status/index.mts",
+      "reason": "repository and isCrossRepository are GitHub GraphQL API field names; renaming them breaks response parsing.",
+      "contract": "GitHub GraphQL repository and PullRequest field names"
+    },
+    {
+      "path": "scripts/delivery-status/cli.test.mts",
+      "reason": "Test fixtures mirror the GitHub GraphQL isCrossRepository field already excepted in index.mts.",
+      "contract": "GitHub GraphQL PullRequest field names"
+    },
+    {
+      "path": "scripts/quality/check.mts",
+      "reason": "identifier is the mdast definition-node field produced by fromMarkdown; renaming it breaks AST traversal.",
+      "contract": "mdast definition node identifier field"
     }
   ],
   "examples": {
