@@ -9,6 +9,10 @@ AI agentの復旧は「同じ会話を再開できること」に依存させな
 
 native session/thread/subagent resumeが利用できる場合は高速経路として使ってよいが、**別agent・別process・別sandboxでもdurable project stateから再構成できること**をcanonical recovery pathとする。
 
+## Optional activity reconciliation
+
+Operator/project opt-in がある場合、[optional activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) に従い、既存session identityとactual runtimeを照合して再開・引継ぎ・終了を同期する。共有記録の欠落・破損・競合はcanonical recovery pathを変更せず、重複実行やstale ownershipを許可しない。
+
 ## 1. Recovery goals
 
 最低限、次のfailureから復旧可能にする。
