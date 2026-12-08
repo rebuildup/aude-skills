@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Enforce identifier case conventions in TypeScript declarations",
-  "summary": "Reject lowercase type-level declaration names (class, interface, type alias, enum) and snake_case binding names across all binding positions (declarations, parameters, destructuring, catch, default values, and imports) in TypeScript and TSX.",
+  "summary": "Reject lowercase type-level declaration names (class, interface, type alias, enum) and snake_case binding names across all binding positions (declarations, parameters, destructuring, catch, default values, imports, and export names) in TypeScript and TSX.",
   "rationale": "Case is the observable part of the naming contract that AST matching can enforce without judgment: type-level declarations are PascalCase and value-level bindings are camelCase or UPPER_SNAKE. Field-scoped `inside` rules (`name`, `pattern`, `parameter`, `left`, `alias`, `value`) restrict matches to binding positions so references — declaration values, destructuring keys, default-value expressions, and external import names — are not flagged. PascalCase function and const names stay allowed because component conventions legitimately use them; only the unambiguous snake_case shape is rejected for bindings.",
   "scope": {
     "include": [
@@ -485,6 +485,100 @@
                 }
               }
             }
+          },
+          {
+            "id": "typescript-snake-case-export-alias-name",
+            "language": "TypeScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "export_specifier",
+                "field": "alias",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "typescript-snake-case-export-namespace-name",
+            "language": "TypeScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "namespace_export",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "typescript-snake-case-export-shorthand-name",
+            "language": "TypeScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "export_specifier",
+                "field": "name",
+                "stopBy": "neighbor"
+              },
+              "not": {
+                "inside": {
+                  "kind": "export_specifier",
+                  "has": {
+                    "kind": "identifier",
+                    "field": "alias"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "tsx-snake-case-export-alias-name",
+            "language": "Tsx",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "export_specifier",
+                "field": "alias",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "tsx-snake-case-export-namespace-name",
+            "language": "Tsx",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "namespace_export",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "tsx-snake-case-export-shorthand-name",
+            "language": "Tsx",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "export_specifier",
+                "field": "name",
+                "stopBy": "neighbor"
+              },
+              "not": {
+                "inside": {
+                  "kind": "export_specifier",
+                  "has": {
+                    "kind": "identifier",
+                    "field": "alias"
+                  }
+                }
+              }
+            }
           }
         ]
       }
@@ -539,7 +633,6 @@
   "required": true,
   "limitations": [
     "This rule enforces only the registered case shapes. It does not judge whether a name preserves meaning; external contracts and repository-specific exceptions require explicit review.",
-    "Re-export specifiers (`export {x as snake_name}`) are not covered.",
     "TypeScript-family files are covered here; JavaScript is covered by the separate JavaScript rule.",
     "Rust follows different case conventions (snake_case is canonical) and is not covered by this rule."
   ]
