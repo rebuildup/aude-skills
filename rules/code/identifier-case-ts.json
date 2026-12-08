@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "title": "Enforce identifier case conventions in TypeScript declarations",
+  "summary": "Reject lowercase type-level declaration names (class, interface, type alias, enum) and snake_case binding names (functions, methods, variables) in TypeScript and TSX.",
+  "rationale": "Case is the observable part of the naming contract that AST matching can enforce without judgment: type-level declarations are PascalCase and value-level bindings are camelCase or UPPER_SNAKE. PascalCase function and const names stay allowed because component conventions legitimately use them; only the unambiguous snake_case shape is rejected for bindings.",
+  "scope": {
+    "include": [
+      "**/*.{ts,tsx,mts,cts}"
+    ],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      "vendor/**",
+      "generated/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "ast-grep",
+      "granularity": "file-local",
+      "config": {
+        "rules": [
+          {
+            "id": "typescript-pascal-case-type-name",
+            "language": "TypeScript",
+            "rule": {
+              "any": [
+                {
+                  "kind": "type_identifier"
+                },
+                {
+                  "kind": "identifier"
+                }
+              ],
+              "regex": "^[a-z]",
+              "inside": {
+                "any": [
+                  {
+                    "kind": "class_declaration"
+                  },
+                  {
+                    "kind": "interface_declaration"
+                  },
+                  {
+                    "kind": "type_alias_declaration"
+                  },
+                  {
+                    "kind": "enum_declaration"
+                  }
+                ],
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "tsx-pascal-case-type-name",
+            "language": "Tsx",
+            "rule": {
+              "any": [
+                {
+                  "kind": "type_identifier"
+                },
+                {
+                  "kind": "identifier"
+                }
+              ],
+              "regex": "^[a-z]",
+              "inside": {
+                "any": [
+                  {
+                    "kind": "class_declaration"
+                  },
+                  {
+                    "kind": "interface_declaration"
+                  },
+                  {
+                    "kind": "type_alias_declaration"
+                  },
+                  {
+                    "kind": "enum_declaration"
+                  }
+                ],
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "typescript-snake-case-binding-name",
+            "language": "TypeScript",
+            "rule": {
+              "any": [
+                {
+                  "kind": "identifier"
+                },
+                {
+                  "kind": "property_identifier"
+                }
+              ],
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "any": [
+                  {
+                    "kind": "function_declaration"
+                  },
+                  {
+                    "kind": "function_expression"
+                  },
+                  {
+                    "kind": "variable_declarator"
+                  },
+                  {
+                    "kind": "method_definition"
+                  }
+                ],
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "tsx-snake-case-binding-name",
+            "language": "Tsx",
+            "rule": {
+              "any": [
+                {
+                  "kind": "identifier"
+                },
+                {
+                  "kind": "property_identifier"
+                }
+              ],
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "any": [
+                  {
+                    "kind": "function_declaration"
+                  },
+                  {
+                    "kind": "function_expression"
+                  },
+                  {
+                    "kind": "variable_declarator"
+                  },
+                  {
+                    "kind": "method_definition"
+                  }
+                ],
+                "stopBy": "neighbor"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "examples": {
+    "valid": [
+      {
+        "path": "src/model.ts",
+        "content": "class UserRepo {}\ninterface RepoConfig {}\ntype RepoId = string;\nenum RepoState { Active }\nconst camelName = 1;\nconst UPPER_SNAKE = 2;\nfunction PascalComponent() {}\nfunction helperName() {}\nconst obj = { snake_key: 1 };"
+      }
+    ],
+    "invalid": [
+      {
+        "path": "src/model.ts",
+        "content": "class user_repo {}",
+        "note": "type-level declaration names are PascalCase"
+      },
+      {
+        "path": "src/model.ts",
+        "content": "interface bad_interface {}",
+        "note": "interface names are PascalCase"
+      },
+      {
+        "path": "src/model.ts",
+        "content": "type bad_type = string;",
+        "note": "type alias names are PascalCase"
+      },
+      {
+        "path": "src/model.ts",
+        "content": "enum bad_enum { A }",
+        "note": "enum names are PascalCase"
+      },
+      {
+        "path": "src/util.ts",
+        "content": "function snake_func() {}",
+        "note": "binding names reject snake_case"
+      },
+      {
+        "path": "src/util.ts",
+        "content": "const snake_case_var = 1;",
+        "note": "variable names reject snake_case; UPPER_SNAKE constants stay allowed"
+      },
+      {
+        "path": "src/view.tsx",
+        "content": "class Widget { snake_method() {} }",
+        "note": "method names reject snake_case; tsx files are in scope"
+      }
+    ]
+  },
+  "message": "{path}: identifier case violates the TypeScript declaration convention (PascalCase type names, no snake_case bindings)",
+  "required": true
+}
