@@ -300,6 +300,16 @@
       "path": "src/styles/",
       "reason": "src/styles/ is the design-system module directory (Panda recipes/tokens/patterns); a single module is a valid state while the system grows.",
       "contract": "design system styles directory convention"
+    },
+    {
+      "path": ".guard/",
+      "reason": "The .guard directory is guard's own repository configuration namespace (baseline.json, commands.json); its contents are tool-contract files whose layout is owned by the guard contract, not project structure.",
+      "contract": "guard repository configuration contract"
+    },
+    {
+      "path": ".guard/**",
+      "reason": "Nested directories under .guard are owned by the guard configuration contract.",
+      "contract": "guard repository configuration contract"
     }
   ],
   "examples": {
