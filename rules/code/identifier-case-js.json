@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "title": "Enforce identifier case conventions in JavaScript declarations",
+  "summary": "Reject lowercase class names and snake_case binding names across all binding positions (declarations, parameters, destructuring, catch, default values, imports, and export names) in JavaScript, JSX, MJS, and CJS.",
+  "rationale": "Case is the observable part of the naming contract that AST matching can enforce without judgment: class names are PascalCase and value-level bindings are camelCase or UPPER_SNAKE. Field-scoped `inside` rules restrict matches to binding positions so references are not flagged. PascalCase function and const names stay allowed because component conventions legitimately use them; only the unambiguous snake_case shape is rejected for bindings.",
+  "scope": {
+    "include": [
+      "**/*.{js,jsx,mjs,cjs}"
+    ],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      "vendor/**",
+      "generated/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "ast-grep",
+      "granularity": "file-local",
+      "config": {
+        "rules": [
+          {
+            "id": "javascript-pascal-case-class-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z]",
+              "inside": {
+                "kind": "class_declaration",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-binding-name",
+            "language": "JavaScript",
+            "rule": {
+              "any": [
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "function_declaration"
+                      },
+                      {
+                        "kind": "generator_function_declaration"
+                      },
+                      {
+                        "kind": "function_expression"
+                      },
+                      {
+                        "kind": "generator_function"
+                      },
+                      {
+                        "kind": "variable_declarator"
+                      },
+                      {
+                        "kind": "method_definition"
+                      }
+                    ],
+                    "stopBy": "neighbor",
+                    "field": "name"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [],
+                    "stopBy": "neighbor",
+                    "field": "pattern"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "catch_clause"
+                      }
+                    ],
+                    "stopBy": "neighbor",
+                    "field": "parameter"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "assignment_pattern"
+                      },
+                      {
+                        "kind": "object_assignment_pattern"
+                      }
+                    ],
+                    "stopBy": "neighbor",
+                    "field": "left"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "object_pattern"
+                      },
+                      {
+                        "kind": "array_pattern"
+                      },
+                      {
+                        "kind": "rest_pattern"
+                      },
+                      {
+                        "kind": "import_clause"
+                      },
+                      {
+                        "kind": "namespace_import"
+                      }
+                    ],
+                    "stopBy": "neighbor"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "formal_parameters"
+                      }
+                    ],
+                    "stopBy": "neighbor"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "javascript-snake-case-destructured-value-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "pair_pattern",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-import-alias-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "import_specifier",
+                "field": "alias",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-import-shorthand-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "import_specifier",
+                "field": "name",
+                "stopBy": "neighbor"
+              },
+              "not": {
+                "precedes": {
+                  "kind": "identifier",
+                  "stopBy": "end"
+                }
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-export-alias-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "export_specifier",
+                "field": "alias",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-export-namespace-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "namespace_export",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-export-shorthand-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "export_specifier",
+                "field": "name",
+                "stopBy": "neighbor",
+                "not": {
+                  "regex": "\\s+as\\b"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "examples": {
+    "valid": [
+      {
+        "path": "src/model.js",
+        "content": "class UserRepo {}\nconst camelName = 1;\nconst UPPER_SNAKE = 2;\nfunction PascalComponent() {}\nfunction helperName() {}\nconst obj = { snake_key: 1 };"
+      }
+    ],
+    "invalid": [
+      {
+        "path": "src/model.js",
+        "content": "class bad_class {}",
+        "note": "class names are PascalCase"
+      },
+      {
+        "path": "src/util.js",
+        "content": "function snake_func() {}",
+        "note": "binding names reject snake_case"
+      },
+      {
+        "path": "src/util.js",
+        "content": "const snake_case_var = 1;",
+        "note": "variable names reject snake_case; UPPER_SNAKE constants stay allowed"
+      },
+      {
+        "path": "src/view.jsx",
+        "content": "class Widget { snake_method() {} }",
+        "note": "method names reject snake_case; jsx files are in scope"
+      }
+    ]
+  },
+  "message": "{path}: identifier case violates the JavaScript declaration convention (PascalCase class names, no snake_case bindings)",
+  "required": true,
+  "limitations": [
+    "This rule enforces only the registered case shapes. It does not judge whether a name preserves meaning; external contracts and repository-specific exceptions require explicit review.",
+    "JavaScript-family files are covered here; TypeScript is covered by the separate TypeScript rule.",
+    "Rust follows different case conventions (snake_case is canonical) and is not covered by this rule."
+  ]
+}

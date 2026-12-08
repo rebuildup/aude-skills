@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "title": "Reject nonstandard synonym tokens",
+  "summary": "Deny registered nonstandard variants of canonical naming tokens. Only variants that unambiguously share the meaning of the canonical token are registered; words with different meanings are never added.",
+  "rationale": "The same concept must be identifiable by the same token across repositories. This dictionary complements the abbreviation rule, which covers the registered long-form/short-form pairs; this rule covers remaining variant forms of those canonical tokens.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".mise/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.token",
+      "granularity": "file-local",
+      "config": {
+        "map": {
+          "configurations": "config",
+          "repositories": "repo",
+          "initializations": "init",
+          "environments": "env",
+          "identifiers": "id",
+          "specifications": "spec",
+          "synchronizations": "sync"
+        },
+        "match": "any-segment"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "**/*.md",
+      "reason": "Prose documents may use natural-language variants when quoting or explaining concepts.",
+      "contract": "docs are reader-facing prose; identifiers inside code spans remain governed by code rules"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/config.ts",
+      "src/repo/list.ts",
+      "src/env/detect.ts"
+    ],
+    "invalid": [
+      { "path": "src/configurations.ts", "note": "configurations -> config" },
+      { "path": "src/repositories/index.ts", "note": "repositories -> repo" },
+      { "path": "src/environments/prod.ts", "note": "environments -> env" }
+    ]
+  },
+  "message": "{path}: use the canonical token instead of the registered nonstandard variant",
+  "required": true
+}

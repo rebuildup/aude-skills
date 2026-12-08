@@ -28,7 +28,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 ## リポジトリ自身の検証
 
 - `bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は解析範囲・実行検査・違反混入の回帰を確認する。
-- `bun catalog/validate.mts`、`bun checks/quality/check-skill-lock.mts`、`bun checks/quality/check-context-budget.mts` はcatalogの整合、配布物のhash、context量を検査する。
+- `bun catalog/validate.mts`、`bun checks/gates/skill-lock.mts`、`bun checks/gates/context-budget.mts` はcatalogの整合、配布物のhash、context量を検査する。
 - `bash scripts/worktree/lifecycle.test.sh`、`bash scripts/skill-install/verify.test.sh` は実際のworktree lifecycleとinstallerの入力を検査する。残りの実装testは [package.json](package.json) と所有するcodeの隣に置く。
 - 判断能力・release authorityは実際のtask、GitHubの正本、実成果物で検証する。定型回答や自己申告recordの採点を代替にしない。
 
@@ -55,7 +55,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - mechanical / localized taskへ不要なmulti-agent fan-outを強制していないか
 - judgment-heavy reviewへbuilderのprivate reasoningやnumeric self-ratingをquality evidenceとして持ち込んでいないか
 - root / always-loaded agent contextの肥大化を測らずprogressive disclosureを名目化していないか
-- `bun checks/quality/check-context-budget.mts` がchecked-in baselineに対してroot/always-loaded contextと各conditional Skillの回帰を検出できるか
+- `bun checks/gates/context-budget.mts` がchecked-in baselineに対してroot/always-loaded contextと各conditional Skillの回帰を検出できるか
 - unit / smoke / integration / contract / E2Eの責務が混同されていないか
 - change riskからrequired verification levelを決めるmodelが維持されているか
 - quality gateを固定bundleへ戻していないか
