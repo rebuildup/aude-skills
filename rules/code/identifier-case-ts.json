@@ -197,6 +197,9 @@
                     "any": [
                       {
                         "kind": "assignment_pattern"
+                      },
+                      {
+                        "kind": "object_assignment_pattern"
                       }
                     ],
                     "stopBy": "neighbor",
@@ -393,6 +396,9 @@
                     "any": [
                       {
                         "kind": "assignment_pattern"
+                      },
+                      {
+                        "kind": "object_assignment_pattern"
                       }
                     ],
                     "stopBy": "neighbor",
@@ -533,7 +539,6 @@
   "required": true,
   "limitations": [
     "This rule enforces only the registered case shapes. It does not judge whether a name preserves meaning; external contracts and repository-specific exceptions require explicit review.",
-    "Object destructuring defaults (`{snake_x = 1}`) use `object_assignment_pattern`, which exposes no binding field and is not covered; array destructuring defaults and parameter defaults are covered via `assignment_pattern`/`pattern`.",
     "Re-export specifiers (`export {x as snake_name}`) are not covered.",
     "TypeScript-family files are covered here; JavaScript is covered by the separate JavaScript rule.",
     "Rust follows different case conventions (snake_case is canonical) and is not covered by this rule."
