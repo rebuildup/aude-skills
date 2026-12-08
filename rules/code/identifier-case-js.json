@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "title": "Enforce identifier case conventions in JavaScript declarations",
-  "summary": "Reject lowercase class names and snake_case binding names (functions, methods, variables, parameters, destructured bindings, and imports) in JavaScript, JSX, MJS, and CJS.",
-  "rationale": "Case is the observable part of the naming contract that AST matching can enforce without judgment: class names are PascalCase and value-level bindings — declarations, parameters, destructured names, and import aliases — are camelCase or UPPER_SNAKE. PascalCase function and const names stay allowed because component conventions legitimately use them; only the unambiguous snake_case shape is rejected for bindings.",
+  "summary": "Reject lowercase class names and snake_case binding names across all binding positions (declarations, parameters, destructuring, catch, default values, and imports) in JavaScript, JSX, MJS, and CJS.",
+  "rationale": "Case is the observable part of the naming contract that AST matching can enforce without judgment: class names are PascalCase and value-level bindings are camelCase or UPPER_SNAKE. Field-scoped `inside` rules restrict matches to binding positions so references are not flagged. PascalCase function and const names stay allowed because component conventions legitimately use them; only the unambiguous snake_case shape is rejected for bindings.",
   "scope": {
     "include": [
       "**/*.{js,jsx,mjs,cjs}"
@@ -42,57 +42,165 @@
             "rule": {
               "any": [
                 {
-                  "kind": "identifier"
-                },
-                {
-                  "kind": "property_identifier"
-                },
-                {
-                  "kind": "shorthand_property_identifier_pattern"
-                }
-              ],
-              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
-              "inside": {
-                "any": [
-                  {
-                    "kind": "function_declaration"
-                  },
-                  {
-                    "kind": "function_expression"
-                  },
-                  {
-                    "kind": "variable_declarator"
-                  },
-                  {
-                    "kind": "method_definition"
-                  },
-                  {
-                    "kind": "formal_parameters"
-                  },
-                  {
-                    "kind": "catch_clause"
-                  },
-                  {
-                    "kind": "object_pattern"
-                  },
-                  {
-                    "kind": "array_pattern"
-                  },
-                  {
-                    "kind": "rest_pattern"
-                  },
-                  {
-                    "kind": "import_clause"
-                  },
-                  {
-                    "kind": "import_specifier"
-                  },
-                  {
-                    "kind": "namespace_import"
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "function_declaration"
+                      },
+                      {
+                        "kind": "generator_function_declaration"
+                      },
+                      {
+                        "kind": "function_expression"
+                      },
+                      {
+                        "kind": "generator_function"
+                      },
+                      {
+                        "kind": "variable_declarator"
+                      },
+                      {
+                        "kind": "method_definition"
+                      }
+                    ],
+                    "stopBy": "neighbor",
+                    "field": "name"
                   }
-                ],
-                "stopBy": "neighbor"
-              }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [],
+                    "stopBy": "neighbor",
+                    "field": "pattern"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "catch_clause"
+                      }
+                    ],
+                    "stopBy": "neighbor",
+                    "field": "parameter"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "assignment_pattern"
+                      }
+                    ],
+                    "stopBy": "neighbor",
+                    "field": "left"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "object_pattern"
+                      },
+                      {
+                        "kind": "array_pattern"
+                      },
+                      {
+                        "kind": "rest_pattern"
+                      },
+                      {
+                        "kind": "import_clause"
+                      },
+                      {
+                        "kind": "namespace_import"
+                      }
+                    ],
+                    "stopBy": "neighbor"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "any": [
+                      {
+                        "kind": "formal_parameters"
+                      }
+                    ],
+                    "stopBy": "neighbor"
+                  }
+                }
+              ]
             }
           },
           {
@@ -102,12 +210,40 @@
               "kind": "identifier",
               "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
               "inside": {
-                "any": [
-                  {
-                    "kind": "pair_pattern"
-                  }
-                ],
+                "kind": "pair_pattern",
                 "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-import-alias-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "import_specifier",
+                "field": "alias",
+                "stopBy": "neighbor"
+              }
+            }
+          },
+          {
+            "id": "javascript-snake-case-import-shorthand-name",
+            "language": "JavaScript",
+            "rule": {
+              "kind": "identifier",
+              "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+              "inside": {
+                "kind": "import_specifier",
+                "field": "name",
+                "stopBy": "neighbor"
+              },
+              "not": {
+                "precedes": {
+                  "kind": "identifier",
+                  "stopBy": "end"
+                }
               }
             }
           }
