@@ -23,7 +23,7 @@
 | 階層全体 | `rules/structure/single-child-directory.json`、`rules/structure/abstract-classification.json`、`rules/naming/sibling-alias-collision.json` | 「似た名前の兄弟が増える」傾向の抑止は入口数では測れず、§1 の調査に依存 |
 | ファイル・ディレクトリ | `rules/naming/*`、`rules/placement/required-locations.json` | `page.tsx`/`route.ts`/`mod.rs` 等の framework 規定名は変更しない前提で、これらを誤検知しない scope 設計に留まる |
 | 関数・メソッド | `rules/code/identifier-case-{ts,js}.json`、`rules/code/registered-abbreviations-{ts,js,rust}.json` | receiver が意味を補う場合の重複語削り（§4）は未対応。`process`/`handle` の曖昧さは登録語彙でしか判定できない |
-| 型・定数・変数 | `rules/code/identifier-case-ts.json`（PascalCase 宣言名）、`rules/code/identifier-case-js.json`（class 名）、`rules/code/registered-abbreviations-rust.json` | Rust の case 規約は rustc の `non_camel_case_types`/`non_snake_case`/`non_upper_case_globals` が担うが `lint-baseline` の `clippy::all` には含まれず deny されない。**要検討**: clippy 引数へ rustc lint を追加するかは別途判断 |
+| 型・定数・変数 | `rules/code/identifier-case-ts.json`（PascalCase 宣言名）、`rules/code/identifier-case-js.json`（class 名）、`rules/code/registered-abbreviations-rust.json` | Rust の case 規約は `lint-baseline` の clippy lints に含まれる rustc lint（`non_camel_case_types`/`non_snake_case`/`non_upper_case_globals`）が deny する |
 | action・schema・serialization key | 各規約の `exceptions`/`scope.exclude` | 外部契約名の**検出**（rename が必要な変更の識別）は規約では扱わず、契約保護の例外機構のみ |
 
 ## §4 反例で判断を補正する
@@ -42,8 +42,6 @@ rename の参照整合・外部契約維持・verification は各 repository の
 
 `rules/code/identifier-case-{ts,js}.json` の `limitations` に記録済みのもの:
 
-- object destructuring default（`{snake_x = 1}`）— `object_assignment_pattern` が binding field を公開しない
 - re-export specifier（`export {x as snake_name}`）
-- Rust の identifier case — §3 の表の通り rustc/clippy 側の論点
 
-これらは ast-grep の表現力または言語規約の違いに起因し、一律禁止への置き換えは行わない。
+re-export specifier の未対応は ast-grep の表現力に起因する。一律禁止への置き換えは行わない。
