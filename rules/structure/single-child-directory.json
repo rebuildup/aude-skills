@@ -327,9 +327,24 @@
       "contract": "agent plugin package layout"
     },
     {
-      "path": "plugins/**",
-      "reason": "Agent plugin package internals (.claude-plugin, hooks, skills, bin) follow the plugin specification's fixed nesting.",
+      "path": "plugins/*/.claude-plugin/",
+      "reason": "The .claude-plugin directory inside an agent plugin package is the manifest location mandated by that host's plugin contract.",
       "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/hooks/",
+      "reason": "The hooks directory inside an agent plugin package holds the plugin specification's hook manifests.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/skills/",
+      "reason": "The skills directory inside an agent plugin package groups the packaged Agent Skills.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/skills/*/",
+      "reason": "Each packaged Agent Skill inside a plugin follows the Agent Skills package layout and may hold only SKILL.md.",
+      "contract": "Agent Skills package layout"
     },
     {
       "path": "fixtures/",
