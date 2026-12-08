@@ -315,6 +315,36 @@
       "path": ".guard/**",
       "reason": "Nested directories under .guard are owned by the guard configuration contract.",
       "contract": "guard repository configuration contract"
+    },
+    {
+      "path": ".claude-plugin/",
+      "reason": "The .claude-plugin directory is the Claude Code marketplace manifest location mandated by that host's plugin contract.",
+      "contract": "Claude plugin marketplace layout"
+    },
+    {
+      "path": "plugins/",
+      "reason": "plugins/ groups agent plugin packages; a single-plugin repository legitimately holds one entry.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/**",
+      "reason": "Agent plugin package internals (.claude-plugin, hooks, skills, bin) follow the plugin specification's fixed nesting.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "fixtures/",
+      "reason": "fixtures/ groups test fixture corpora; a single corpus kind legitimately holds one entry.",
+      "contract": "test fixture corpus layout"
+    },
+    {
+      "path": "fixtures/**",
+      "reason": "Fixture trees mirror external package layouts (e.g. Agent Skills directories holding only SKILL.md) and are test inputs, not repository structure.",
+      "contract": "test fixture data contract"
+    },
+    {
+      "path": "npm/*/bin/",
+      "reason": "npm package bin directories hold executable entries; a single-binary package legitimately contains one file, and bin targets are contractually confined under bin/.",
+      "contract": "npm package bin layout"
     }
   ],
   "examples": {

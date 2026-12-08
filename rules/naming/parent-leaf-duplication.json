@@ -139,6 +139,16 @@
       "path": "docs/requirements/**",
       "reason": "Requirements documents are preserved verbatim design inputs; filenames are fixed by the organization template contract.",
       "contract": "organization requirements document template"
+    },
+    {
+      "path": "plugins/*/.claude-plugin/*",
+      "reason": "Claude plugin manifest filenames (plugin.json) are fixed by the agent plugin specification.",
+      "contract": "agent plugin manifest contract"
+    },
+    {
+      "path": "plugins/*/hooks/*",
+      "reason": "Plugin hook registration filenames (hooks.json, codex-hooks.json) are fixed by the agent plugin specification.",
+      "contract": "agent plugin hook contract"
     }
   ],
   "examples": {

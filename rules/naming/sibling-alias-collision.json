@@ -36,7 +36,18 @@
       }
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "path": "plugins/*/.mcp.json",
+      "reason": ".mcp.json is the Claude Code plugin MCP manifest name required by that host's plugin contract; it intentionally coexists with the agent-plugins.org mcp.json.",
+      "contract": "Claude plugin MCP manifest contract"
+    },
+    {
+      "path": "plugins/*/mcp.json",
+      "reason": "mcp.json is the agent-plugins.org MCP manifest name required by that specification; it intentionally coexists with the Claude .mcp.json.",
+      "contract": "agent-plugins.org MCP manifest contract"
+    }
+  ],
   "examples": {
     "valid": [
       "src/config.ts",
