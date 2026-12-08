@@ -132,7 +132,7 @@ test("missing shell tools are execution errors, not invalid configuration", asyn
   project({ "run.sh": "#!/bin/bash\necho valid\n" }, (root) => {
     const result = spawnSync(
       process.execPath,
-      [resolve("checks/quality/check.mts"), root],
+      [resolve("checks/structure/check.mts"), root],
       { encoding: "utf8", env: { ...process.env, PATH: "" } },
     );
     assert.equal(result.status, 2, result.stdout + result.stderr);

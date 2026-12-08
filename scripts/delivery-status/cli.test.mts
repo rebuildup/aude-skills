@@ -13,7 +13,7 @@ import {
   renderText,
   writeSnapshotFile,
   type Report,
-} from './delivery-status.mts';
+} from './index.mts';
 import { buildSnapshot, computeSnapshotDelta } from './snapshot.mts';
 
 test('missing or option-looking --repo / --snapshot-out / --prev-snapshot values are argument errors', () => {

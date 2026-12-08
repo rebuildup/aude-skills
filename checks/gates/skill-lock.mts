@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'n
 import { join, resolve, sep } from 'node:path';
 
 // Defaults to the aude-skills checkout; downstream projects can point the same
-// check at their own root, e.g. VENDORED_SKILLS_ROOT=/path/to/project bun check-skill-lock.mts
+// check at their own root, e.g. VENDORED_SKILLS_ROOT=/path/to/project bun skill-lock.mts
 const root = resolve(process.env.VENDORED_SKILLS_ROOT ?? resolve(import.meta.dirname, '../..'));
 
 function isRecord(value: unknown): value is Record<string, unknown> {
