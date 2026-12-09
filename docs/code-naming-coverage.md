@@ -28,7 +28,7 @@
 
 ## §4 反例で判断を補正する
 
-`background.toGridStyle` / `backgroundToGridStyle` / `createUser` の使い分けは参照形態と意味の判断を要し、機械判定できる構文境界に落とせていない。**未対応**。identifier-case 系規約はこの節の意図に従い、PascalCase component 名・`UPPER_SNAKE` 定数・pair key の外部プロパティ名を許容する設計になっている。
+`background.toGridStyle` / `backgroundToGridStyle` / `createUser` の使い分けは参照形態と意味の判断を要し、機械判定できる構文境界に落とせていない。**未対応**。identifier-case 系規約はこの節の意図に従い、PascalCase component 名・`UPPER_SNAKE` 定数・pair key の外部プロパティ名を許容する設計になっている。object literal の method 短縮形（`fd_write() {}`）は pair key と同じく外部契約が所有しうるプロパティ名として扱い、class 内の method のみを snake_case 検査の対象にする。外部契約を持たない object method もこの例外に含まれる点は既知の隙間であり、契約名であることの確認は review が担う。
 
 ## §5 既存構造と名前を更新するとき
 

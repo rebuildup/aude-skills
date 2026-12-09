@@ -28,7 +28,7 @@
 
 ### Optional activity coordination
 
-Operator/project-local opt-in がある場合だけ [optional activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) を利用できる。設計client・Supervisor・Worker・観測clientは既存のHTTP capabilityを使い、実際のlifecycle boundaryで共有する。GitHub-only正本・既存権限・fencingを維持し、外部storeを必須dependencyにしない。未設定時は通常運用を変更しない。
+Operator/project-local opt-in がある場合だけ [optional activity sharing](../../skills/parallel-orchestration/references/activity-sharing.md) を利用できる。設計client・Supervisor・Worker・観測clientは既存のHTTP capabilityを使い、実際のlifecycle boundaryで共有する。GitHub-only正本・既存権限・fencingを維持し、外部storeを必須dependencyにしない。未設定時は通常運用を変更しない。
 
 ### Delivery defaults
 

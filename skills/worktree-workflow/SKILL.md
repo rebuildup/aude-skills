@@ -90,7 +90,7 @@ branchが不要になった後のcleanup:
 wt remove <branch>
 ```
 
-削除前にPR / release landing state、未commit変更、必要artifactを確認する。
+削除前にPR / release landing state、未commit変更、必要artifactを確認する。[safe reclamation](references/resource-reclamation.md) の preservation checks（ignored/untracked assets、stashes、LFS objects、local-only commits）を完了し、確立できない場合は削除しない。
 
 ## Project configuration
 
@@ -286,6 +286,8 @@ wt switch release-x-y-z
 -> wt remove <issue-number>
 ```
 
+`wt remove` の前に [safe reclamation](references/resource-reclamation.md) の preservation checks を完了する。ignored/untracked assets、stashes、LFS objects、local-only commits を保存するか明示的な破棄可能性を確立できない場合は削除しない。
+
 `wt merge`のlocal integration convenienceは、aude-skillsのticket PR lifecycle / release PR / protected main / explicit release authorization boundaryを置き換えない。
 
 ## Fallback and recovery
@@ -323,5 +325,3 @@ Worktrunkから外れる場合は、少なくとも次を確認する。
 - Worktrunk固有hookがproject stackと不整合になる
 - host worktreeを使わないruntime modelへ移行する
 - comparative evalでWorktrunk-specific instructionの追加価値が消える
-
-Cleanup and prunable entries: [safe reclamation](references/resource-reclamation.md).

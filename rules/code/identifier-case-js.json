@@ -70,9 +70,6 @@
                       },
                       {
                         "kind": "variable_declarator"
-                      },
-                      {
-                        "kind": "method_definition"
                       }
                     ],
                     "stopBy": "neighbor",
@@ -93,9 +90,9 @@
                   ],
                   "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
                   "inside": {
-                    "any": [],
+                    "kind": "arrow_function",
                     "stopBy": "neighbor",
-                    "field": "pattern"
+                    "field": "parameter"
                   }
                 },
                 {
@@ -200,6 +197,53 @@
                         "kind": "formal_parameters"
                       }
                     ],
+                    "stopBy": "neighbor"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "kind": "method_definition",
+                    "inside": {
+                      "kind": "class_body",
+                      "stopBy": "neighbor"
+                    },
+                    "stopBy": "neighbor",
+                    "field": "name"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "kind": "for_in_statement",
+                    "field": "left",
+                    "has": {
+                      "field": "kind",
+                      "regex": "^(const|let|var)$",
+                      "stopBy": "neighbor"
+                    },
                     "stopBy": "neighbor"
                   }
                 }
