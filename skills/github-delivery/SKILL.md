@@ -104,7 +104,7 @@ canonical format:
 
 release train開始時に`main`からbranchを切る。緊急patchもrelease PRを経由。候補はscope・価値・滞留・リスク・release-only実測コストで判定しPR数だけで決めない。手順は [adaptive-release-batching.md](./references/adaptive-release-batching.md)・[scope-authority-reconciliation.md](./references/scope-authority-reconciliation.md) に従う。
 
-active な `release-*` branch が存在しない場合（前 release の main 統合・publication 完了後）、次の durable ticket が integration base を必要とした時点で delivery agent / Coordinator は `main` から次期 version の `release-x-y-z` を自律作成してよい。version は蓄積済み scope の semver 意図で選び、branch 名は後から変更しない前提で保守的に選ぶ。release train の開始は ticket landing のための operational act であり、release PR → `main` の merge authorization とは別物である。train 開始を user 判断へ escalation するのは、version 意図が複数解釈に分かれる場合または user が release cadence を明示管理している project に限る。
+active な `release-*` が無い場合、次の durable ticket が integration base を必要とした時点で delivery agent / Coordinator は `main` から `release-x-y-z` を自律作成してよい。version は蓄積 scope の semver 意図で選ぶ。train 開始は operational act であり release merge authorization とは別物。version 意図が分かれる場合のみ escalate する。
 
 ### Delivery forecast / capacity
 
