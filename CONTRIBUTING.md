@@ -31,6 +31,8 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 現行のSkill・参考文書・方針・初期化導線から別のSkillや文書を明示的に参照する場合は、標準Markdownリンクを使う。単なる名前を参照経路にしない。独立配布されるSkill間・配布外の文書へは正本のHTTPSリンク、同梱ファイルやrepository内専用の参照には相対リンクを使う。実行コマンド、frontmatter、識別子、例示コードは変更しない。詳細と受入条件は [標準文書参照](docs/specs/standard-document-references.md) を参照。
 
+外部repositoryのSkillへのリンクは、作成時点の公開済みrevisionをpinする。pinは参照先の最新版を追跡するものではなく、読者が当時の正本を確認するためのsnapshotである。採用側projectで実際に有効なのは各projectの `skills-lock.json` が pin する版であり、リンク先と採用版が異なっても矛盾ではない。採用baselineが更新された時点で、陳腐化したpinは新しい公開revisionへ更新する。歴史的記録（ADR等）内のpinは当時の証拠として変更しない。
+
 ## 全体品質
 
 要求変更・設計再構成は [`system-quality`](./skills/system-quality/SKILL.md) を適用する。要求充足、既知欠陥排除、候補間改善、最適性の証拠を分離する。Skillと参照、実行コード、検査・配布・受理経路まで同一変更で整合させる。`bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は実成果物に対する回帰を確認する。
@@ -334,7 +336,7 @@ documented commandsは可能な限りfresh sandbox/CIで検証します。
 - [`skills/quality-gate/SKILL.md`](./skills/quality-gate/SKILL.md)
 - [`skills/engineering-decisions/SKILL.md`](./skills/engineering-decisions/SKILL.md)
 - [`skills/design-refinement/SKILL.md`](./skills/design-refinement/SKILL.md)
-- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)（rebuildup/writing-skillsから導入。`.claude/skills/` の複製は直接編集せず、`bunx skills update` で更新する）
+- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md)（rebuildup/writing-skillsから導入。`.claude/skills/` の複製は直接編集せず、`bunx skills update` で更新する）
 - [`skills/interaction-discipline/SKILL.md`](./skills/interaction-discipline/SKILL.md)
 - [`skills/security-audit/SKILL.md`](./skills/security-audit/SKILL.md)
 - [`skills/secrets-management/SKILL.md`](./skills/secrets-management/SKILL.md)
@@ -509,7 +511,7 @@ current official sourceを確認すべき対象:
 - security source/priority policyが一貫
 - security auditのcoverage-led discovery / structured verdict / fresh verifier / remediation handoffが一貫
 - onboarding docs generation/verification policyが一貫
-- persistent reader-facing proseがpre-writeで [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) へroutingされ、conversation / execution scaffoldingやrecovery stateを通常本文へserializeしない
+- persistent reader-facing proseがpre-writeで [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) へroutingされ、conversation / execution scaffoldingやrecovery stateを通常本文へserializeしない
 - session loss / parent loss / sandbox lossからdurable recovery pathが存在する
 - execution fencing / side-effect retry policyが一貫
 

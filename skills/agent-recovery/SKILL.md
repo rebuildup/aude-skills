@@ -96,7 +96,7 @@ updated_at
 
 checkpointはmachine-specific absolute pathやsecretへ依存させない。
 
-README / ADR /通常のIssue・PR本文等のreader-facing proseをrecovery journalとして使用しない。Issue / PRをcheckpoint carrierにする場合も、通常本文へ作業履歴を混在させず、recovery用途として明示されたstructured record / handoff surfaceへ分離する。reader-facing prose側は [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) に従う。
+README / ADR /通常のIssue・PR本文等のreader-facing proseをrecovery journalとして使用しない。Issue / PRをcheckpoint carrierにする場合も、通常本文へ作業履歴を混在させず、recovery用途として明示されたstructured record / handoff surfaceへ分離する。reader-facing prose側は [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) に従う。
 
 ## 4. Soft checkpoint / hard checkpoint
 

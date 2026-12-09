@@ -12,7 +12,7 @@ ChatGPT等の上流assistantが作る「着手指示」「再開指示」「監�
 
 ## Before spawn
 
-複数agentへ委譲する前に、継続して守るべきscope・constraints・acceptance criteria・重要な決定をGitHub Issue / Spec / ADR等の適切な正本へ選別して反映する（[`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)）。派生Issueには元の要求の出典refと必要なrevisionを引き継ぎ、上流の重要な制約を追跡できるようにする。会話全体や長文promptをそのまま永続化しない。
+複数agentへ委譲する前に、継続して守るべきscope・constraints・acceptance criteria・重要な決定をGitHub Issue / Spec / ADR等の適切な正本へ選別して反映する（[`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md)）。派生Issueには元の要求の出典refと必要なrevisionを引き継ぎ、上流の重要な制約を追跡できるようにする。会話全体や長文promptをそのまま永続化しない。
 
 ## During spawn and unavailable sources
 
