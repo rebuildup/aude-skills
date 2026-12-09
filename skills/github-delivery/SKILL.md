@@ -116,7 +116,7 @@ active な `release-*` が無い場合、次の durable ticket が integration b
 - material unknown時は `complete/conditional/unavailable` を維持し日付を捏造しない
 - sprint実績を次回calibrationへ戻す
 
-Opt-in時のIssue/PR投影は [activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) に従う。
+Opt-in時のIssue/PR投影は [`parallel-orchestration`](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/SKILL.md) の activity sharing に従う。candidate checkout では `skills/parallel-orchestration/references/activity-sharing.md`、subset installation では https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md を使う。
 
 ## Issue
 
