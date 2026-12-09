@@ -177,7 +177,7 @@ npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*'
 - [`ADR-0027`](./docs/adr/ADR-0027.md) — autonomous ticket landing、Issue close、branch cleanup、guarded release merge boundary。
 - [`ADR-0028`](./docs/adr/ADR-0028.md) — 初期化promptをroutingに縮約し、英語版を廃止。
 - [`ADR-0029`](./docs/adr/ADR-0029.md) — 能力の一覧と候補記録による、再現可能なSkill選定。
-- [`ADR-0030`](./docs/adr/ADR-0030.md) — [writing-discipline](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)をwriting-skillsへ一本化し、導入した複製をhashで検査する。
+- [`ADR-0030`](./docs/adr/ADR-0030.md) — [writing-discipline](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md)をwriting-skillsへ一本化し、導入した複製をhashで検査する。
 - [`ADR-0031`](./docs/adr/ADR-0031.md) — worktree lifecycleのfrontend非依存性（旧frontend採用部分は撤廃）。
 - [`ADR-0013`](./docs/adr/ADR-0013.md) — WSL/Linux の worktree 運用を Worktrunk へ集約する default layer 採用。
 - [`ADR-0014`](./docs/adr/ADR-0014.md) — historical planning decision（現行の正本規定で失効）。
@@ -198,7 +198,7 @@ npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*'
 
 ## Agent Skills
 
-通常 task では必要な Skill だけを読み込みます。ただし、README / documentation / ADR / Issue / Pull Request / commit message / code comment / review comment / release note等のpersistent reader-facing proseを作成・更新する場合、[`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) はpre-writeの必須routingとして扱います。
+通常 task では必要な Skill だけを読み込みます。ただし、README / documentation / ADR / Issue / Pull Request / commit message / code comment / review comment / release note等のpersistent reader-facing proseを作成・更新する場合、[`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) はpre-writeの必須routingとして扱います。
 
 - [`parallel-orchestration`](./skills/parallel-orchestration/SKILL.md) — Worker / Supervisor role、attempt-class routing、subagent 分解・snapshot/result・stack-ready dependency 統合
 - [`sandbox-runtime`](./skills/sandbox-runtime/SKILL.md) — isolated runtime と cross-platform portability
@@ -218,7 +218,7 @@ npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*'
 - [`code-naming`](./skills/code-naming/SKILL.md) — シンボル・ファイル・ディレクトリの命名を参照箇所、意味の区別、冗長性、規約、互換性から判断
 - [`policy-evaluation`](./skills/policy-evaluation/SKILL.md) — execution profile / cold review / deterministic vs latent eval / context-budget model / policy regression guard
 - [`design-refinement`](./skills/design-refinement/SKILL.md) — 実装前 evidence-first design / unknown 分解 / scope-risk 調整 / trade-off documentation
-- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) — reader-oriented writing。正本は [rebuildup/writing-skills](https://github.com/rebuildup/writing-skills) で、このrepositoryは `.claude/skills/` にlock付きで導入している
+- [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) — reader-oriented writing。正本は [rebuildup/writing-skills](https://github.com/rebuildup/writing-skills) で、このrepositoryは `.claude/skills/` にlock付きで導入している
 - [`interaction-discipline`](./skills/interaction-discipline/SKILL.md) — agent ownership / blocker presentation / one-question escalation / tangent defer / persistent prose routing
 - [`worktree-workflow`](./skills/worktree-workflow/SKILL.md) — Worktrunk を WSL/Linux の標準 worktree 操作 layer として使う契約 / branch base / port allocation / Rust-Cargo build cache lifecycle
 - [`idea-discovery`](./skills/idea-discovery/SKILL.md) — 既存の延長ではない発想を求められた時に、候補の順位づけではなく一つの考えを使って生まれる問いと成果で進め、後付けの正当化と区別する（仮説段階）
