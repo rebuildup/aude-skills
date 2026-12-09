@@ -1,5 +1,5 @@
 // Pure classification for the delivery-status report (no I/O).
-// The CLI in delivery-status.mts gathers raw GitHub facts and passes them here.
+// The CLI in index.mts gathers raw GitHub facts and passes them here.
 // Unknown inputs never become green: they map to UNKNOWN / *-UNKNOWN flags.
 
 export const FLAGS = [

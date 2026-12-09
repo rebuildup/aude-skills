@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "title": "Reject directories that contain a single child entry",
+  "summary": "Reject a directory whose only child is one entry, because the level adds no structure and should be collapsed (src/parser/token.ts becomes src/token.ts). Deletions that reduce a directory to a single child are violations too, since the whole index tree is evaluated.",
+  "rationale": "A hierarchy level that groups exactly one entry carries no classification value; removing it keeps paths shorter without losing meaning.",
+  "scope": {
+    "include": ["**"],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".mise",
+      ".mise/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "tree.child-count",
+      "granularity": "directory-local",
+      "config": {
+        "child_count": 1,
+        "count_files": true,
+        "count_directories": true
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "packages/*/",
+      "reason": "A workspace package root is a package.json exports boundary; a minimal package legitimately holds a single entry (src/ or an entry file).",
+      "contract": "package.json exports / workspace package layout"
+    },
+    {
+      "path": "apps/*/",
+      "reason": "An app workspace root is a deployable boundary; a minimal app legitimately holds a single entry directory.",
+      "contract": "workspace app layout convention"
+    },
+    {
+      "path": "crates/*/",
+      "reason": "A Cargo workspace member root is a crate boundary; a minimal crate legitimately holds only src/.",
+      "contract": "Cargo workspace layout convention"
+    },
+    {
+      "path": "**/src/",
+      "reason": "src/ is the source root mandated by Cargo (main.rs/lib.rs) and package conventions (index.ts); a minimal package legitimately holds a single entry file.",
+      "contract": "Cargo target layout / package entry conventions"
+    },
+    {
+      "path": "skills/*/",
+      "reason": "An Agent Skills package root may validly contain only SKILL.md.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "skills/*/references/",
+      "reason": "An Agent Skills references directory may validly hold a single supporting document.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "skills/*/scripts/",
+      "reason": "An Agent Skills scripts directory may validly hold a single helper.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "skills/*/assets/",
+      "reason": "An Agent Skills assets directory may validly hold a single template or static file.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": ".agents/",
+      "reason": "The .agents directory holds vendored agent skills materialized by the skills CLI.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".agents/**",
+      "reason": "Vendored skill package internals under .agents are owned by upstream skill packages, not by this repository.",
+      "contract": "vendored Agent Skills package layout"
+    },
+    {
+      "path": ".devin/",
+      "reason": "The .devin directory holds agent tooling managed content.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".devin/**",
+      "reason": "Nested directories under .devin are managed by agent tooling, including vendored skill links.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".claude/",
+      "reason": "The .claude directory layout is managed by agent tooling.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".claude/**",
+      "reason": "Nested directories under .claude are managed by agent tooling, including vendored skill links.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".config/",
+      "reason": "The .config directory holds tool-managed configuration files.",
+      "contract": "tool configuration directory contract"
+    },
+    {
+      "path": ".github/",
+      "reason": "The .github directory layout is mandated by GitHub (workflows and friends).",
+      "contract": "GitHub repository layout contract"
+    },
+    {
+      "path": ".github/workflows/",
+      "reason": "GitHub mandates the workflows directory for Actions; a single workflow file is a valid state.",
+      "contract": "GitHub Actions repository layout"
+    },
+    {
+      "path": "constitution/",
+      "reason": "The constitution directory holds the single mandated CONSTITUTION.md.",
+      "contract": "organization constitution convention"
+    },
+    {
+      "path": "organization/",
+      "reason": "The organization directory may temporarily hold only the profiles subtree.",
+      "contract": "organization structure convention"
+    },
+    {
+      "path": "organization/profiles/",
+      "reason": "The profiles directory holds organization operating profiles; a single active profile is a valid state.",
+      "contract": "organization structure convention"
+    },
+    {
+      "path": "docs/evidence/**",
+      "reason": "Evidence archive directories group per-issue verification records and may hold a single entry.",
+      "contract": "evidence archive layout convention"
+    },
+    {
+      "path": "schema/",
+      "reason": "The schema directory holds JSON Schema contract artifacts; a single artifact is a valid state.",
+      "contract": "JSON Schema artifact contract"
+    },
+    {
+      "path": "rules/**",
+      "reason": "Rule catalog namespace directories may contain a single rule file while the catalog is small.",
+      "contract": "guard rule catalog contract"
+    },
+    {
+      "path": "evals/**",
+      "reason": "Evaluation fixture trees mirror external repository states and are test data, not this repository's structure.",
+      "contract": "evaluation fixture data contract"
+    },
+    {
+      "path": "home/**",
+      "reason": "The home/ tree mirrors the user HOME directory verbatim; single-child directories reflect the real machine layout.",
+      "contract": "dotfiles home mirror contract"
+    },
+    {
+      "path": "script/agent/*/",
+      "reason": "OpenCode plugin directories contain a single server.ts entry by the configured-plugin contract; configured local plugin paths must be directories.",
+      "contract": "OpenCode plugin directory contract"
+    },
+    {
+      "path": "scripts/fixtures/**",
+      "reason": "Fixture trees mirror scenario layout where single-child levels are part of the data contract.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "quality/fixtures/**",
+      "reason": "Fixture trees mirror scenario layout where single-child levels are part of the data contract.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "test/fixtures/**",
+      "reason": "Fixture trees mirror scenario layout where single-child levels are part of the data contract.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "external/**",
+      "reason": "Vendored upstream trees keep producer-assigned layout.",
+      "contract": "vendored upstream project contract"
+    },
+    {
+      "path": "skills/**",
+      "reason": "Vendored skill packages keep upstream-assigned layout.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": "public/**",
+      "reason": "Served asset trees mirror URL structure where single-child levels are part of the URL contract.",
+      "contract": "static asset URL contract"
+    },
+    {
+      "path": "release-assets/**",
+      "reason": "Release snapshots reproduce the upstream published directory shape verbatim; intermediate single-child levels are part of the mirror contract.",
+      "contract": "release asset snapshot contract"
+    },
+    {
+      "path": "docs/verification/**",
+      "reason": "Verification evidence trees mirror report structure; single-child levels are produced by the capture tooling layout.",
+      "contract": "verification evidence generation contract"
+    },
+    {
+      "path": ".cloudflare/",
+      "reason": "Tool-managed Wrangler types output directory.",
+      "contract": "Cloudflare tooling managed directory"
+    },
+    {
+      "path": ".codex/",
+      "reason": "Agent tooling directory owned by Codex configuration.",
+      "contract": "agent tooling managed directory"
+    },
+    {
+      "path": ".vscode/",
+      "reason": "Editor tooling directory owned by VS Code configuration.",
+      "contract": "editor tooling managed directory"
+    },
+    {
+      "path": "crates/",
+      "reason": "crates/ is the Cargo workspace member directory; a single-member workspace legitimately keeps the conventional layout before sibling crates land.",
+      "contract": "Cargo workspace layout convention"
+    },
+    {
+      "path": "crates/*/tests/",
+      "reason": "Cargo integration test directories are a mandated target location; a single test file is a valid state.",
+      "contract": "Cargo target layout"
+    },
+    {
+      "path": "crates/*/examples/",
+      "reason": "Cargo example target directories are a mandated target location; a single example is a valid state.",
+      "contract": "Cargo target layout"
+    },
+    {
+      "path": "crates/*/tests/fixtures/",
+      "reason": "Test fixture bundles mirror external artifacts and may validly hold a single snapshot.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "crates/*/resources/",
+      "reason": "Crate runtime resource directories hold packaged data files owned by the crate contract.",
+      "contract": "crate runtime resource contract"
+    },
+    {
+      "path": "eval/corpus/*/src/",
+      "reason": "Eval corpus entries are Cargo fixture crates; src/main.rs is the Cargo binary layout the corpus mirrors.",
+      "contract": "eval corpus fixture crate layout"
+    },
+    {
+      "path": "scripts/tty-evidence/**",
+      "reason": "TTY evidence fixtures reproduce captured workspace trees verbatim, including placeholder dirs; collapsing them would falsify the evidence.",
+      "contract": "verification evidence fixture contract"
+    },
+    {
+      "path": "quality/",
+      "reason": "The quality directory holds the single quality-gate profile.yaml by project convention.",
+      "contract": "quality gate profile contract"
+    },
+    {
+      "path": ".cloudflare/**",
+      "reason": "Tool-managed Wrangler types output; nested dirs are generated layout.",
+      "contract": "Cloudflare tooling managed directory"
+    },
+    {
+      "path": "src/vendor/**",
+      "reason": "Vendored upstream trees keep producer-assigned layout.",
+      "contract": "vendored upstream project contract"
+    },
+    {
+      "path": "src/keyboard/sources/**",
+      "reason": "Keyboard source data mirrors upstream tool repository layouts verbatim.",
+      "contract": "upstream source data mirror contract"
+    },
+    {
+      "path": "spikes/",
+      "reason": "spikes/ is a series directory for disposable proof-of-concept harnesses; a single spike is a valid intermediate state while the series grows.",
+      "contract": "spike harness series layout convention"
+    },
+    {
+      "path": "bin/",
+      "reason": "bin/ is the npm package binary directory mandated by the package.json bin contract; a single executable entry is a valid state.",
+      "contract": "npm bin field contract"
+    },
+    {
+      "path": "portfolio-assets/",
+      "reason": "portfolio-assets/ is generated by portfolio tooling on snapshot branches; its single repository-named child is tool-owned layout.",
+      "contract": "portfolio tooling generated directory contract"
+    },
+    {
+      "path": "portfolio-assets/**",
+      "reason": "Generated portfolio snapshot content is owned by the portfolio tooling, not by this repository's structure rules.",
+      "contract": "portfolio tooling generated content contract"
+    },
+    {
+      "path": "src/app/**",
+      "reason": "Next.js App Router route segments are framework-mandated directories (app/<segment>/page.tsx); single-child states are inherent to the routing contract.",
+      "contract": "Next.js app router layout"
+    },
+    {
+      "path": "app/**",
+      "reason": "Next.js App Router route segments at repository root are framework-mandated directories; single-child states are inherent to the routing contract.",
+      "contract": "Next.js app router layout"
+    },
+    {
+      "path": "tests/",
+      "reason": "Test suite root directories legitimately hold a single suite subtree (e2e/, unit/) while the suite grows.",
+      "contract": "test suite directory contract"
+    },
+    {
+      "path": "tests/**",
+      "reason": "Test suite subtrees group spec files by runner convention; single-child states are valid during suite growth.",
+      "contract": "test suite directory contract"
+    },
+    {
+      "path": "src/styles/",
+      "reason": "src/styles/ is the design-system module directory (Panda recipes/tokens/patterns); a single module is a valid state while the system grows.",
+      "contract": "design system styles directory convention"
+    },
+    {
+      "path": ".guard/",
+      "reason": "The .guard directory is guard's own repository configuration namespace (baseline.json, commands.json); its contents are tool-contract files whose layout is owned by the guard contract, not project structure.",
+      "contract": "guard repository configuration contract"
+    },
+    {
+      "path": ".guard/**",
+      "reason": "Nested directories under .guard are owned by the guard configuration contract.",
+      "contract": "guard repository configuration contract"
+    },
+    {
+      "path": ".claude-plugin/",
+      "reason": "The .claude-plugin directory is the Claude Code marketplace manifest location mandated by that host's plugin contract.",
+      "contract": "Claude plugin marketplace layout"
+    },
+    {
+      "path": "plugins/",
+      "reason": "plugins/ groups agent plugin packages; a single-plugin repository legitimately holds one entry.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/",
+      "reason": "A plugin package root is a boundary; Claude Code permits a manifest-free plugin whose single child is a component directory (skills/, agents/, commands/).",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/agents/",
+      "reason": "The agents directory inside an agent plugin package is discovered by Claude Code; a single agent file is a valid state.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/commands/",
+      "reason": "The commands directory inside an agent plugin package is discovered by Claude Code; a single command file is a valid state.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/.claude-plugin/",
+      "reason": "The .claude-plugin directory inside an agent plugin package is the manifest location mandated by that host's plugin contract.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/hooks/",
+      "reason": "The hooks directory inside an agent plugin package holds the plugin specification's hook manifests.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/skills/",
+      "reason": "The skills directory inside an agent plugin package groups the packaged Agent Skills.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/skills/*/",
+      "reason": "Each packaged Agent Skill inside a plugin follows the Agent Skills package layout and may hold only SKILL.md.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "plugins/*/skills/*/references/",
+      "reason": "A packaged Skill's references directory may validly hold a single supporting document, as for top-level Skills.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "plugins/*/skills/*/scripts/",
+      "reason": "A packaged Skill's scripts directory may validly hold a single helper, as for top-level Skills.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "plugins/*/skills/*/assets/",
+      "reason": "A packaged Skill's assets directory may validly hold a single template or static file, as for top-level Skills.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "fixtures/",
+      "reason": "fixtures/ groups test fixture corpora; a single corpus kind legitimately holds one entry.",
+      "contract": "test fixture corpus layout"
+    },
+    {
+      "path": "fixtures/**",
+      "reason": "Fixture trees mirror external package layouts (e.g. Agent Skills directories holding only SKILL.md) and are test inputs, not repository structure.",
+      "contract": "test fixture data contract"
+    },
+    {
+      "path": "npm/*/bin/",
+      "reason": "npm package bin directories hold executable entries; a single-binary package legitimately contains one file, and bin targets are contractually confined under bin/.",
+      "contract": "npm package bin layout"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/parser/token.ts",
+      "src/git/status.ts",
+      "src/workspace/state.ts"
+    ],
+    "invalid": [
+      {
+        "path": "src/parser/",
+        "note": "contains only token.ts; collapse to src/token.ts"
+      },
+      {
+        "path": "src/feature/",
+        "note": "contains only index.ts after siblings were deleted; collapse or restore structure"
+      }
+    ]
+  },
+  "message": "{path}: directory has a single child entry; collapse the redundant level",
+  "required": true
+}

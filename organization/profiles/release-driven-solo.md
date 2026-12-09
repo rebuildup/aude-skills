@@ -22,9 +22,13 @@
 
 ### Release planning
 
-- Linear Projects / Initiatives: release goal / target date / health / portfolio view
-- GitHub IssueをLinear Issueへ全面mirrorしない
+- GitHub Milestones / release-tracking Issues / committed release records: release goal / target date / health / portfolio view
+- [GitHub-only source of truth](../../docs/specs/github-only-source-of-truth.md)に従い、外部control plane・mirror・二重正本を要求しない
 - implementation/dependency factsはGitHub側のownershipを維持する
+
+### Optional activity coordination
+
+Operator/project-local opt-in がある場合だけ [optional activity sharing](../../skills/parallel-orchestration/references/activity-sharing.md) を利用できる。設計client・Supervisor・Worker・観測clientは既存のHTTP capabilityを使い、実際のlifecycle boundaryで共有する。GitHub-only正本・既存権限・fencingを維持し、外部storeを必須dependencyにしない。未設定時は通常運用を変更しない。
 
 ### Delivery defaults
 
@@ -65,8 +69,7 @@
 - mise unavailable/incompatible時は同等のversion/reproducibility guaranteeを持つ明示的fallbackを使用する
 - WSL/Linux worktree frontend: Worktrunk
 - Worktrunk unavailable/incompatible時: native Git worktree fallback
-- worktreeのsetup / teardown / port決定はrepository-controlledな入口に置き、Worktrunk・Orca・plain gitのどのfrontendからも同じ入口を呼ぶ
-- Orcaは任意のUI / agent terminal frontendとして併用できる。Orcaのworkspace・orchestration stateはSoTにせず、Orcaなしでも同じ状態を作れることを保つ（[`orca-frontend`](../../skills/orca-frontend/SKILL.md)）
+- worktreeのsetup / teardown / port決定はrepository-controlledな入口に置き、Worktrunk・plain gitのどのfrontendからも同じ入口を呼ぶ
 - Rust/Cargo projectではconcurrent worktree間で`target-dir` / `build.build-dir`を共有せず、Cargo registry/git cacheと必要に応じたbounded `sccache`を共有候補とする
 - short-lived agent worktreeのincremental compilationはreuse期間とdisk footprintを見て`CARGO_INCREMENTAL=0`を選べる。long-lived interactive checkoutへ機械的に伝播させない
 - Rust `target/`はdirect sharingしない。Worktrunk ignored-file copyは`--require-include` + repository-controlled `.worktreeinclude` allowlistを必須とし、承認済みnon-secret cache pathだけを対象にする。reflink対応filesystemでのみCoW seedを許容し、full-copy hostでは除外する。cleanupはselective `cargo clean`とworktree lifecycleを優先する
@@ -178,7 +181,7 @@ explicit user/project decisionとして固定されたrelease scope/version/publ
 次の場合はprofile全体または一部を見直します。
 
 - agent/runtimeが同等以上のisolation/recovery/review semanticsをより単純に提供する
-- GitHub/Linear/Worktrunk/miseの役割を別systemが置換する
+- Worktrunk/miseの役割を別systemが置換する（GitHub正本の変更は明示的な方針改定を要する）
 - release branch modelがcontinuous delivery等に対して逆効果になる
 - weekly cadenceがproject objectiveへ合わない
 - eval/実績から特定procedureの追加価値が消えた

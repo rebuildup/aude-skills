@@ -60,7 +60,7 @@ project規模に合わせて最小限に構成する。
 
 巨大な1 documentへ全て詰め込まない。入口から必要なdetailへprogressive disclosureできるようにする。
 
-documentationは作業contextの保存先ではなくreader-facing artifactとして扱う。新規作成・更新時は [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) に従い、Select -> Compose -> Rereadで独立した文章へ整える。
+documentationは作業contextの保存先ではなくreader-facing artifactとして扱う。新規作成・更新時は [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) に従い、Select -> Compose -> Rereadで独立した文章へ整える。
 
 ## 3. README minimum
 

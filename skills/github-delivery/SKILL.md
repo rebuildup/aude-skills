@@ -21,7 +21,7 @@ Layer: **Operating Model + Practice**
 - active sprint/release integration state: `release-x-y-z`
 - durable implementation work state: GitHub Issues
 - dependency state: GitHub Issue dependency metadata
-- release planning / health / portfolio state: Linear Projects / Initiatives
+- release planning / health / portfolio state: GitHub Milestones / release-tracking Issues / committed records
 - ticket review/integration: Pull Requests
 - transient execution state: Supervisor
 
@@ -104,6 +104,8 @@ canonical format:
 
 release train開始時に`main`からbranchを切る。緊急patchもrelease PRを経由。候補はscope・価値・滞留・リスク・release-only実測コストで判定しPR数だけで決めない。手順は [adaptive-release-batching.md](./references/adaptive-release-batching.md)・[scope-authority-reconciliation.md](./references/scope-authority-reconciliation.md) に従う。
 
+active な `release-*` が無い場合、次の durable ticket が integration base を必要とした時点で delivery agent / Coordinator は `main` から `release-x-y-z` を自律作成してよい。version は蓄積 scope の semver 意図で選ぶ。train 開始は operational act であり release merge authorization とは別物。version 意図が分かれる場合のみ escalate する。
+
 ### Delivery forecast / capacity
 
 1週間はplanning cadenceであり、完了時期のestimateではない。release/milestoneの完了時期・capacity・carry-over・agent数変更効果の判断には [`agent-delivery-estimation`](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-delivery-estimation/SKILL.md) Skillを使う。
@@ -113,6 +115,8 @@ release train開始時に`main`からbranchを切る。緊急patchもrelease PR�
 - active releaseの観測snapshot/deltaには `scripts/delivery-status/`（`--snapshot-out`/`--prev-snapshot`）を使う
 - material unknown時は `complete/conditional/unavailable` を維持し日付を捏造しない
 - sprint実績を次回calibrationへ戻す
+
+Opt-in時のIssue/PR投影は [`parallel-orchestration`](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/SKILL.md) の activity sharing に従う。candidate checkout（repository root 基準）では `skills/parallel-orchestration/references/activity-sharing.md`、subset installation では [activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) を使う。
 
 ## Issue
 
@@ -137,18 +141,9 @@ Issueのtitle/bodyは日本語を標準とする。
 
 Issue dependency graphはcanonical dependency SoTであり、Git branch topologyだけでdependencyを表現しない。
 
-## Linear planning control plane
+## GitHub-only planning
 
-release planning / health / portfolio はLinearへ統一する。GitHub Projectsは標準運用では作成・要求・同期しない。
-
-- GitHub Issues: implementation scope / acceptance criteria / dependency の durable SoT
-- GitHub PR: review / integration / validation evidence
-- Linear Project / Initiative: release goal / target date / health / portfolio
-- Linear Issue: cross-repository blockerやexternal dependencyなどrelease-level coordinationに限定
-
-GitHub IssueをLinear Issueへ全面mirrorしない。詳細は [`linear-release-control`](https://github.com/rebuildup/aude-skills/blob/main/skills/linear-release-control/SKILL.md) Skillに従う。
-
-Dependency execution上は必要に応じて `blocked` / `stack-ready` / `integrated` を区別するが、GitHub ProjectsのStatus fieldを前提にしない。
+release planning / health / portfolioもGitHubを唯一の正本とする。GitHub Milestonesにscopeとtarget date、release-tracking Issueまたはcommitted release recordにgoal・health・blocker・decisionを記録し、PRとimmutable evidenceへlinkする。外部control planeやmirrorを要求しない。詳細は[GitHub-only source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)に従う。
 
 ## Sprint / release cycle
 
@@ -165,7 +160,7 @@ Dependency execution上は必要に応じて `blocked` / `stack-ready` / `integr
 11. ticket-class PRをdependency順にmerge commitで自律landingし、target release trunkへの到達を確認する。
 12. target release trunkへlandしたticketのlinked Issueを明示的にcloseし、dependent PRをreconcileしたうえでsafeならlanded ticket branchを削除する。
 13. repository stateをsweepし、PRなしticket branch / Ready未landing ticket PR / land済みopen Issue / merged後残存ticket branchを修復する。
-14. 週次またはproject-local triggerでrelease review（hold/candidate/blocked）。candidateならscope/SHAをfreeze、候補外landingを保留し、current SHAでrelease gateを実行する。候補変更時は再検証し、Linearをreconcileする。
+14. 週次またはproject-local triggerでrelease review（hold/candidate/blocked）。candidateならscope/SHAをfreeze、候補外landingを保留し、current SHAでrelease gateを実行する。候補変更時は再検証し、GitHubのrelease decision recordをreconcileする。
 15. explicit release-merge authorizationがなければrelease merge前で停止する。authorizationがある場合だけrelease PRを `merge` methodで `main` へmergeし、merge commit / resulting `main` SHAを確認する。
 16. project-local release contractに従い、version tag / GitHub Release / package / deploy / store artifact等のpublication処理を実行する。release PR mergeだけでrelease completeとしない。
 17. publication artifactをprovider/APIから再取得し、expected version・expected release SHA・draft/prerelease state・artifact availabilityを検証する。publicationが欠落・stale・別SHAならrelease blockerとして閉じるまで継続する。
@@ -263,7 +258,7 @@ ownership、scope、stack position、review requirementが変わった場合はm
 
 存在しないlabelを勝手に作る、関係のないreviewerを形式的に指定する、PR author自身を自己reviewerとして埋める、という運用はしない。meaningful reviewer不在をPR bodyへ自動記録せず、それがreview/merge semanticsの理解に必要な場合だけ説明する。
 
-PR title/body/review discussionには [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) を適用し、Select -> Compose -> Rereadを経てreader-oriented proseへ整える。
+PR title/body/review discussionには [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) を適用し、Select -> Compose -> Rereadを経てreader-oriented proseへ整える。
 
 Issue/PR title/body/review discussionは日本語を標準とする。
 
@@ -362,7 +357,7 @@ native stacked PRもticket-classとして自律landingできる。stackはbottom
 
 native stack landingを使えずordinary nested PRへfallbackする場合、例えば `124 -> 123` の通常mergeはintermediate integrationにすぎない。#124のchangesがtarget `release-x-y-z` へ到達するまでIssue #124をclose/Doneにしない。
 
-contiguous stack groupまたはstack全体を一括landingする場合、含まれるすべてのticketが個別にacceptance criteria / review / current-SHA validationを満たしていることを確認する。landing後に各GitHub Issueを明示的にreconcileする。Linearはticketを全面mirrorしないため、release-level stateだけを必要に応じてreconcileする。
+contiguous stack groupまたはstack全体を一括landingする場合、含まれるすべてのticketが個別にacceptance criteria / review / current-SHA validationを満たしていることを確認する。landing後に各GitHub Issueを明示的にreconcileする。release-level stateもGitHub上で必要に応じてreconcileする。
 
 `main`へのmergeをIssue単位のDone条件にはしない。Issue Done boundaryはtarget release trunkである。
 
@@ -382,16 +377,7 @@ Issue closeやbranch cleanupを「後で行う任意housekeeping」にしない�
 
 ### Repository lifecycle reconciliation
 
-recovery、onboarding、task completion時にremote branch / open+merged PR / Issue stateを突き合わせ、最低限次を修復する。
-
-- meaningful unlanded changesを持つnon-release durable branchにPRがない -> intended Issue/base/stackをrepository evidenceから復元してPRを作成
-- Draftだがreadiness gate済み -> Readyへ遷移
-- Ready ticket PRにreal blockerがない -> autonomous landing
-- target release trunkへland済みだがIssue open -> explicit close
-- landed/merged ticket branchが残存 -> dependency確認後delete
-- release PRがbulk/autonomous landing候補へ混入 -> 除外
-
-intended baseを安全に復元できない等、本当に解けない場合だけblockerとして残す。
+recovery、onboarding、task completion時のremote branch / PR / Issue sweep手順は [lifecycle-reconciliation.md](./references/lifecycle-reconciliation.md) に従う。
 
 ## Release integration
 
@@ -423,7 +409,7 @@ release gate成功はrelease PRをready-to-mergeにするquality evidenceであ�
 
 release PRがmergeされた時点で `main` がそのversionのreleased source stateになる。
 
-release PR merge後もtag / deploy / package / store等のproject-defined actual availabilityを確認し、final Linear Project Update / `Released` checkpointを反映してからLinear ProjectをCompletedへ進める。
+release PR merge後もtag / deploy / package / store等のproject-defined actual availabilityを確認し、GitHub上に `Released` checkpointと配布証跡を記録してからrelease-tracking Issue / Milestoneをcloseする。
 
 ## Version / tag-triggered release consistency
 

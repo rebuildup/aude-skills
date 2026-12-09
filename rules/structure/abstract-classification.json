@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "title": "Reject arbitrary abstract classification directories",
+  "summary": "Deny registered abstract classification tokens (common, misc, helpers, utils, internal, external, integration, e2e and similar) when used as arbitrary directory or file names without an approved use or a real boundary. Meaningful proper names are required instead; the rule does not judge similarity of responsibilities by string comparison alone.",
+  "rationale": "Abstract buckets collect unrelated responsibilities and hide structure. A directory earns a generic name only through an explicit approved use or an actual package/module/route/public boundary.",
+  "scope": {
+    "include": [
+      "**"
+    ],
+    "exclude": [
+      ".git/**",
+      "target/**",
+      "node_modules/**",
+      ".tmp/**",
+      ".reference/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".mise/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "builtin",
+      "checker": "path.token",
+      "granularity": "file-local",
+      "config": {
+        "map": {
+          "common": "abstract classification",
+          "misc": "abstract classification",
+          "helpers": "abstract classification",
+          "utils": "abstract classification",
+          "internal": "abstract classification",
+          "external": "abstract classification",
+          "integration": "abstract classification",
+          "e2e": "abstract classification"
+        },
+        "match": "any-segment"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "tests/e2e/**",
+      "reason": "End-to-end test suites are an approved, real boundary in this convention.",
+      "contract": "test suite layout convention"
+    },
+    {
+      "path": "**/internal/**",
+      "reason": "Package-internal source directories may be mandated by the package manager or framework.",
+      "contract": "package manager / framework layout contract"
+    },
+    {
+      "path": "external/**",
+      "reason": "Vendored upstream trees contain producer-assigned directory names that cannot be renamed.",
+      "contract": "vendored upstream project contract"
+    },
+    {
+      "path": "skills/**",
+      "reason": "Vendored skill packages contain upstream-assigned directory names that cannot be renamed.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": "scripts/fixtures/**",
+      "reason": "Fixture scenario directories carry data-owned names referenced by fixture-loading code.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "quality/fixtures/**",
+      "reason": "Fixture scenario directories carry data-owned names referenced by gate scripts.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "test/fixtures/**",
+      "reason": "Fixture scenario directories carry data-owned names referenced by test code.",
+      "contract": "fixture scenario data contract"
+    },
+    {
+      "path": "docs/verification/**",
+      "reason": "Verification evidence trees contain tooling-generated directory names.",
+      "contract": "verification evidence generation contract"
+    },
+    {
+      "path": "src/vendor/**",
+      "reason": "Vendored upstream source keeps producer-assigned paths (e.g. common/, utils.test.ts); renaming would break the vendor sync contract.",
+      "contract": "vendored upstream source contract"
+    },
+    {
+      "path": "**/external-api/**",
+      "reason": "external-api is a named obligation owning the external API surface, not an abstract classification bucket.",
+      "contract": "named obligation directory contract"
+    },
+    {
+      "path": ".agents/skills/**",
+      "reason": "Vendored Agent Skills package content; names are owned upstream and pinned by skills-lock.json.",
+      "contract": "vendored Agent Skills package contract"
+    },
+    {
+      "path": ".claude/skills/**",
+      "reason": "Vendored Agent Skills package content mirrored for Claude Code; names are owned upstream and pinned by skills-lock.json.",
+      "contract": "vendored Agent Skills package contract"
+    }
+  ],
+  "examples": {
+    "valid": [
+      "src/git/status.ts",
+      "src/workspace/state.ts",
+      "tests/e2e/hook.spec.ts"
+    ],
+    "invalid": [
+      {
+        "path": "src/utils/string.ts",
+        "note": "utils is an abstract bucket; name the responsibility"
+      },
+      {
+        "path": "src/helpers/format.ts",
+        "note": "helpers is an abstract bucket"
+      },
+      {
+        "path": "src/common/types.ts",
+        "note": "common is an abstract bucket"
+      },
+      {
+        "path": "src/misc/log.ts",
+        "note": "misc is an abstract bucket"
+      },
+      {
+        "path": "src/internal/client.ts",
+        "note": "internal is an abstract bucket unless a real boundary exists"
+      }
+    ]
+  },
+  "message": "{path}: abstract classification name without an approved use or real boundary; use a name that states the responsibility",
+  "required": true,
+  "limitations": [
+    "Whether a generic name marks a real package/module/route/public boundary is decided by the exceptions of the adopting repository, not by this rule; the rule only rejects the arbitrary use of registered tokens."
+  ]
+}

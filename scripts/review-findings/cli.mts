@@ -98,7 +98,7 @@ function summarizeLedger(ledger: FindingLedger): Record<string, unknown> {
     "objective-finding": 0,
     "scope-change-requires-owner-approval": 0,
   };
-  const byRepository: Record<string, number> = {};
+  const byRepo: Record<string, number> = {};
 
   for (const f of ledger.findings) {
     byPostingState[f.postingState] = (byPostingState[f.postingState] ?? 0) + 1;
@@ -106,7 +106,7 @@ function summarizeLedger(ledger: FindingLedger): Record<string, unknown> {
       (byVerificationStatus[f.verificationStatus] ?? 0) + 1;
     byRecurrenceClass[f.recurrenceClass] = (byRecurrenceClass[f.recurrenceClass] ?? 0) + 1;
     byActionClass[f.actionClass] = (byActionClass[f.actionClass] ?? 0) + 1;
-    byRepository[f.repository] = (byRepository[f.repository] ?? 0) + 1;
+    byRepo[f.repository] = (byRepo[f.repository] ?? 0) + 1;
   }
 
   return {
@@ -115,7 +115,7 @@ function summarizeLedger(ledger: FindingLedger): Record<string, unknown> {
     byVerificationStatus,
     byRecurrenceClass,
     byActionClass,
-    byRepository,
+    byRepo,
   };
 }
 

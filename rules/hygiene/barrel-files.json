@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "title": "Reject barrel files that only re-export without adding value",
+  "summary": "Reject index/barrel modules that consist solely of transparent re-exports, contain unreferenced re-exports, unused exports, or circular re-export chains. Package entry points, framework-mandated entries, and approved public API boundaries are exempt through exceptions.",
+  "rationale": "A barrel that only forwards names adds an import hop without adding a boundary; unused or circular re-exports hide the real dependency structure.",
+  "scope": {
+    "include": [
+      "**/index.ts",
+      "**/index.tsx",
+      "**/index.js",
+      "**/index.mjs"
+    ],
+    "exclude": [
+      "node_modules/**",
+      "target/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".mise/**"
+    ]
+  },
+  "checks": [
+    {
+      "engine": "external",
+      "adapter": "knip",
+      "granularity": "project-global",
+      "requires": [
+        "package.json",
+        "deno.json",
+        "deno.jsonc"
+      ],
+      "config": {
+        "issue_types": [
+          "exports",
+          "types",
+          "cycles",
+          "files"
+        ]
+      }
+    },
+    {
+      "engine": "external",
+      "adapter": "ast-grep",
+      "granularity": "file-local",
+      "config": {
+        "rules": [
+          {
+            "id": "transparent-reexport-only",
+            "language": "TypeScript",
+            "rule": {
+              "kind": "program",
+              "regex": "^(\\s*export\\s+(?:\\*\\s+as\\s+[A-Za-z_$][A-Za-z0-9_$]*|\\*|\\{[^}]*\\})\\s+from\\s+['\"][^'\"]+['\"]\\s*;?\\s*)+$"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "**/src/index.ts",
+      "reason": "src/index.ts is the conventional package entry file (root or workspace package) listed in package.json exports or mandated by frameworks; it is a real public boundary.",
+      "contract": "package.json exports / framework entry convention"
+    }
+  ],
+  "examples": {
+    "valid": [
+      {
+        "path": "src/git/index.ts",
+        "content": "export { run } from './run';\nexport const VERSION = '1';",
+        "note": "adds a real export alongside re-exports"
+      },
+      {
+        "path": "src/index.ts",
+        "note": "package entry point is an approved public boundary"
+      }
+    ],
+    "invalid": [
+      {
+        "path": "src/git/index.ts",
+        "content": "export { a } from './a';\nexport { b } from './b';",
+        "note": "transparent re-export only"
+      },
+      {
+        "path": "src/cycle/index.ts",
+        "note": "circular re-export chain detected by knip cycles"
+      }
+    ]
+  },
+  "message": "{path}: barrel file adds no boundary or contains unused/circular re-exports",
+  "required": true,
+  "limitations": [
+    "The transparent re-export check is a whole-program text pattern for TypeScript/JavaScript; comments inside the file or non-JS languages fall outside it. Rust mod.rs and Python __init__.py barrels rely on the knip checks only.",
+    "Whether an index is an approved public API boundary is decided by the adopting repository's exceptions, not by string matching."
+  ]
+}

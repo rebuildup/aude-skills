@@ -199,7 +199,7 @@ export function verifyCssMirror(input: CssMirrorInput): GateFinding[] {
   return findings;
 }
 
-function normalizeIdentifier(raw: string): string {
+function normalizeId(raw: string): string {
   const trimmed = raw.trim();
   // Remove schema qualifier (e.g. public.bookmarks -> bookmarks)
   const parts = trimmed.split(".");
@@ -218,7 +218,7 @@ function parseColumnList(rawCols: string): string[] {
         .replace(/\b(?:ASC|DESC|NULLS\s+FIRST|NULLS\s+LAST)\b/gi, "")
         .trim();
       const firstToken = cleaned.split(/\s+/)[0] ?? "";
-      return normalizeIdentifier(firstToken);
+      return normalizeId(firstToken);
     })
     .filter((c) => c.length > 0);
 }
@@ -249,7 +249,7 @@ function parseSqlIndexes(sqlDdl: string): Map<string, string[][]> {
     /CREATE\s+(?:UNIQUE\s+)?INDEX\s+(?:CONCURRENTLY\s+)?(?:IF\s+NOT\s+EXISTS\s+)?(?:["`\[]?[A-Za-z0-9_.]+["`\]]?\s+)?ON\s+(?:ONLY\s+)?(["`\[]?[A-Za-z0-9_.]+["`\]]?)\s*(?:USING\s+[A-Za-z0-9_]+\s*)?\(([^)]+)\)/gi;
   let match: RegExpExecArray | null;
   while ((match = createIndexRegex.exec(cleaned)) !== null) {
-    const table = normalizeIdentifier(match[1] ?? "");
+    const table = normalizeId(match[1] ?? "");
     const cols = parseColumnList(match[2] ?? "");
     addIndex(indexMap, table, cols);
   }
@@ -258,7 +258,7 @@ function parseSqlIndexes(sqlDdl: string): Map<string, string[][]> {
   const createTableRegex =
     /CREATE\s+(?:TEMP(?:ORARY)?\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(["`\[]?[A-Za-z0-9_.]+["`\]]?)\s*\(/gi;
   while ((match = createTableRegex.exec(cleaned)) !== null) {
-    const table = normalizeIdentifier(match[1] ?? "");
+    const table = normalizeId(match[1] ?? "");
     const startIdx = match.index + match[0].length;
     let depth = 1;
     let j = startIdx;
@@ -288,7 +288,7 @@ function parseSqlIndexes(sqlDdl: string): Map<string, string[][]> {
       if (/\b(?:PRIMARY\s+KEY|UNIQUE)\b/i.test(line)) {
         const colMatch = /^(["`\[]?[A-Za-z0-9_]+["`\]]?)\s+/.exec(line);
         if (colMatch?.[1]) {
-          addIndex(indexMap, table, [normalizeIdentifier(colMatch[1])]);
+          addIndex(indexMap, table, [normalizeId(colMatch[1])]);
         }
       }
     }
@@ -302,7 +302,7 @@ function parseDexieIndexes(
 ): Map<string, string[][]> {
   const indexMap = new Map<string, string[][]>();
   for (const [rawTable, spec] of Object.entries(dexieSchema)) {
-    const table = normalizeIdentifier(rawTable);
+    const table = normalizeId(rawTable);
     for (const rawEntry of spec.split(",")) {
       const entry = rawEntry.trim();
       if (!entry) continue;
@@ -310,11 +310,11 @@ function parseDexieIndexes(
         const cols = entry
           .slice(1, -1)
           .split("+")
-          .map((c) => normalizeIdentifier(c))
+          .map((c) => normalizeId(c))
           .filter((c) => c.length > 0);
         addIndex(indexMap, table, cols);
       } else {
-        const col = normalizeIdentifier(entry.replace(/^(?:\+\+|&|\*)/, ""));
+        const col = normalizeId(entry.replace(/^(?:\+\+|&|\*)/, ""));
         if (col) addIndex(indexMap, table, [col]);
       }
     }
@@ -383,8 +383,8 @@ export function verifySchemaIndexes(input: SchemaIndexInput): GateFinding[] {
 
   for (const claim of input.claims) {
     const claimSubject = `${input.subject}:${claim.queryName}`;
-    const table = normalizeIdentifier(claim.table);
-    const claimedCols = claim.columns.map(normalizeIdentifier).filter((c) => c.length > 0);
+    const table = normalizeId(claim.table);
+    const claimedCols = claim.columns.map(normalizeId).filter((c) => c.length > 0);
 
     if (!claim.queryName.trim() || !table || claimedCols.length === 0) {
       findings.push({
