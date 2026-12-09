@@ -254,7 +254,7 @@ ownership、scope、stack position、review requirementが変わった場合はm
 
 存在しないlabelを勝手に作る、関係のないreviewerを形式的に指定する、PR author自身を自己reviewerとして埋める、という運用はしない。meaningful reviewer不在をPR bodyへ自動記録せず、それがreview/merge semanticsの理解に必要な場合だけ説明する。
 
-PR title/body/review discussionには [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) を適用し、Select -> Compose -> Rereadを経てreader-oriented proseへ整える。
+PR title/body/review discussionには [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) を適用し、Select -> Compose -> Rereadを経てreader-oriented proseへ整える。
 
 Issue/PR title/body/review discussionは日本語を標準とする。
 
