@@ -112,6 +112,11 @@
       "path": "scripts/quality/check.mts",
       "reason": "identifier is the mdast definition-node field produced by fromMarkdown; renaming it breaks AST traversal.",
       "contract": "mdast definition node identifier field"
+    },
+    {
+      "path": "checks/structure/check.mts",
+      "reason": "identifier is the mdast definition-node field produced by fromMarkdown; renaming it breaks AST traversal.",
+      "contract": "mdast definition node identifier field"
     }
   ],
   "examples": {
