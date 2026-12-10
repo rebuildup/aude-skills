@@ -57,7 +57,7 @@ quality gateは「candidateがlanding可能な品質か」を判定する。tick
 
 ## Pull Request merge method
 
-current release-driven profileでは、GitHub PR landingは **merge commit (`merge`) のみ**（ADR-0018）。repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` へreconcileし、権限不足なら差分をblocker/limitationとして報告する。Agent / automationはmerge APIでmethodを暗黙選択せず `merge` を明示する。
+current release-driven profileでは、GitHub PR landingは **merge commit (`merge`) のみ**（ADR-0018）。設定変更が依頼に含まれる場合のみ、repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` へreconcileし、権限不足なら差分をblocker/limitationとして報告する。Agent / automationはmerge APIでmethodを暗黙選択せず `merge` を明示する。
 
 squash merge / rebase mergeは使用しない。branch-local `git rebase` はstack maintenance / conflict解消のbranch mechanicsとして許可する。stack landingがmerge commit semanticsを保証できない場合はordered merge-commit landingへfallbackする。method固定からauthorizationを導出しない。
 #### Orchestrated workflow landing boundary
@@ -116,7 +116,7 @@ active な `release-*` が無い場合、次の durable ticket が integration b
 - material unknown時は `complete/conditional/unavailable` を維持し日付を捏造しない
 - sprint実績を次回calibrationへ戻す
 
-Opt-in時のIssue/PR投影は [activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) に従う。
+Opt-in時のIssue/PR投影は [`parallel-orchestration`](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/SKILL.md) の activity sharing に従う。candidate checkout（repository root 基準）では `skills/parallel-orchestration/references/activity-sharing.md`、subset installation では [activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) を使う。
 
 ## Issue
 
@@ -375,16 +375,7 @@ Issue closeやbranch cleanupを「後で行う任意housekeeping」にしない�
 
 ### Repository lifecycle reconciliation
 
-recovery、onboarding、task completion時にremote branch / open+merged PR / Issue stateを突き合わせ、最低限次を修復する。
-
-- meaningful unlanded changesを持つnon-release durable branchにPRがない -> intended Issue/base/stackをrepository evidenceから復元してPRを作成
-- Draftだがreadiness gate済み -> Readyへ遷移
-- Ready ticket PRにreal blockerがない -> autonomous landing
-- target release trunkへland済みだがIssue open -> explicit close
-- landed/merged ticket branchが残存 -> dependency確認後delete
-- release PRがbulk/autonomous landing候補へ混入 -> 除外
-
-intended baseを安全に復元できない等、本当に解けない場合だけblockerとして残す。
+recovery、onboarding、task completion時のremote branch / PR / Issue sweep手順は [lifecycle-reconciliation.md](./references/lifecycle-reconciliation.md) に従う。
 
 ## Release integration
 
