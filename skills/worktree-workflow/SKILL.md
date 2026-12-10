@@ -204,8 +204,6 @@ cargo clean -p <package>
 
 full `cargo clean` はcache corruption、toolchain/profile regime change、active worktreeの強いdisk pressure、externalized per-worktree build directoryのretirement等、rebuild costよりreclamation benefitが大きい場合に限定する。
 
-`wt remove` の前に [safe reclamation](references/resource-reclamation.md) の全手順を完了する。session/evidence 確認・直前再確認を含め、確立できない場合は削除しない。
-
 通常のworktree-local `target/` はworktree directoryと一緒に削除されるため、`wt remove`直前にfull cleanを二重実行しない。external build directoryを採用したprojectだけは、worktree removal時にそのworktree固有directoryを安全にreclaimするhook/taskを用意する。
 
 Cargo global cache auto-GCはregistry/git等のglobal cache用であり、current Cargoのtarget build artifact lifecycleの代替として扱わない。
