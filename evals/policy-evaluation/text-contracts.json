@@ -92,6 +92,26 @@
       [
         "PROMPT.ja.md",
         "導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md) へ短いpointerを置く"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "foreground is never a debug fallback"
+      ],
+      [
+        "skills/debug-execution/SKILL.md",
+        "Mandatory real-device/native/GUI verification"
+      ],
+      [
+        "skills/debug-execution/references/macos.md",
+        "only default GUI automation method"
+      ],
+      [
+        "skills/debug-execution/references/background-backend.md",
+        "Deny every non-default GUI automation method"
+      ],
+      [
+        "PROMPT.ja.md",
+        "実機確認必須でも前面デバッグへのfallbackは禁止"
       ]
     ],
     "routes": [
@@ -173,6 +193,10 @@
       [
         "catalog/candidates.tsv",
         "(?:^|\\n)debug-execution\\trebuildup/aude-skills\\tskills/debug-execution/SKILL\\.md\\tdebug-execution\\tdefault\\tauto\\t"
+      ],
+      [
+        "catalog/candidates.tsv",
+        "(?:^|\\n)cua-driver\\ttrycua/cua\\t[^\\t]+\\tmacos-native-gui-driver\\tdefault\\tauto\\t"
       ]
     ],
     "files": [
@@ -183,7 +207,9 @@
       "skills/debug-execution/references/macos.md",
       "skills/debug-execution/references/windows.md",
       "skills/debug-execution/references/linux.md",
-      "docs/evidence/239/gui-sources.md"
+      "docs/evidence/239/gui-sources.md",
+      "skills/debug-execution/references/background-backend.md",
+      "skills/debug-execution/references/hard-timeout.md"
     ]
   },
   "mise-toolchain-contract": {
