@@ -76,7 +76,7 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 | secret value（Infisical） | [`secrets-management`](./skills/secrets-management/SKILL.md) |
 | 中断からの復旧、checkpoint、fencing、外部side effect | [`agent-recovery`](./skills/agent-recovery/SKILL.md) |
 | fresh contributorが会話履歴なしで始められるdocs、必須配置契約、`.tmp/` dotenv | [`onboarding`](./skills/onboarding/SKILL.md) |
-| README / ADR / Issue / PR / commit等、残る文章を書く時 | [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md)（rebuildup/writing-skills） |
+| README / ADR / Issue / PR / commit等、残る文章を書く時 | [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md)（rebuildup/writing-skills） |
 | userとのやりとり、質問の絞り方、blockerの見せ方 | [`interaction-discipline`](./skills/interaction-discipline/SKILL.md) |
 | policy自体の評価、context budget | [`policy-evaluation`](./skills/policy-evaluation/SKILL.md) |
 | 既存の延長ではない発想を求められた時 | [`idea-discovery`](./skills/idea-discovery/SKILL.md) |
@@ -86,7 +86,7 @@ mise・Cloudflare CLI（`cf`）・secret providerなどのtool defaultはprofile
 
 ### 導入するSkillを選ぶ
 
-上の表はaude-skillsの運用判断と、[`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) など別repositoryが所有するSkillへの入口です。debugging、TDD、platform固有の知識、日本語の文章、visual designなどの候補は能力ごとに評価します。
+上の表はaude-skillsの運用判断と、[`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) など別repositoryが所有するSkillへの入口です。debugging、TDD、platform固有の知識、日本語の文章、visual designなどの候補は能力ごとに評価します。
 
 導入するSkillは [`skill-selection`](./skills/skill-selection/SKILL.md) の手順で選んでください。手順の要点は次のとおりです。
 
@@ -110,10 +110,10 @@ root contractに書くもの:
 - 作業開始の約束: Issue番号だけのbranch → 最初のmeaningful commit → push → すぐPR、という流れ。詳細は [`github-delivery`](./skills/github-delivery/SKILL.md) へのpointerにする
 - aude-skillsの版確認・更新は [`skill-selection`](./skills/skill-selection/SKILL.md) へroutingする。
 - userへ判断を返す条件は [`engineering-decisions`](./skills/engineering-decisions/SKILL.md) にある、というpointer
-- 文章を残す前には [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) を使う、というpointer
+- 文章を残す前には [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) を使う、というpointer
 - 2D視覚成果物・UIを新規設計または大きく再構成するprojectでは、導入済みで実fileが存在する [`design-discipline`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/design-discipline/SKILL.md) を配置・実装の前に読む短い条件付きpointerを置く（`design-skills` 公開tagへpinして `--copy` 導入し、未導入ならdangling pointerを置かない。既存の細部修正・確定済みCSS修正や文章のみのtaskには発火させない）
 - コードの初回実装・追加・変更では、既存の責務・階層を先に調べ、[`code-naming`](./skills/code-naming/SKILL.md) と [`system-quality`](./skills/system-quality/SKILL.md) に従い影響範囲を同じ変更で整合する、というpointer
-- GUIを伴い得るデバッグ・動作確認では、root contract に次の禁止境界と導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md) への短いpointerを必ず置く。**実機確認・native GUI・release gate が必須でも前面デバッグへのfallbackは禁止。既定以外のGUI automation経路・実入力には現interactionで個別の明示承認が必要。認定済み既定経路が使えなければBLOCKED/NOT_RUNとし、独立作業を続行する。** 起動前にhard timeout保証が必要。macOS native GUI project では導入済み公式 `cua-driver` Skill へも条件付きpointerを置き、Cua Driver のみを既定GUI automation経路とする。既存root contractとproject scripts/委譲先にも同じ境界を反映し、未導入・未認定を前面操作で補わない。
+- GUIを伴い得るデバッグ・動作確認では、導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md) へ短いpointerを置く。実行経路を選ぶ場面だけ発火させる。root contract に **実機確認必須でも前面デバッグへのfallbackは禁止。既定外GUI手段・実入力は現interactionの個別明示承認が必要。認定済み既定経路がなければBLOCKED/NOT_RUN** と明記する。macOS native GUIでは導入済み公式 `cua-driver` を唯一の既定GUI経路として指す。起動前のhard timeout保証を必須とし、必要な検証は省略・PASS扱いしない。既存project・委譲先にも適用する。
 - 復旧の入口: 会話履歴ではなくIssue / PR / branch / checkpointから再開する。詳細は [`agent-recovery`](./skills/agent-recovery/SKILL.md)
 - top-level agent委譲を行うprojectでは、`templates/agent-routing/` のroute契約と起動CLIをproject-localにmaterializeする。runtime / provider を同じroot contractへ直接hardcodeせず、task roleと設定ファイルへのpointerだけを記す。無断provider fallbackやnative subagent置換を禁止する境界も指す
 - worktreeを使うprojectでは、作成・削除時の処理の入口（`mise run worktree:setup` / `worktree:teardown`）。aude-skillsの `scripts/worktree/`、`.config/wt.toml` を写して調整する（[`worktree-workflow`](./skills/worktree-workflow/SKILL.md)）

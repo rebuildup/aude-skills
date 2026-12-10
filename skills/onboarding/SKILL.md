@@ -64,7 +64,7 @@ unit/integration/e2e/external/smokeは検証条件であり所有責務ではな
 
 初期化/再導入で既存tree・import・CI・配布を同じ変更で整合する。native必須位置や外部契約以外の例外はADRにexact path、根拠、適用範囲、解除条件を明示しownerの承認を得る。未承認の逸脱不可。導出可能な配置一覧を新設しない。`AGENTS.md` には本契約へのpointerと承認済み差分のみを置く。既存検査/CIで機械判定可能な違反と参照切断を拒否し、責務・必要性は差分reviewで確認する。検査をmaterializeせず採用完了にしない。
 
-文書はreader-facing artifactとして [writing-discipline](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) に従う。
+documentationは作業contextの保存先ではなくreader-facing artifactとして扱う。新規作成・更新時は [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) に従い、Select -> Compose -> Rereadで独立した文章へ整える。
 
 ## 3. README minimum
 
