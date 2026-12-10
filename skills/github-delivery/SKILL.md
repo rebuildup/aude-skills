@@ -57,7 +57,7 @@ quality gateは「candidateがlanding可能な品質か」を判定する。tick
 
 ## Pull Request merge method
 
-current release-driven profileでは、GitHub PR landingは **merge commit (`merge`) のみ**（ADR-0018）。repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true` へreconcileし、権限不足なら差分をblocker/limitationとして報告する。Agent / automationはmerge APIでmethodを暗黙選択せず `merge` を明示する。
+current release-driven profileでは、GitHub PR landingは **merge commit (`merge`) のみ**（ADR-0018）。設定変更が依頼に含まれる場合のみ、repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true` へreconcileし、権限不足なら差分をblocker/limitationとして報告する。Agent / automationはmerge APIでmethodを暗黙選択せず `merge` を明示する。
 
 squash merge / rebase mergeは使用しない。branch-local `git rebase` はstack maintenance / conflict解消のbranch mechanicsとして許可する。stack landingがmerge commit semanticsを保証できない場合はordered merge-commit landingへfallbackする。method固定からauthorizationを導出しない。
 #### Orchestrated workflow landing boundary
@@ -90,7 +90,7 @@ GitHubの標準branch protection/rulesetではPR head branch patternを直接制
 
 readiness reportでは `ruleset enforced` と `merge-executor policy enforced` を区別する。外部guardがない場合、GitHub UIで任意headからのPR mergeを完全に禁止できるとは報告しない。Agentがmerge APIを呼ぶ直前には必ずbase/headを再取得してpreflightする。
 
-初期化・再setup時の実設定の取得、必須Approve解除、自動削除、権限内修復とread-backは [repository settings](references/repository-settings.md) に従う。release承認境界は維持する。
+初期化・再setup時の実設定、必須Approve解除、自動削除、権限内修復とread-backは [repository settings](references/repository-settings.md) に従う。調査のみはread-only。release承認境界を維持する。
 
 ## Weekly planning / adaptive release batching
 
@@ -104,6 +104,8 @@ canonical format:
 
 release train開始時に`main`からbranchを切る。緊急patchもrelease PRを経由。候補はscope・価値・滞留・リスク・release-only実測コストで判定しPR数だけで決めない。手順は [adaptive-release-batching.md](./references/adaptive-release-batching.md)・[scope-authority-reconciliation.md](./references/scope-authority-reconciliation.md) に従う。
 
+active な `release-*` が無い場合、次の durable ticket が integration base を必要とした時点で delivery agent / Coordinator は `main` から `release-x-y-z` を自律作成してよい。version は蓄積 scope の semver 意図で選ぶ。train 開始は operational act であり release merge authorization とは別物。version 意図が分かれる場合のみ escalate する。
+
 ### Delivery forecast / capacity
 
 1週間はplanning cadenceであり、完了時期のestimateではない。release/milestoneの完了時期・capacity・carry-over・agent数変更効果の判断には [`agent-delivery-estimation`](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-delivery-estimation/SKILL.md) Skillを使う。
@@ -113,6 +115,8 @@ release train開始時に`main`からbranchを切る。緊急patchもrelease PR�
 - active releaseの観測snapshot/deltaには `scripts/delivery-status/`（`--snapshot-out`/`--prev-snapshot`）を使う
 - material unknown時は `complete/conditional/unavailable` を維持し日付を捏造しない
 - sprint実績を次回calibrationへ戻す
+
+Opt-in時のIssue/PR投影は [`parallel-orchestration`](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/SKILL.md) の activity sharing に従う。candidate checkout（repository root 基準）では `skills/parallel-orchestration/references/activity-sharing.md`、subset installation では [activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) を使う。
 
 ## Issue
 
@@ -254,7 +258,7 @@ ownership、scope、stack position、review requirementが変わった場合はm
 
 存在しないlabelを勝手に作る、関係のないreviewerを形式的に指定する、PR author自身を自己reviewerとして埋める、という運用はしない。meaningful reviewer不在をPR bodyへ自動記録せず、それがreview/merge semanticsの理解に必要な場合だけ説明する。
 
-PR title/body/review discussionには [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/a11bb3b/skills/writing-discipline/SKILL.md) を適用し、Select -> Compose -> Rereadを経てreader-oriented proseへ整える。
+PR title/body/review discussionには [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) を適用し、Select -> Compose -> Rereadを経てreader-oriented proseへ整える。
 
 Issue/PR title/body/review discussionは日本語を標準とする。
 
@@ -347,9 +351,7 @@ IssueのDone条件:
 
 independent ticketでは通常のticket PR mergeがそのままtarget release trunkへのlandingになる。readiness/quality gateを満たしreal blockerがなければ、追加のuser merge authorizationを待たずmerge commitでlandingする。
 
-GitHub native stacked PR等のplatform featureは実装手段として使えるが、policy semanticsをpreview feature固有の挙動に依存させない。
-
-native stacked PRもticket-classとして自律landingできる。stackはbottom（trunkに最も近いPR）からdependency順に扱い、実際にlandingするcontiguous setの各ticketがacceptance criteria / review / current-SHA validationを満たしていることを確認する。mid-stack PRだけをintermediate predecessor branchへ孤立してmergeしたものをDone boundaryとして扱わない。
+native stackもticket-class。preview固有の挙動に依存せず、bottomからdependency順に、全対象ticketのacceptance / review / current-SHA validationを確認する。中間branchへのmergeはDoneではない。
 
 native stack landingを使えずordinary nested PRへfallbackする場合、例えば `124 -> 123` の通常mergeはintermediate integrationにすぎない。#124のchangesがtarget `release-x-y-z` へ到達するまでIssue #124をclose/Doneにしない。
 
@@ -375,16 +377,7 @@ Issue closeやbranch cleanupを「後で行う任意housekeeping」にしない�
 
 ### Repository lifecycle reconciliation
 
-recovery、onboarding、task completion時にremote branch / open+merged PR / Issue stateを突き合わせ、最低限次を修復する。
-
-- meaningful unlanded changesを持つnon-release durable branchにPRがない -> intended Issue/base/stackをrepository evidenceから復元してPRを作成
-- Draftだがreadiness gate済み -> Readyへ遷移
-- Ready ticket PRにreal blockerがない -> autonomous landing
-- target release trunkへland済みだがIssue open -> explicit close
-- landed/merged ticket branchが残存 -> dependency確認後delete
-- release PRがbulk/autonomous landing候補へ混入 -> 除外
-
-intended baseを安全に復元できない等、本当に解けない場合だけblockerとして残す。
+recovery、onboarding、task completion時のremote branch / PR / Issue sweep手順は [lifecycle-reconciliation.md](./references/lifecycle-reconciliation.md) に従う。
 
 ## Release integration
 

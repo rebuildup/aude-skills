@@ -26,6 +26,10 @@
 - [GitHub-only source of truth](../../docs/specs/github-only-source-of-truth.md)に従い、外部control plane・mirror・二重正本を要求しない
 - implementation/dependency factsはGitHub側のownershipを維持する
 
+### Optional activity coordination
+
+Operator/project-local opt-in がある場合だけ [optional activity sharing](../../skills/parallel-orchestration/references/activity-sharing.md) を利用できる。設計client・Supervisor・Worker・観測clientは既存のHTTP capabilityを使い、実際のlifecycle boundaryで共有する。GitHub-only正本・既存権限・fencingを維持し、外部storeを必須dependencyにしない。未設定時は通常運用を変更しない。
+
 ### Delivery defaults
 
 - normal planning / review cadence: 1 week (publication cadenceは可変)

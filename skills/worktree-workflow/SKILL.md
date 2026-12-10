@@ -90,7 +90,7 @@ branchが不要になった後のcleanup:
 wt remove <branch>
 ```
 
-削除前にPR / release landing state、未commit変更、必要artifactを確認する。
+削除前にPR / release landing state、未commit変更、必要artifactを確認する。[safe reclamation](references/resource-reclamation.md) の全手順（asset 保存・session/evidence 確認・直前再確認を含む）を完了し、確立できない場合は削除しない。
 
 ## Project configuration
 
@@ -203,6 +203,8 @@ cargo clean -p <package>
 ```
 
 full `cargo clean` はcache corruption、toolchain/profile regime change、active worktreeの強いdisk pressure、externalized per-worktree build directoryのretirement等、rebuild costよりreclamation benefitが大きい場合に限定する。
+
+`wt remove` の前に [safe reclamation](references/resource-reclamation.md) の全手順を完了する。session/evidence 確認・直前再確認を含め、確立できない場合は削除しない。
 
 通常のworktree-local `target/` はworktree directoryと一緒に削除されるため、`wt remove`直前にfull cleanを二重実行しない。external build directoryを採用したprojectだけは、worktree removal時にそのworktree固有directoryを安全にreclaimするhook/taskを用意する。
 
@@ -324,4 +326,4 @@ Worktrunkから外れる場合は、少なくとも次を確認する。
 - host worktreeを使わないruntime modelへ移行する
 - comparative evalでWorktrunk-specific instructionの追加価値が消える
 
-Cleanup and prunable entries: [safe reclamation](references/resource-reclamation.md).
+Cleanup/prunable entries: [safe reclamation](references/resource-reclamation.md)。
