@@ -176,7 +176,7 @@ evidence_artifacts
 source_mutation_observed
 ```
 
-Windows-native、macOS-native、GUI application、physical device、installed build、CI runner等のsingleton environmentは、必要ならexclusive lease / serializationで安全に使用する。worktreeを作れないこと自体をverification skip理由にしない。
+Windows-native、macOS-native、GUI application、physical device、installed build、CI runner等のsingleton environmentは、必要ならexclusive lease / serializationで安全に使用する。worktreeを作れないこと自体をverification skip理由にしない。ただし lease・実機確認必須・release gate は前面操作や別GUI automation経路の承認ではない。[`debug-execution`](https://github.com/rebuildup/aude-skills/blob/main/skills/debug-execution/SKILL.md) の既定経路・明示承認境界に従い、認定済み経路がなければ BLOCKED/NOT_RUN として当該gateを維持する。
 
 unexpectedなtracked source/config mutationが確認されたvalidationは、current candidateのclean evidenceとして扱わずreconcile/re-runする。
 
