@@ -1,12 +1,12 @@
 # Qualified background Computer Use
 
-Use CLI/API/headless first when equivalent. For actual native GUI, the standard first candidate is [agent-desktop](https://github.com/vercel-labs/agent-desktop), a harness-independent CLI; fallbacks are specified in the platform reference. This is a selection order, not an assertion of local support. Provision the selected version via existing project toolchain, record its version and qualified command surface. Do not research or install every backend each run.
+Use CLI/API/headless first when equivalent. For actual native GUI, the standard first candidate on macOS is [Cua Driver](https://github.com/trycua/cua/tree/main/libs/cua-driver) (standalone CLI and official `cua-driver` Skill); see [macOS](macos.md) for its command and admission contract. On other platforms the first candidate remains [agent-desktop](https://github.com/vercel-labs/agent-desktop), a harness-independent CLI. Fallbacks are specified in the platform reference. This is a selection order, not an assertion of local support. Provision the selected version via existing project toolchain, record its version and qualified command surface. Do not research or install every backend each run.
 
 ## Admission and commands
 
 Use an existing qualified project entrypoint with the [hard timeout](hard-timeout.md) contract. Do not run raw backend commands outside it. At initial qualification or version changes check installed `agent-desktop version`, `status`, `skills get desktop`, `skills get platform` and command help; no permission requests. Resolve the management root using the [project-local temporary artifacts contract](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/references/temporary-artifacts.md). Set AGENT_DESKTOP_HOME to its absolute .tmp/runs/<attempt-id>/agent-desktop path before starting any invocation, confirm state root, and keep captures/logs there. Use a separately owned app instance, session and refmap.
 
-Example argument vectors within that entrypoint (actual IDs/refs from observations, quote refs in PowerShell):
+The following examples are for agent-desktop; use the platform-specific Cua Driver reference on macOS. Example argument vectors within that entrypoint (actual IDs/refs from observations, quote refs in PowerShell):
 
 - `agent-desktop list-apps`, `agent-desktop list-windows`
 - `agent-desktop snapshot --window-id <id> -i --compact`

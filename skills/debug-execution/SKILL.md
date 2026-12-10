@@ -1,6 +1,6 @@
 ---
 name: debug-execution
-description: Choose a bounded, non-intrusive debugging/verification route (headless, background Computer Use, native GUI, dialogs). Use for runtime route choice, not logic diagnosis or a new verification gate.
+description: Choose a bounded, non-intrusive debugging/verification route (headless, background Computer Use, native GUI, dialogs). Use before launching, observing or interacting with a native app for debugging or smoke tests, even when the user does not name a tool. Not for logic diagnosis or a new verification gate.
 ---
 
 # Debug Execution
@@ -14,8 +14,8 @@ Layer: **Practice**. Preserve behavior and user environment.
 ## Choose the least intrusive equivalent route
 
 1. Prefer CLI/API, targeted tests, traces and headless/offscreen execution when equivalent.
-2. For actual UI use the qualified [background backend](references/background-backend.md) and relevant platform reference, with target-scoped observation and semantic actions. Live GUI is not headless.
-3. Reuse a suitable isolated session when necessary and equivalent. Do not create a VM, extra login session, daemon or automation stack by default. Never silently fall back to foreground input.
+2. For actual UI use the qualified [background backend](references/background-backend.md) and relevant platform reference, with target-scoped observation and semantic actions. For macOS native GUI, read [macOS](references/macos.md) and the installed official `cua-driver` Skill before choosing the route; Cua Driver is the first recommendation, with qualified agent-desktop/native fallback. Do not wait for the user to name the tool. Live GUI is not headless.
+3. Reuse a suitable isolated session when necessary and equivalent. Do not create a VM, extra login session, daemon or automation stack by default. Never fall back to foreground input without explicit current-interaction authorization. This applies to launch and observation as well as interaction: transient activation followed by focus restoration is interference, not success.
 
 **Explicit current-interaction owner authorization is required for real/synthetic OS input, including probes, even in an isolated session; the boundary is equivalent to release→main approval and independent of it.** Activation, focus, clipboard changes and permission requests also require authorization. Read [admission](references/background-backend.md). Unknown route: read-only probe or BLOCKED, not experimental input.
 
