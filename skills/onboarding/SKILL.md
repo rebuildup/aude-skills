@@ -215,26 +215,7 @@ docsもquality gateの対象にする。
 
 ## 11. Temporary artifact contract
 
-一時的な検証・調査artifactはrepository root直下の `.tmp/` 以下へ集約する。
-
-対象例:
-
-- test result / report
-- 一次log
-- screenshot
-- trace
-- diagnostic file
-- generated verification artifact
-- temporary fixture
-- one-off investigation output
-
-禁止:
-
-- repository rootへ一時fileを直接散らす
-- `.tmp/` artifactを通常sourceとして参照する
-- 正式なdocumentation/test fixture等へ明示的に昇格していない一時artifactをcommitする
-
-`.tmp/` はGit ignoreする。正式artifactへ昇格する場合はcanonical locationへ移し、temporary originへ依存しない状態にする。
+一時的な開発・検証・調査artifactとagent worktreeはproject rootの `.tmp/` 以下に限定する。[temporary artifacts](references/temporary-artifacts.md) を正本とし、初期化・再導入で実設定と `.tmp/` ignoreをmaterializeする。書込境界を強制できない経路は起動しない。正式artifactだけcanonical locationへ昇格する。
 
 ## 12. External reference repository contract
 

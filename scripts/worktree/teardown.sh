@@ -8,7 +8,10 @@ root=$(git rev-parse --show-toplevel)
 cd "$root"
 
 key=""
-if [ -f .worktree.env ]; then
+if [ -f .tmp/worktree.env ] && [ ! -L .tmp ] && [ ! -L .tmp/worktree.env ]; then
+  key=$(sed -n 's/^WORKTREE_KEY=//p' .tmp/worktree.env)
+elif [ ! -e .tmp/worktree.env ] && [ ! -L .tmp ] && [ ! -L .tmp/worktree.env ] && [ -f .worktree.env ] && [ ! -L .worktree.env ]; then
+  # Preserve the original resource key for worktrees created before migration.
   key=$(sed -n 's/^WORKTREE_KEY=//p' .worktree.env)
 fi
 : "${key:=$(git branch --show-current)}"
