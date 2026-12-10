@@ -8,7 +8,7 @@ Set REPO to the verified owner/name. On initialization/re-setup with authority, 
 gh api "repos/$REPO" --jq '{delete_branch_on_merge,allow_merge_commit,allow_squash_merge,allow_rebase_merge}'
 gh api --paginate "repos/$REPO/rulesets?includes_parents=true"
 gh api "repos/$REPO/rulesets/$RULESET_ID"
-gh api "repos/$REPO/rules/branches/$BRANCH"
+gh api --paginate "repos/$REPO/rules/branches/$BRANCH"
 gh api "repos/$REPO/branches/$BRANCH/protection"
 ```
 

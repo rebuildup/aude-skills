@@ -359,13 +359,15 @@ contiguous stack groupまたはstack全体を一括landingする場合、含ま�
 
 GitHubのclosing keywordはdefault branch向けPRでのみ自動closeに使えるため、release trunkへのlanding成功確認後にCoordinatorまたはdelivery automationがIssueを明示的にcloseする。
 
+各stacked merge前に [repository settings](references/repository-settings.md) に従い下流PRのhead SHA・base・依存状態を記録する。
+
 ### Post-landing reconciliation / branch cleanup
 
 target release trunk landing後は次を同じticket operationとして実行する。
 
 1. ticket changesがtarget release branchからreachableであることを確認する
 2. linked GitHub Issueをcompletedとして明示closeする
-3. downstream/open PRがlanded ticket branchをbase/headとして使用していないか確認する
+3. merge前の下流PR記録と現状を比較し、native retarget後も漏れなく照合する
 4. dependencyがあればsurviving baseへretarget/rebaseし、affected validationを再実行する
 5. native retarget/deletionを再取得して照合し、残存branchのみ安全に削除する
 

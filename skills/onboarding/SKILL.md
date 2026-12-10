@@ -185,7 +185,7 @@ docsもquality gateの対象にする。
 - setup pathをfresh environmentで確認
 - GitHub workflow exampleがcurrent delivery policyと一致するか検証
 - public repositoryの`main` protection/rulesetが実際に有効か確認
-- [repository settings](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/references/repository-settings.md) に従って実値を照合・権限内修復・read-backする。未確認/未修復は明示
+- [repository settings](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/references/repository-settings.md) に従って実値を照合し、設定変更を依頼された場合に限り権限内で修復・read-backする。調査のみならread-onlyで差分を報告する。未確認/未修復は明示
 - recovery pathをfresh agent/sandboxでdrill
 - version-sensitive instructionsをupgrade時にreview
 - conversation / task / execution contextなしで文章単体を理解できるかreader視点でreread
