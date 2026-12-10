@@ -38,6 +38,8 @@ repositoryの実際の状態から、各能力の `needed_when` が成り立つ�
 
 **コード品質の基本能力**: コードがある、またはコードを生成・変更するprojectでは、リネーム依頼がなくても [`code-naming`](https://github.com/rebuildup/aude-skills/blob/main/skills/code-naming/SKILL.md) を選定し、[`system-quality`](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) と役割分担する（Skill導入だけで品質成立と扱わない）。
 
+**macOS native GUI**: 実ウィンドウの操作・検証が必要なら [debug-execution](https://github.com/rebuildup/aude-skills/blob/main/skills/debug-execution/SKILL.md) と公式 [cua-driver](https://github.com/trycua/cua/tree/main/libs/cua-driver/rust/Skills/cua-driver) を選定し、root contract に両者への条件付き導線を置く。実行許可は前者の認定・個別承認境界に従う。
+
 **領域別の優先候補**: Web（`web-platform` / [`modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance/blob/4dd9683/skills/modern-web-guidance/SKILL.md)）、Lean 4（`lean4-proof` / [`mathlib-build`](https://github.com/leanprover/skills/blob/7d3da028/skills/mathlib-build/SKILL.md)）、視覚・UI設計およびレビュー（`visual-design-foundation`・`visual-design`・`visual-composition-audit`・[`visual-review`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/visual-review/SKILL.md)・`functional-ui-review` は別能力として分離）の判定条件と昇格境界は [領域別候補とカタログ詳細](references/domain-candidates.md) を参照する。単にUIを変更しただけで毎ticketに全画面・実機レビューを追加せず、未release・未実測の候補（例: [`functional-aesthetics-review`](https://github.com/rebuildup/design-skills/blob/118efc77f/skills/functional-aesthetics-review/SKILL.md)）を `default` や検証済みとして扱わない。
 
 ## 2. 候補を集める

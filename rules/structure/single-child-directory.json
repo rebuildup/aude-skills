@@ -32,9 +32,19 @@
   ],
   "exceptions": [
     {
-      "path": "src/**/index.ts",
-      "reason": "Package, module, and route boundaries may require a directory that currently holds one entry.",
-      "contract": "package.json exports / framework routing conventions"
+      "path": "packages/*/",
+      "reason": "A workspace package root is a package.json exports boundary; a minimal package legitimately holds a single entry (src/ or an entry file).",
+      "contract": "package.json exports / workspace package layout"
+    },
+    {
+      "path": "apps/*/",
+      "reason": "An app workspace root is a deployable boundary; a minimal app legitimately holds a single entry directory.",
+      "contract": "workspace app layout convention"
+    },
+    {
+      "path": "crates/*/",
+      "reason": "A Cargo workspace member root is a crate boundary; a minimal crate legitimately holds only src/.",
+      "contract": "Cargo workspace layout convention"
     },
     {
       "path": "**/src/",
@@ -327,6 +337,21 @@
       "contract": "agent plugin package layout"
     },
     {
+      "path": "plugins/*/",
+      "reason": "A plugin package root is a boundary; Claude Code permits a manifest-free plugin whose single child is a component directory (skills/, agents/, commands/).",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/agents/",
+      "reason": "The agents directory inside an agent plugin package is discovered by Claude Code; a single agent file is a valid state.",
+      "contract": "agent plugin package layout"
+    },
+    {
+      "path": "plugins/*/commands/",
+      "reason": "The commands directory inside an agent plugin package is discovered by Claude Code; a single command file is a valid state.",
+      "contract": "agent plugin package layout"
+    },
+    {
       "path": "plugins/*/.claude-plugin/",
       "reason": "The .claude-plugin directory inside an agent plugin package is the manifest location mandated by that host's plugin contract.",
       "contract": "agent plugin package layout"
@@ -344,6 +369,21 @@
     {
       "path": "plugins/*/skills/*/",
       "reason": "Each packaged Agent Skill inside a plugin follows the Agent Skills package layout and may hold only SKILL.md.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "plugins/*/skills/*/references/",
+      "reason": "A packaged Skill's references directory may validly hold a single supporting document, as for top-level Skills.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "plugins/*/skills/*/scripts/",
+      "reason": "A packaged Skill's scripts directory may validly hold a single helper, as for top-level Skills.",
+      "contract": "Agent Skills package layout"
+    },
+    {
+      "path": "plugins/*/skills/*/assets/",
+      "reason": "A packaged Skill's assets directory may validly hold a single template or static file, as for top-level Skills.",
       "contract": "Agent Skills package layout"
     },
     {

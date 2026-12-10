@@ -58,14 +58,9 @@
   ],
   "exceptions": [
     {
-      "path": "**/package.json",
-      "reason": "Files listed in package.json exports are public API boundaries.",
-      "contract": "package.json exports contract"
-    },
-    {
-      "path": "src/index.ts",
-      "reason": "Top-level entry files mandated by frameworks or package exports are real boundaries.",
-      "contract": "framework entry convention"
+      "path": "**/src/index.ts",
+      "reason": "src/index.ts is the conventional package entry file (root or workspace package) listed in package.json exports or mandated by frameworks; it is a real public boundary.",
+      "contract": "package.json exports / framework entry convention"
     }
   ],
   "examples": {

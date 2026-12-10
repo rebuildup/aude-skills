@@ -40,6 +40,9 @@
               "inside": {
                 "any": [
                   {
+                    "kind": "abstract_class_declaration"
+                  },
+                  {
                     "kind": "class_declaration"
                   },
                   {
@@ -52,7 +55,8 @@
                     "kind": "enum_declaration"
                   }
                 ],
-                "stopBy": "neighbor"
+                "stopBy": "neighbor",
+                "field": "name"
               }
             }
           },
@@ -72,6 +76,9 @@
               "inside": {
                 "any": [
                   {
+                    "kind": "abstract_class_declaration"
+                  },
+                  {
                     "kind": "class_declaration"
                   },
                   {
@@ -84,7 +91,8 @@
                     "kind": "enum_declaration"
                   }
                 ],
-                "stopBy": "neighbor"
+                "stopBy": "neighbor",
+                "field": "name"
               }
             }
           },
@@ -122,9 +130,6 @@
                       },
                       {
                         "kind": "variable_declarator"
-                      },
-                      {
-                        "kind": "method_definition"
                       }
                     ],
                     "stopBy": "neighbor",
@@ -239,6 +244,72 @@
                     ],
                     "stopBy": "neighbor"
                   }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "kind": "method_definition",
+                    "inside": {
+                      "kind": "class_body",
+                      "stopBy": "neighbor"
+                    },
+                    "stopBy": "neighbor",
+                    "field": "name"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "kind": "for_in_statement",
+                    "field": "left",
+                    "has": {
+                      "field": "kind",
+                      "regex": "^(const|let|var)$",
+                      "stopBy": "neighbor"
+                    },
+                    "stopBy": "neighbor"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "kind": "arrow_function",
+                    "field": "parameter",
+                    "stopBy": "neighbor"
+                  }
                 }
               ]
             }
@@ -321,9 +392,6 @@
                       },
                       {
                         "kind": "variable_declarator"
-                      },
-                      {
-                        "kind": "method_definition"
                       }
                     ],
                     "stopBy": "neighbor",
@@ -436,6 +504,72 @@
                         "kind": "namespace_import"
                       }
                     ],
+                    "stopBy": "neighbor"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "kind": "method_definition",
+                    "inside": {
+                      "kind": "class_body",
+                      "stopBy": "neighbor"
+                    },
+                    "stopBy": "neighbor",
+                    "field": "name"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "kind": "for_in_statement",
+                    "field": "left",
+                    "has": {
+                      "field": "kind",
+                      "regex": "^(const|let|var)$",
+                      "stopBy": "neighbor"
+                    },
+                    "stopBy": "neighbor"
+                  }
+                },
+                {
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "^[a-z_][a-zA-Z0-9_$]*_[a-zA-Z0-9_$]*$",
+                  "inside": {
+                    "kind": "arrow_function",
+                    "field": "parameter",
                     "stopBy": "neighbor"
                   }
                 }
