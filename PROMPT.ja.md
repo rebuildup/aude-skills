@@ -32,7 +32,7 @@ profileはdefaultであって目的ではありません。Constitutionのguaran
 - 品質: test / lint / type / build、smoke・integration・E2Eの基盤、CI（GitHub Actions）
 - コード構造: 変更先の兄弟entry、似た名前、責務の所有者、利用側の既存実装
 - security: dependency / secret scanning、secret providerの設定、env schemaとexample
-- delivery: repository visibility、`main` の保護設定、PR merge method設定、Issue / PR / release branchの運用状況
+- delivery: repository visibility、`main` の保護設定、PR merge method・自動削除・必須Approve設定、Issue / PR / release branchの運用状況
 - docs: README / CONTRIBUTING / architecture / ADR、[配置契約](./skills/onboarding/SKILL.md#2-mandatory-artifact-placement)との不整合・重複
 - 現在のerror / warning、branch、remote、userの未commit変更
 
@@ -45,7 +45,7 @@ profileはdefaultであって目的ではありません。Constitutionのguaran
 - 正しい状態を作り直さない。変更不要も成功です。
 - userの未commit変更や、project-localにcustomizeされた内容を上書きしない。差分は統合します。
 - 既存Skillの更新は [`skill-selection`](./skills/skill-selection/SKILL.md) に従う。aude-skillsは着手・再開時に最新正式版を解決し、採用済みtag/SHA/lockは証跡とする。
-- repository設定（`main` 保護、merge method）は、今回の依頼に設定変更が含まれ、操作権限がある場合に修復します。調査・提案の依頼では現状と差分を報告してください。期待値は対象projectのprofileと [`github-delivery`](./skills/github-delivery/SKILL.md) にあります。
+- repository設定（`main` 保護、merge method、自動削除、必須Approve）は、今回の依頼に設定変更が含まれ、操作権限がある場合に修復します。調査・提案の依頼では現状と差分を報告してください。期待値は対象projectのprofileと [`github-delivery`](./skills/github-delivery/SKILL.md) にあります。
 
 ## 3. 何をどこへ反映するか
 
