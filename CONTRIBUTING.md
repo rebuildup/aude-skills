@@ -23,9 +23,14 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 初期化promptは [`PROMPT.ja.md`](./PROMPT.ja.md) の1本だけを保守します（ADR-0028）。promptは初期化手順とprofile / Skillへのroutingだけを持ち、詳細ruleを書き写しません。ruleを追加・変更する場合は正本（profile / Skill / ADR）を更新し、promptには必要ならpointerだけを足してください。
 
-[`CODEX_ROLES.ja.md`](docs/roles/CODEX_ROLES.ja.md) と [`CODEX_ROLES.en.md`](docs/roles/CODEX_ROLES.en.md) もrole policyを変更する場合は同一変更で同期してください。
-
 通常task向けSkillを変更する場合はfull prompt / README / ADRと意味が矛盾しないようにしてください。
+
+## リポジトリ自身の検証
+
+- `bun run quality:structure`、`bun run test:system-quality`、`bun run quality:challenge` は解析範囲・実行検査・違反混入の回帰を確認する。
+- `bun catalog/validate.mts`、`bun checks/gates/skill-lock.mts`、`bun checks/gates/context-budget.mts` はcatalogの整合、配布物のhash、context量を検査する。
+- `bash scripts/worktree/lifecycle.test.sh`、`bash scripts/skill-install/verify.test.sh` は実際のworktree lifecycleとinstallerの入力を検査する。残りの実装testは [package.json](package.json) と所有するcodeの隣に置く。
+- 判断能力・release authorityは実際のtask、GitHubの正本、実成果物で検証する。定型回答や自己申告recordの採点を代替にしない。
 
 ## 文書参照
 
@@ -52,7 +57,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - mechanical / localized taskへ不要なmulti-agent fan-outを強制していないか
 - judgment-heavy reviewへbuilderのprivate reasoningやnumeric self-ratingをquality evidenceとして持ち込んでいないか
 - root / always-loaded agent contextの肥大化を測らずprogressive disclosureを名目化していないか
-- `bun evals/policy-evaluation/context-budget.mts` がchecked-in baselineに対してroot/always-loaded contextと各conditional Skillの回帰を検出できるか
+- `bun checks/gates/context-budget.mts` がchecked-in baselineに対してroot/always-loaded contextと各conditional Skillの回帰を検出できるか
 - unit / smoke / integration / contract / E2Eの責務が混同されていないか
 - change riskからrequired verification levelを決めるmodelが維持されているか
 - quality gateを固定bundleへ戻していないか
@@ -85,7 +90,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - miseと `rust-toolchain.toml` 等のnative canonical version sourceに競合する二重pinがないか
 - miseをOS/system package、Nix/container、secret management、worker isolationの代替として扱っていないか
 - WSL自体をworker isolationとして扱っていないか
-- `.env` / `.tmp/` / `.reference/` policyと矛盾しないか
+- `.env` / `.tmp/` と [配置契約](skills/onboarding/SKILL.md#2-mandatory-artifact-placement)と矛盾しないか
 - canonical Git remote/refをsource SoTとして維持しているか
 - GitHub Issuesをdurable implementation/dependency SoTとして維持しているか
 - release planning / health / portfolioをGitHub Issues / Milestones / committed recordsに固定しているか
@@ -165,7 +170,7 @@ ADR-0008はADR-0004のticket PR base / sprint cadence / PR state lifecycleを拡
 - GitHubの保護機能を利用できるrepositoryでは`main`をprotected branch/rulesetで保護する
 - `main`へのdirect push / direct web edit / force push / deletionを通常運用で禁止する
 - `main`への正規delivery pathは current `release-x-y-z -> main` release PRだけとする
-- required approving review countは0、conversation resolutionは必須、required status checksは既定で空とし、存在しないcheck名を固定しない。merge executorは`base=main`なら`head=current release-*`を要求する
+- required approving review countは0、追加の必須Approveなし、conversation resolutionは必須、required status checksは既定で空とし、存在しないcheck名を固定しない。merge executorは`base=main`なら`head=current release-*`を要求する
 - 週次planning checkpoint = 1週間（production publishを強制しない）
 - 1 release train = 1 target semantic version = 1 release integration branch。versionは公開内容/互換性から決定する
 - candidate選択は変更量・公開価値・滞留・実測CI/deploy cost・リスクを用い、freeze/current SHA/validation/承認を分離する
@@ -349,7 +354,7 @@ documented commandsは可能な限りfresh sandbox/CIで検証します。
 - [`skills/skill-selection/SKILL.md`](./skills/skill-selection/SKILL.md)
 - [`skills/idea-discovery/SKILL.md`](./skills/idea-discovery/SKILL.md)
 
-[`catalog/candidates.tsv`](./catalog/candidates.tsv) は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、[`candidates.tsv`](catalog/candidates.tsv) にも記録を足してください（`skill-catalog-contract.sh` が検査します）。
+[`catalog/candidates.tsv`](./catalog/candidates.tsv) は許可リストではなく評価の記録です。Skillを評価したら、実際に読んだrevisionと日付で記録を更新してください。`single` の能力に `default` を2つ置かないでください。外部packのrouterは `excluded` にします。Skillを `skills/` に追加した場合は、[`candidates.tsv`](catalog/candidates.tsv) にも記録を足してください（`bun catalog/validate.mts` が検査します）。
 
 通常taskでは必要なSkillだけをcontextへ入れます。
 
@@ -375,7 +380,7 @@ GitHubの保護機能を利用できる場合、`main`をprotected branch/rulese
 
 current release-driven profileではGitHub Pull Requestをmerge commitでlandします。squash merge / rebase mergeは使用しません。
 
-repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` を標準とし、初期化/readiness reviewで実設定を確認します。設定の作成・修復と差分の報告は [`github-delivery`](./skills/github-delivery/SKILL.md) の権限条件に従います。
+repository settingsは `allow_merge_commit=true` / `allow_squash_merge=false` / `allow_rebase_merge=false` / `delete_branch_on_merge=true` を標準とし、初期化/readiness reviewで実設定を確認します。設定の作成・修復と差分の報告は [`github-delivery`](./skills/github-delivery/SKILL.md) の権限条件に従います。
 
 Agent / automationがmerge APIを呼ぶ場合は `merge` methodを明示します。branch-local `git rebase` はPR rebase mergeとは別であり、stack maintenance / conflict解消のため既存policyに従って使用できます。
 
@@ -488,7 +493,6 @@ current official sourceを確認すべき対象:
 変更後は最低限:
 
 - [`PROMPT.ja.md`](./PROMPT.ja.md) が詳細ruleを複製せず、正本へのroutingだけを持つ
-- role policy変更時の `CODEX_ROLES.*` 意味同値性
 - full promptと標準Skill群の整合
 - README / CONTRIBUTING / ADR整合
 - current Infisical Practice変更時はself-host endpoint / Cloud fallback / project pointer semanticsがprofile・ADR・Skillで一貫

@@ -32,8 +32,8 @@ profileはdefaultであって目的ではありません。Constitutionのguaran
 - 品質: test / lint / type / build、smoke・integration・E2Eの基盤、CI（GitHub Actions）
 - コード構造: 変更先の兄弟entry、似た名前、責務の所有者、利用側の既存実装
 - security: dependency / secret scanning、secret providerの設定、env schemaとexample
-- delivery: repository visibility、`main` の保護設定、PR merge method設定、Issue / PR / release branchの運用状況
-- docs: README / CONTRIBUTING / architecture / ADR
+- delivery: repository visibility、`main` の保護設定、PR merge method・自動削除・必須Approve設定、Issue / PR / release branchの運用状況
+- docs: README / CONTRIBUTING / architecture / ADR、[配置契約](./skills/onboarding/SKILL.md#2-mandatory-artifact-placement)との不整合・重複
 - 現在のerror / warning、branch、remote、userの未commit変更
 
 ## 2. 必要な全体変更をreconcileする
@@ -45,7 +45,7 @@ profileはdefaultであって目的ではありません。Constitutionのguaran
 - 正しい状態を作り直さない。変更不要も成功です。
 - userの未commit変更や、project-localにcustomizeされた内容を上書きしない。差分は統合します。
 - 既存Skillの更新は [`skill-selection`](./skills/skill-selection/SKILL.md) に従う。aude-skillsは着手・再開時に最新正式版を解決し、採用済みtag/SHA/lockは証跡とする。
-- repository設定（`main` 保護、merge method）は、今回の依頼に設定変更が含まれ、操作権限がある場合に修復します。調査・提案の依頼では現状と差分を報告してください。期待値は対象projectのprofileと [`github-delivery`](./skills/github-delivery/SKILL.md) にあります。
+- repository設定（`main` 保護、merge method、自動削除、必須Approve）は、今回の依頼に設定変更が含まれ、操作権限がある場合に修復します。調査・提案の依頼では現状と差分を報告してください。期待値は対象projectのprofileと [`github-delivery`](./skills/github-delivery/SKILL.md) にあります。
 
 ## 3. 何をどこへ反映するか
 
@@ -75,7 +75,7 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 | 未知のsecurity defectの能動探索 | [`security-audit`](./skills/security-audit/SKILL.md) |
 | secret value（Infisical） | [`secrets-management`](./skills/secrets-management/SKILL.md) |
 | 中断からの復旧、checkpoint、fencing、外部side effect | [`agent-recovery`](./skills/agent-recovery/SKILL.md) |
-| fresh contributorが会話履歴なしで始められるdocs、`.tmp/` `.reference/` dotenv | [`onboarding`](./skills/onboarding/SKILL.md) |
+| fresh contributorが会話履歴なしで始められるdocs、必須配置契約、`.tmp/` dotenv | [`onboarding`](./skills/onboarding/SKILL.md) |
 | README / ADR / Issue / PR / commit等、残る文章を書く時 | [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md)（rebuildup/writing-skills） |
 | userとのやりとり、質問の絞り方、blockerの見せ方 | [`interaction-discipline`](./skills/interaction-discipline/SKILL.md) |
 | policy自体の評価、context budget | [`policy-evaluation`](./skills/policy-evaluation/SKILL.md) |
@@ -104,6 +104,7 @@ mise・Cloudflare CLI（`cf`）・secret providerなどのtool defaultはprofile
 root contractに書くもの:
 
 - projectの目的と境界
+- [配置契約](./skills/onboarding/SKILL.md#2-mandatory-artifact-placement)へのpointerと承認済み例外、既存検査/CIでの拒否入口
 - source / workの正本: released state（`main`）、active release branch、Issue、secret providerがそれぞれどこか
 - bootstrapとvalidationの入口になるcommand（`mise install`、test / lint / buildのentry point等）
 - 作業開始の約束: Issue番号だけのbranch → 最初のmeaningful commit → push → すぐPR、という流れ。詳細は [`github-delivery`](./skills/github-delivery/SKILL.md) へのpointerにする

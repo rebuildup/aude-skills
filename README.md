@@ -140,11 +140,8 @@ npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*'
 ├─ docs/
 │  ├─ policy-overview.md
 │  ├─ policy-integrity.md
-│  ├─ adr/
-│  │  └─ ADR-0001.md ... ADR-0037.md
-│  └─ roles/
-│     ├─ CODEX_ROLES.ja.md
-│     └─ CODEX_ROLES.en.md
+│  └─ adr/
+│     └─ ADR-0001.md ... ADR-0037.md
 └─ skills/
    ├─ agent-delivery-estimation/
    ├─ agent-recovery/
@@ -195,7 +192,6 @@ npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*'
 - [`ADR-0026`](./docs/adr/ADR-0026.md) — Cloudflare利用projectで `cf` をprimary CLI、Wranglerを明示的compatibility fallbackとするPractice。
 - [`ADR-0019`](./docs/adr/ADR-0019.md) — Worker / Supervisorをlogical roleとして定義し、execution attemptをobservational / mutable / durableへ段階化する判断。
 - [`ADR-0035`](./docs/adr/ADR-0035.md) — dedicated non-authoring SupervisorとWorkerの実権限分離、hookとOS/remote Broker境界の区別。
-- [`docs/roles/`](./docs/roles/) — 時点依存の Codex logical role policy。
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — policy 更新時の整合性・review rules。
 
 - [ADR-0037](docs/adr/ADR-0037.md) — 要求保存・全体改善と実成果物の品質制約。
