@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
   "title": "Reject sibling entries that collide after alias normalization",
-  "summary": "Within the same directory, reject entries whose names become identical after applying the registered alias normalization (for example config.ts next to configuration.ts). Only entries that normalize to the same name are violations; merely similar responsibilities are not decided by string comparison alone.",
-  "rationale": "Two sibling entries that resolve to the same canonical name force readers and tooling to disambiguate by convention rather than by name.",
+  "summary": "Reject file siblings or directory siblings whose names become identical after registered alias normalization. Reject a numbered directory when an unnumbered sibling has the same normalized base name. Do not infer semantic equality from other similar names.",
+  "rationale": "A name must express an actual distinction. Integrate into the existing sibling when that suffices; do not use a number simply to partition entries. Numbers with actual contract meaning are not arbitrary partition labels.",
   "scope": {
-    "include": ["**"],
+    "include": [
+      "**"
+    ],
     "exclude": [
       ".git/**",
       "target/**",
@@ -32,7 +34,8 @@
           "identifier": "id",
           "specification": "spec",
           "synchronization": "sync"
-        }
+        },
+        "numbered_directories": true
       }
     }
   ],
@@ -52,13 +55,34 @@
     "valid": [
       "src/config.ts",
       "src/config/loader.ts",
-      "src/repo/status.ts"
+      "src/repo/status.ts",
+      {
+        "path": "schema/v1/entry.json",
+        "note": "v1/ and v2/ can coexist without an unnumbered sibling; version numbers express a contract"
+      }
     ],
     "invalid": [
-      { "path": "src/configuration.ts", "note": "collides with sibling src/config.ts after normalization" },
-      { "path": "src/repository.ts", "note": "collides with sibling src/repo.ts after normalization" }
+      {
+        "path": "src/configuration.ts",
+        "note": "collides with sibling src/config.ts after normalization"
+      },
+      {
+        "path": "src/repository.ts",
+        "note": "collides with sibling src/repo.ts after normalization"
+      },
+      {
+        "path": "scripts/check2/entry.ts",
+        "note": "scripts/check/ already exists; a numeric suffix does not name a distinct responsibility"
+      },
+      {
+        "path": "scripts/capture22/entry.ts",
+        "note": "scripts/capture/ already exists; arbitrary numbered partition"
+      }
     ]
   },
-  "message": "{path}: sibling entries collide after alias normalization; keep a single canonical name",
-  "required": true
+  "message": "{path}: sibling name fails to express a distinction; merge or use the actual responsibility",
+  "required": true,
+  "limitations": [
+    "Numeric suffix detection requires an existing unnumbered sibling with the same normalized base. It cannot determine whether a number has domain or external-contract meaning; justified exceptions are limited to the actual contract. Other semantic duplication remains subject to code-naming."
+  ]
 }
