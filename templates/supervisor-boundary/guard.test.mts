@@ -20,21 +20,21 @@ function invoke(input: string, broker: string | undefined = undefined) {
 
 test('default Supervisor allows only observational read tools', () => {
   const allowed = new Set(['Read', 'Glob', 'Grep', 'ToolSearch']);
-  for (const tool_name of allowed) {
-    assert.equal(guardDecision({tool_name}, new Set()), null);
-    const result = invoke(JSON.stringify({tool_name}));
+  for (const toolName of allowed) {
+    assert.equal(guardDecision({tool_name: toolName}, new Set()), null);
+    const result = invoke(JSON.stringify({tool_name: toolName}));
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stdout, '');
   }
-  for (const tool_name of [
+  for (const toolName of [
     'Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'Bash', 'PowerShell',
     'Agent', 'Task', 'mcp__github__create_file', 'mcp__herdr__pane_run', 'Unknown'
   ]) {
-    const result = invoke(JSON.stringify({tool_name}));
+    const result = invoke(JSON.stringify({tool_name: toolName}));
     assert.equal(result.status, 0, result.stderr);
     assert.equal(JSON.parse(result.stdout).hookSpecificOutput.permissionDecision, 'deny');
-    assert.equal(isAllowed(tool_name, new Set()), false);
-    assert.equal(isAllowed(tool_name, new Set([tool_name])), false);
+    assert.equal(isAllowed(toolName, new Set()), false);
+    assert.equal(isAllowed(toolName, new Set([toolName])), false);
   }
 });
 
