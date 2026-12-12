@@ -36,12 +36,12 @@ test('plan requires no installed agent/herdr binary',()=>{
 });
 
 test('native Claude Agent/Task tool invocations are rejected by hook',()=>{
-  for (const tool_name of ['Agent','Task']) {
-    const child=spawnSync(process.execPath,[join(here,'claude-guard.mts')],{encoding:'utf8',input:JSON.stringify({tool_name})});
+  for (const toolName of ['Agent','Task']) {
+    const child=spawnSync(process.execPath,[join(here,'claude-guard.mts')],{encoding:'utf8',input:JSON.stringify({'tool_name':toolName})});
     assert.equal(child.status,0,child.stderr);
     assert.equal(JSON.parse(child.stdout).hookSpecificOutput.permissionDecision,'deny');
   }
-  const allowed=spawnSync(process.execPath,[join(here,'claude-guard.mts')],{encoding:'utf8',input:JSON.stringify({tool_name:'Read'})});
+  const allowed=spawnSync(process.execPath,[join(here,'claude-guard.mts')],{encoding:'utf8',input:JSON.stringify({'tool_name':'Read'})});
   assert.equal(allowed.status,0);
   assert.equal(allowed.stdout,'');
 });
