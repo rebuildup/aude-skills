@@ -49,6 +49,14 @@ isolation、serialization、transaction、conflict-free semantics等、同等以
 
 複数systemを使う場合はfield/responsibility ownershipを分けます。
 
+### Operator Environment Integrity
+
+agent-managed executionは、明示的に承認された操作を除き、operatorが使用している対話環境へ干渉しません。
+
+対象は通常のshell/tool呼び出しに限らず、harness内部起動、子孫process、hook、delegate、remote、retry、cleanupを含みます。GUIやデバッグを意図した操作かどうかを発火条件にせず、意図せず生じる一時的なwindow表示・focus取得・入力干渉、および事後的なhide/restoreも違反です。
+
+executionは事前に認定された経路を使い、非認定または保証不能な経路ではfail closedにするか、同等以上の保証を持つ認定済み経路へ限定します。規約の存在と実環境の認定状態は別のevidenceとして扱い、環境が未認定であってもこの規約自体を緩めません。
+
 ### Progress
 
 safetyのために通常workを永久停止させません。
