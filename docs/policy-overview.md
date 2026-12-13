@@ -24,6 +24,7 @@ default practiceへの従属より、上位guaranteeを維持したproject全体
 - [`skills/herdr-runtime/SKILL.md`](../skills/herdr-runtime/SKILL.md) — Herdrをoptional Supervisor/session Practiceとして使うagent-driven orchestration adapter。
 - [`skills/sandbox-runtime/SKILL.md`](../skills/sandbox-runtime/SKILL.md) — isolated runtimeとmacOS / WSL/Linux portability。
 - [`skills/debug-execution/SKILL.md`](../skills/debug-execution/SKILL.md) — デバッグ・動作確認のheadless/background経路、実GUI・modal・alertの非干渉操作。
+- [`skills/non-interference-execution/SKILL.md`](../skills/non-interference-execution/SKILL.md) — 全managed executionのoperator環境非干渉契約、認定経路、fail-closed、経路台帳。
 - [`skills/github-delivery/SKILL.md`](../skills/github-delivery/SKILL.md) — Issues / weekly planning + adaptive release batching / stacked PR / PR state lifecycle / release integration。release planningもGitHubを正本とする。
 - [`skills/agent-delivery-estimation/SKILL.md`](../skills/agent-delivery-estimation/SKILL.md) — Work Unit / dependency /実測throughput / human・CI・usage constraintsによる中長期delivery forecast。
 - [`skills/system-quality/SKILL.md`](../skills/system-quality/SKILL.md) — 要求保存・全体再構成・アンチケース排除・改善比較と実成果物challenge。
