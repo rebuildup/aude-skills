@@ -10,12 +10,13 @@ Layer: **Practice**. Implements the Constitution's Operator Environment Integrit
 ## The contract
 
 - Zero interference with the operator's foreground, focus, windows and input is the default. This covers ordinary shell/tool calls, harness-internal spawns, descendants, hooks, delegated agents, remote execution, retries and cleanup — not only commands the agent recognizes as GUI-related.
+- An explicitly approved action may have a named, bounded effect in the interactive environment. That approval does not certify the route for unrelated actions; the route or action boundary must limit effects to the approved scope.
 - A transient window flash, focus steal, unexpected activation or a post-hoc hide/restore is still a violation. "It disappeared quickly" is not a pass.
 - Do not prohibit the user's own terminal use, and do not ban tools such as PowerShell or `-NoProfile` by themselves. The guarantee comes from the execution route, not from the command line.
 
 ## Certified routes, fail closed
 
-- Certify the execution route **before** relying on it. Certification means structural evidence that the route cannot reach the operator's interactive session — session isolation, a non-elevated execution identity, or an equivalent boundary — not a shell profile, alias, PATH shim, agent reminder or per-command flag.
+- Certify the execution route **before** relying on it. Certification means structural evidence that the route cannot reach the operator's interactive session — session isolation or an equivalent boundary. A non-elevated identity alone, shell profile, alias, PATH shim, agent reminder or per-command flag does not establish that boundary; a non-elevated process in the operator's interactive session does not qualify.
 - An uncertified or unprovable route fails closed: refuse execution, or route through an already-certified equivalent. Never silently fall back to an uncertified route for convenience or "just this once".
 - Keep a route ledger (registry) that records each execution path's boundary model, certification state and credential requirements. A route's admission is a declaration bound to that state; updating the route invalidates the admission until re-verified.
 - Do not infer approval. Past GUI-verification consent, routine commands, or a green test run do not authorize an uncertified route. Explicit approval must name the route and scope.
