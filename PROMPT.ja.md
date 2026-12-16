@@ -130,7 +130,7 @@ profileやSkillに正本がない、このorganization共通の約束です。�
 - commit messageの形式: `<work-prefix>: <ごく短いtitle>`
 - JavaScript / TypeScriptのpackage managerはBun。具体的な非互換がある場合だけ別のものを使います。
 - text searchは `rg` / `rg --files`
-- 一時出力は物理project rootの `.tmp/` 配下に限定し、drive root・Desktop・home直下・未認可領域へ書き込まない。通常の操作は既存tool/CLI/API/project taskを使い、不要な単発scriptを作らない。hostの共通pre-tool guardを通常操作に適用し、拒否を別toolで迂回しない。詳細は [temporary artifacts](./skills/onboarding/references/temporary-artifacts.md)。
+- 一時出力は物理project rootの `.tmp/` 配下に限定し、drive root・Desktop・home直下・未認可領域へ書き込まない。通常の操作は既存tool/CLI/API/project taskを使い、不要な単発scriptを作らない。hostの共通pre-tool guardを通常操作に適用し、拒否を別toolで迂回しない。詳細は [temporary artifacts](https://github.com/rebuildup/aude-skills/blob/0d907534fca6595d3bb1c178dbc569fcf001211f/skills/onboarding/references/temporary-artifacts.md)。root contractへ転記する場合は、project-localへ導入済みの `.agents/skills/onboarding/references/temporary-artifacts.md` を参照するようリンクを置き換えます。
 - 新しいscriptを `.py` で追加しない。projectの言語かshellを使います。TypeScript projectではscriptもTypeScriptで書き、JavaScriptはtoolがTypeScriptを受け付けない等の技術的な理由がある時だけ使います。
 - 新しいcontainer definitionは `Containerfile`
 - project固有のruleを、global設定・home directory・agentの私的memoryにだけ置かない。repositoryに残します。
