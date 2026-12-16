@@ -70,6 +70,7 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 | 新規実装・追加・変更時の責務・階層・識別子の命名 | [`code-naming`](./skills/code-naming/SKILL.md) |
 | quality gate、verification level、CI | [`quality-gate`](./skills/quality-gate/SKILL.md) |
 | デバッグ・動作確認のheadless/background経路、実GUI・modal・alertの非干渉操作 | [`debug-execution`](./skills/debug-execution/SKILL.md) |
+| agent-managed execution全般のoperator環境非干渉、実行経路の認定・fail-closed・経路台帳・launcher配備 | [`non-interference-execution`](./skills/non-interference-execution/SKILL.md) |
 | 不変条件と最小十分な保証手段 | [`correctness-assurance`](./skills/correctness-assurance/SKILL.md) |
 | 脆弱性情報の取り込みと優先度 | [`security-maintenance`](./skills/security-maintenance/SKILL.md) |
 | 未知のsecurity defectの能動探索 | [`security-audit`](./skills/security-audit/SKILL.md) |
@@ -114,6 +115,7 @@ root contractに書くもの:
 - 2D視覚成果物・UIを新規設計または大きく再構成するprojectでは、導入済みで実fileが存在する [`design-discipline`](https://github.com/rebuildup/design-skills/blob/v0.7.0/skills/design-discipline/SKILL.md) を配置・実装の前に読む短い条件付きpointerを置く（`design-skills` 公開tagへpinして `--copy` 導入し、未導入ならdangling pointerを置かない。既存の細部修正・確定済みCSS修正や文章のみのtaskには発火させない）
 - コードの初回実装・追加・変更では、既存の責務・階層を先に調べ、[`code-naming`](./skills/code-naming/SKILL.md) と [`system-quality`](./skills/system-quality/SKILL.md) に従い影響範囲を同じ変更で整合する、というpointer
 - GUIを伴い得るデバッグ・動作確認では、導入済みの [`debug-execution`](./skills/debug-execution/SKILL.md) へ短いpointerを置く。実行経路を選ぶ場面だけ発火させる。root contract に **実機確認必須でも前面デバッグへのfallbackは禁止。既定外GUI手段・実入力は現interactionの個別明示承認が必要。認定済み既定経路がなければBLOCKED/NOT_RUN** と明記する。macOS native GUIでは導入済み公式 `cua-driver` を唯一の既定GUI経路として指す。起動前のhard timeout保証を必須とし、必要な検証は省略・PASS扱いしない。既存project・委譲先にも適用する。
+- agent-managed executionがoperatorの対話環境へ干渉し得るhostでは、[`non-interference-execution`](./skills/non-interference-execution/SKILL.md) へのpointerを条件なしで置く。GUIデバッグの有無に関係なく全実行経路へ適用し、実行経路の認定状態は環境側のevidenceとして別管理する。
 - 復旧の入口: 会話履歴ではなくIssue / PR / branch / checkpointから再開する。詳細は [`agent-recovery`](./skills/agent-recovery/SKILL.md)
 - top-level agent委譲を行うprojectでは、`templates/agent-routing/` のroute契約と起動CLIをproject-localにmaterializeする。runtime / provider を同じroot contractへ直接hardcodeせず、task roleと設定ファイルへのpointerだけを記す。無断provider fallbackやnative subagent置換を禁止する境界も指す
 - worktreeを使うprojectでは、作成・削除時の処理の入口（`mise run worktree:setup` / `worktree:teardown`）。aude-skillsの `scripts/worktree/`、`.config/wt.toml` を写して調整する（[`worktree-workflow`](./skills/worktree-workflow/SKILL.md)）
@@ -128,6 +130,7 @@ profileやSkillに正本がない、このorganization共通の約束です。�
 - commit messageの形式: `<work-prefix>: <ごく短いtitle>`
 - JavaScript / TypeScriptのpackage managerはBun。具体的な非互換がある場合だけ別のものを使います。
 - text searchは `rg` / `rg --files`
+- 一時出力は物理project rootの `.tmp/` 配下に限定し、drive root・Desktop・home直下・未認可領域へ書き込まない。通常の操作は既存tool/CLI/API/project taskを使い、不要な単発scriptを作らない。hostの共通pre-tool guardを通常操作に適用し、拒否を別toolで迂回しない。詳細は [temporary artifacts](https://github.com/rebuildup/aude-skills/blob/0d907534fca6595d3bb1c178dbc569fcf001211f/skills/onboarding/references/temporary-artifacts.md)。root contractへ転記する場合は、project-localへ導入済みの `.agents/skills/onboarding/references/temporary-artifacts.md` を参照するようリンクを置き換えます。
 - 新しいscriptを `.py` で追加しない。projectの言語かshellを使います。TypeScript projectではscriptもTypeScriptで書き、JavaScriptはtoolがTypeScriptを受け付けない等の技術的な理由がある時だけ使います。
 - 新しいcontainer definitionは `Containerfile`
 - project固有のruleを、global設定・home directory・agentの私的memoryにだけ置かない。repositoryに残します。
