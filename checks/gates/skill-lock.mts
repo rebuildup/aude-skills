@@ -1,11 +1,12 @@
 #!/usr/bin/env -S bun
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 
 // Defaults to the aude-skills checkout; downstream projects can point the same
 // check at their own root, e.g. VENDORED_SKILLS_ROOT=/path/to/project bun skill-lock.mts
-const root = resolve(process.env.VENDORED_SKILLS_ROOT ?? resolve(import.meta.dirname, '../..'));
+const defaultRoot = resolve(process.env.VENDORED_SKILLS_ROOT ?? resolve(import.meta.dirname, '../..'));
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -24,7 +25,7 @@ function walk(directory: string, prefix = ''): string[] {
   return files;
 }
 
-function folderHashV1(directory: string): string {
+export function folderHashV1(directory: string): string {
   const files = walk(directory).sort((a, b) => {
     const left = a.toLowerCase();
     const right = b.toLowerCase();
@@ -78,7 +79,7 @@ function v2Collect(dir: string, prefix: string, rootDir: string, out: V2File[]):
   }
 }
 
-function folderHashV2(directory: string): string {
+export function folderHashV2(directory: string): string {
   const skillRoot = realpathSync(directory);
   const files: V2File[] = [];
   v2Collect(directory, '', skillRoot, files);
@@ -94,32 +95,52 @@ function folderHashV2(directory: string): string {
   return sha.digest('hex');
 }
 
-function validate(): void {
-  const lockPath = join(root, 'skills-lock.json');
+export function isGitIgnored(rootDir: string, relativePaths: string[]): boolean {
+  return relativePaths.some((relativePath) => {
+    const result = spawnSync('git', ['check-ignore', '-q', '--', relativePath], {
+      cwd: rootDir,
+      stdio: 'ignore',
+    });
+    return result.status === 0;
+  });
+}
+
+export function validateSkillLock(rootDir: string): void {
+  const lockPath = join(rootDir, 'skills-lock.json');
   const json: unknown = JSON.parse(readFileSync(lockPath, 'utf8'));
   if (!isRecord(json) || !isRecord(json.skills)) throw new Error('invalid skills-lock.json');
   const lockVersion = typeof json.version === 'number' ? json.version : 1;
   const folderHash = lockVersion >= 2 ? folderHashV2 : folderHashV1;
   for (const [name, value] of Object.entries(json.skills)) {
-    if (!isRecord(value) || typeof value.computedHash !== 'string') {
+    if (!isRecord(value) || typeof value.computedHash !== 'string' || value.computedHash.length === 0) {
       throw new Error(name + ': invalid skills-lock.json hash');
     }
-    const dirs = ['.claude/skills', '.agents/skills'].map(p => join(root, p, name));
-    const directory = dirs.find(p => existsSync(join(p, 'SKILL.md')) && statSync(join(p, 'SKILL.md')).isFile());
-    if (!directory) throw new Error(name + ' is in skills-lock.json but its files are not committed');
-    if (folderHash(directory) !== value.computedHash) {
-      throw new Error(name + " differs from skills-lock.json; update it with 'bunx skills update' instead of editing the copy");
+    if (existsSync(join(rootDir, 'skills', name))) {
+      throw new Error(name + ' is both lock-tracked and published from skills/');
     }
-    if (existsSync(join(root, 'skills', name))) {
-      throw new Error(name + ' is both vendored and published from skills/');
+    const relDirs = [`.claude/skills/${name}`, `.agents/skills/${name}`];
+    const dirs = relDirs.map(p => join(rootDir, p));
+    const directory = dirs.find(p => existsSync(join(p, 'SKILL.md')) && statSync(join(p, 'SKILL.md')).isFile());
+    if (!directory) {
+      if (isGitIgnored(rootDir, relDirs.map(p => `${p}/SKILL.md`))) continue;
+      throw new Error(
+        name + " is in skills-lock.json but neither present on disk nor matched by .gitignore; run 'bunx skills install --frozen-lockfile' or add it with --gitignore"
+      );
+    }
+    if (folderHash(directory) !== value.computedHash) {
+      throw new Error(
+        name + " differs from skills-lock.json; run 'bunx skills install --force' or 'bunx skills update' instead of editing the installed copy"
+      );
     }
   }
 }
 
-try {
-  validate();
-  console.log('skill lock: PASS');
-} catch (error) {
-  console.error('skill lock: FAIL: ' + (error instanceof Error ? error.message : String(error)));
-  process.exitCode = 1;
+if (import.meta.main) {
+  try {
+    validateSkillLock(defaultRoot);
+    console.log('skill lock: PASS');
+  } catch (error) {
+    console.error('skill lock: FAIL: ' + (error instanceof Error ? error.message : String(error)));
+    process.exitCode = 1;
+  }
 }
