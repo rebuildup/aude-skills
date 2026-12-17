@@ -387,7 +387,7 @@ release branchはrelease train開始時に作成する。GitHubは`main`と差�
 
 Draft release PRにもassignee / reviewer / labels / release goal / included Issuesを維持し、readiness達成後はReadyへ遷移する。mutable validation stateはGitHub checks等を正本にし、PR本文には判断に必要な意味だけ書く。
 
-release候補を選択しscope/current SHAをfreezeした後、release branch上でfull applicable quality gateを実行する。freeze中の新規ticket landingは禁止し、修正でSHAが変わった場合はapplicable gateを再実行する（[candidate review](./references/adaptive-release-batching.md)）。
+release候補のscope/SHAをfreeze後、release branchでfull gateと一時証跡棚卸し・メディア確認（[lifecycle](https://github.com/rebuildup/aude-skills/blob/main/skills/quality-gate/references/evidence-and-media-lifecycle.md)）を実行する。freeze中の新規landingは禁止し、SHA変化時は再実行する（[candidate review](./references/adaptive-release-batching.md)）。
 
 release PR:
 

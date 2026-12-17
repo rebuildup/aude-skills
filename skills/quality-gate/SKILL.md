@@ -546,20 +546,14 @@ stack predecessorがreview/rebase/updateで変化した場合、affected downstr
 
 ## 12. Release gate
 
-`release-x-y-z -> main` 前にcanonical release entry pointからticketより広いrelease-level verificationを行う。
+`release-x-y-z -> main` 前にcanonical release entry pointでrelease-level verificationを行う。
 
 必要に応じて:
 
-- full integration suite
-- clean production build/package
-- release artifact smoke test
-- critical user-journey E2E
-- supported browser/device/OS matrix
-- migration rehearsal
-- packaging/signing/notarization
-- deployment/IaC validation
-- upgrade/backward-compatibility
-- release-like environment smoke
+- full integration / build・package / release artifact smoke / critical E2E
+- supported browser/device/OS matrix / migration rehearsal
+- packaging・signing・notarization / deployment・IaC / upgrade互換性
+- 一時証跡の棚卸し・削除と恒久メディア契約（[evidence-and-media-lifecycle](references/evidence-and-media-lifecycle.md)）
 
 ## 13. PR readiness gate
 
