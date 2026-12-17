@@ -582,7 +582,7 @@ GitHub への Issue / PR review 投稿が権限・rate-limit・validation・own-
 
 ## 14. False green禁止
 
-actual executionとreported claimの照合（fail-closedと0件実行silent passの区別、CI event/ref一致、prose invariant乖離防止）は [gate-honesty](references/gate-honesty.md) に従う。
+actual executionとreported claimの照合（fail-closedと0件実行silent passの区別、CI event/ref一致、prose invariant乖離防止）は [gate-honesty](references/gate-honesty.md) に従う。harness hook の exit 2 差し戻し・gate 保護・Differential test / verify 運用は [harness-enforcement](references/harness-enforcement.md) に従う。
 
 禁止:
 
