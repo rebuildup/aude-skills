@@ -260,7 +260,7 @@ ownership、scope、stack position、review requirementが変わった場合はm
 
 PR title/body/review discussionには [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) を適用し、Select -> Compose -> Rereadを経てreader-oriented proseへ整える。
 
-Issue/PR title/body/review discussionは日本語を標準とする。
+Issue/PR title/body/review discussionは日本語を標準とする。自動レビューの役割分離・default branch 正本 `REVIEW.md`・Nit/ラウンド上限・再発バグ昇格は [review policy](references/review-policy.md) に従う。
 
 ## Independent ticket PR
 
