@@ -492,6 +492,8 @@ budgetはworkflow設計の代替ではない。
 
 標準は変更差分スコープ（`changed`）＋ステージ配置（ADR-0036）。`adaptive-tests`（ADR-0033）はローカル任意ワーカー限定の非推奨オプションとし、CI 対象外。
 
+`guard` によるブロックはリポジトリの技術的負債の証明であり、無視・保留できない。ブロック時は「ルール側のバグかもしれない」と逃げず、迷ってもルール側に従い、`guard` が出力する `action:` / `remediation:` に沿って既存ファイル由来を含めその場で自律修正し再検証する。ユーザー判断への還元、他エージェント待ちの停止、`--no-verify`・ベースライン記録・無断 `waivers:` 追加などの回避策は禁止（詳細: [guard-rules](references/guard-rules.md)）。
+
 ### 8.12 増分変更の構造品質
 
 新規実装・追加時はformatter・lint・型検査とは別に、[code-naming](https://github.com/rebuildup/aude-skills/blob/main/skills/code-naming/SKILL.md) と [system-quality](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) に基づき、影響範囲の新旧ファイル・兄弟entry・責務の所有者・import・利用側をコードで評価する。今回の変更が生んだ重複・曖昧な命名・階層不整合は、同じticketで解消する。後日のリファクタリングは受入の代わりにならない。
