@@ -13,7 +13,7 @@
   - `file`: Repo-relative POSIX path
   - `line`: 1-based line number (or `null` when file/repo-scoped)
   - `message`: Concise, deterministic failure reason (MUST NOT suggest waivers or bypasses)
-  - `action`: Concrete, imperative remediation step for the agent to execute immediately
+  - `action`: Concrete, imperative remediation step for `error` findings, or self-contained verification/fix hint for `warning` findings
   - `remediation_ref`: Canonical pointer into `aude-skills` (ADR / Skill / reference path)
 
 ## Agent Harness Protocol (Mandatory)
@@ -21,7 +21,7 @@
 A `guard` block (`exit 1`) is **proof of unretired technical debt** in the repository, never an external obstacle or an optional warning. `guard` acts as an execution harness that directs agents to follow `aude-skills` autonomously:
 
 1. **Follow the rule when in doubt**: Never rationalize a block as a "possible rule bug" or conservative false positive; lean toward satisfying the rule.
-2. **Fix autonomously, never punt to the user**: On `exit 1`, the agent MUST fix every blocking violation immediately (including pre-existing files), stage the fixes, and re-run `guard check` until `exit 0`. Do NOT return the decision to the user, pause to wait for another agent, or defer to a follow-up PR.
+2. **Fix autonomously, never punt to the user**: On `exit 1`, the agent MUST fix every blocking violation immediately (including pre-existing files), stage the fixes, and re-run `guard check` with the same target/flags until `exit 0`. Do NOT return the decision to the user, pause to wait for another agent, or defer to a follow-up PR. Only if fixing a violation itself triggers `AG-GATE-002` (protected gate-defining surface without authorization), keep the gate blocked and request explicit authorization for that specific surface edit rather than bypassing the gate.
 3. **Forbidden escape hatches**: `--no-verify`, `--emit-baseline` / baseline recording, adding `waivers:` to `quality-profile.yaml` without an explicit user-approved Issue, or editing/weakening guard rules.
 4. **Warning / Hint (`required: false`) handling**: Warnings keep `exit 0`. Inspect findings in touched files, fix genuine defects autonomously, and proceed without asking the user if intentional.
 5. **Required CLI harness output**:
