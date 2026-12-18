@@ -1,4 +1,30 @@
-# 適応的テストスケジューラー
+# Quality テンプレート（共通CIルーター契約 & ローカル任意補助）
+
+> **標準方針（[ADR-0038](../../docs/adr/ADR-0038.md)）**: 各リポジトリに分岐ロジックやテスト間引きテンプレートを手動コピーする運用は廃止した。標準構成は次の 2 点とし、`rebuildup/guard` が準拠を Fail-closed で監査する（ルール定義: [`guard-rules.md`](../../skills/quality-gate/references/guard-rules.md)）。
+> 1. **リポジトリ宣言契約（`quality-profile.yaml`）**: `docs` / `fast` / `integration` / `release` の各レーンコマンドと期限付き `waivers` のみを宣言する（スキーマ正本: [`verification-stage-placement.md`](../../skills/quality-gate/references/verification-stage-placement.md)）。
+> 2. **共通 CI ルーター委譲（`.github/workflows/ci.yml`）**: PR ごとの独自条件分岐を書かず、共通 Reusable Workflow / 共通ルーター CLI へ委譲し、`concurrency`（`cancel-in-progress: true`）を強制する。
+
+```yaml
+# .github/workflows/ci.yml（最小委譲テンプレート例）
+name: CI
+on:
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  route:
+    uses: rebuildup/aude-skills/.github/workflows/quality-router.yml@main
+    with:
+      profile: quality-profile.yaml
+```
+
+---
+
+## （非推奨・ローカル任意ワーカー限定）適応的テストスケジューラー（ADR-0033）
+
+> **注意**: 以下の `adaptive-tests.mts` はローカル任意ワーカー限定の実験的オプションであり、**CI ボトルネック解消や必須ゲート削減には使用しない**（[ADR-0033](../../docs/adr/ADR-0033.md) / [ADR-0038](../../docs/adr/ADR-0038.md)）。
 
 既存のテストコマンドを置き換えず、開発中の任意検証の実行頻度だけを調整する。adaptive-tests.mts は Bun または Node.js 22.18 以降でビルドなしに動作する、実行時依存パッケージ不要の TypeScript 参照実装。各プロジェクトのランナーとGit入力を確認して導入する。
 
