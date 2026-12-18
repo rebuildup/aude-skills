@@ -488,11 +488,9 @@ budgetはworkflow設計の代替ではない。
 
 ### 8.11 共通CIルーティング・guard監査（ADR-0038）
 
-各リポジトリの `ci.yml` に分岐や opt-in 間引きを手書きせず、共通CIルーターへ委譲する。リポジトリは `quality-profile.yaml` にレーン別コマンドと期限付き `waivers` のみ宣言し、`guard` が Fail-closed で監査する（[stage placement](references/verification-stage-placement.md)、[guard-rules](references/guard-rules.md)）。
+CI分岐は共通ルーターへ委譲し、リポジトリは `quality-profile.yaml`（`lanes` / 期限付き `waivers`）のみ宣言する。`adaptive-tests`（ADR-0033）はローカル任意限定・CI対象外（[stage placement](references/verification-stage-placement.md)）。
 
-標準は変更差分スコープ（`changed`）＋ステージ配置（ADR-0036）。`adaptive-tests`（ADR-0033）はローカル任意ワーカー限定の非推奨オプションとし、CI 対象外。
-
-`guard` によるブロックはリポジトリの技術的負債の証明であり、無視・保留できない。ブロック時は「ルール側のバグかもしれない」と逃げず、迷ってもルール側に従い、`guard` が出力する `action:` / `remediation:` に沿って既存ファイル由来を含めその場で自律修正し再検証する。ユーザー判断への還元、他エージェント待ちの停止、`--no-verify`・ベースライン記録・無断 `waivers:` 追加などの回避策は禁止（詳細: [guard-rules](references/guard-rules.md)）。
+`guard` のブロックは技術的負債の証明。迷ってもルール側に従い、`action:` に沿って自律修正・再検証する。ユーザー還元・待機・回避（`--no-verify` / baseline / 無断 `waivers:`）禁止（[guard-rules](references/guard-rules.md)）。
 
 ### 8.12 増分変更の構造品質
 
