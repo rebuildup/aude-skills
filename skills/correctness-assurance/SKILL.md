@@ -295,6 +295,8 @@ unverified / environment-dependent layer
 - unit/property testで十分な局所logic
 - proofを通すこと自体が目的化している
 
+TypeScript/JavaScript実装の有限状態・イベント順序・時間的性質を網羅検査する必要があり、既存手段で十分な保証を得られない場合は [TLA-tsの選択・実行条件](references/tla-ts.md) を参照する。通常の検証には追加しない。
+
 ## 9. Verification modelとruntime semanticsを照合する
 
 proofの前後で必ずmodel boundaryを確認する。
