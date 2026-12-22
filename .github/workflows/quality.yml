@@ -3,9 +3,15 @@ on:
   pull_request:
   push:
     branches: [main, 'release-*']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   deterministic:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -28,7 +34,9 @@ jobs:
         run: bun run quality:structure
       - name: Reject newly added Python scripts on PR diff
         if: github.event_name == 'pull_request'
-        run: node checks/gates/check-python.mts --base "${{ github.event.pull_request.base.sha }}" --head HEAD
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node checks/gates/check-python.mts --base "$BASE_SHA" --head HEAD
       - name: Check workflow gate honesty
         run: bun run quality:workflow-honesty
       - name: Test gate honesty and verify real execution count

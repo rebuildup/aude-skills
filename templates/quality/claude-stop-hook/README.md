@@ -4,14 +4,14 @@
 
 ## 構成
 
-- `on-stop.sh`: `CLAUDE_CODE_REMOTE=true` の隔離セッションで `scripts/check.sh` を実行し、失敗時に `exit 2` と stderr ログで差し戻す hook スクリプト
+- `handler.sh`: `CLAUDE_CODE_REMOTE=true` の隔離セッションで `scripts/check.sh` を実行し、失敗時に `exit 2` と stderr ログで差し戻す hook スクリプト
 - `settings.example.json`: gate 改ざん防止の `Edit` deny ルール、不可逆コマンドの `Bash` deny ルール、および `Stop` hook 登録例
-- `on-stop.test.sh`: `exit 0` / `exit 2` / ローカルスキップ / 上限打ち切り時の `BLOCKED` 出力を検証するテスト
+- `handler.test.sh`: `exit 0` / `exit 2` / ローカルスキップ / 上限打ち切り時の `BLOCKED` 出力を検証するテスト
 
 ## 導入
 
 1. 対象リポジトリの高速必須チェック（目安 2 分以内）を `scripts/check.sh` として用意し、同じチェックを CI でも条件なし（`if:` なし）で実行する。
-2. `on-stop.sh` を `.claude/hooks/on-stop.sh` へコピーし、実行権限を付与する。
+2. `handler.sh` を `.claude/hooks/on-stop.sh` へコピーし、実行権限を付与する。
 3. `settings.example.json` の `hooks.Stop` と `permissions.deny` を対象リポジトリの `.claude/settings.json` へ統合する（`.env` 等、git 管理外の機密ファイルに対する `Read` deny はプロジェクト固有に追加する）。
 4. `.tmp/` を `.gitignore` に登録しておく（試行回数・ログは `.tmp/claude-stop-hook/` に保存される）。
 
@@ -29,5 +29,5 @@
 ## テスト
 
 ```bash
-bash templates/quality/claude-stop-hook/on-stop.test.sh
+bash templates/quality/claude-stop-hook/handler.test.sh
 ```

@@ -47,7 +47,12 @@ function inventory(root: string, paths: string[]): Map<string, string> {
 export function changes(trusted: string, candidate: string): string[] {
   trusted = resolve(trusted);
   candidate = resolve(candidate);
-  const manifest = "quality-contract.json";
+  // `.config/` is the preferred manifest location (AG-DOC-002); the
+  // legacy root path remains accepted so existing contracts keep working.
+  const manifest = [".config/quality-contract.json", "quality-contract.json"].find(
+    (path) => stat(join(trusted, path)),
+  );
+  if (!manifest) throw Error("trusted contract manifest is missing");
   for (const root of [trusted, candidate]) {
     rejectSymlink(root);
     if (!stat(root)?.isDirectory())

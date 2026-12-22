@@ -74,3 +74,32 @@ test("misspelled trusted paths do not silently reduce protected scope", () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+test("config-directory manifest is preferred and still enforced symmetrically", () => {
+  const root = mkdtempSync(join(tmpdir(), "trusted-contract-"));
+  try {
+    for (const name of ["a", "b"]) {
+      mkdirSync(join(root, name, ".config"), { recursive: true });
+      mkdirSync(join(root, name, "rules"), { recursive: true });
+      writeFileSync(
+        join(root, name, ".config", "quality-contract.json"),
+        '["rules"]',
+      );
+      writeFileSync(join(root, name, "rules", "check.txt"), "required");
+    }
+    assert.deepEqual(changes(join(root, "a"), join(root, "b")), []);
+    writeFileSync(join(root, "b", "rules", "check.txt"), "changed");
+    assert.deepEqual(changes(join(root, "a"), join(root, "b")), [
+      "rules/check.txt",
+    ]);
+    // A candidate still on the legacy root location diverges from a
+    // trusted `.config/` manifest and must be reported, not skipped.
+    rmSync(join(root, "b", ".config"), { recursive: true });
+    writeFileSync(join(root, "b", "quality-contract.json"), '["rules"]');
+    writeFileSync(join(root, "b", "rules", "check.txt"), "required");
+    assert.deepEqual(changes(join(root, "a"), join(root, "b")), [
+      ".config/quality-contract.json",
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
