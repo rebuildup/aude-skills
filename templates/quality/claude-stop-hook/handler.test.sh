@@ -2,7 +2,7 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-hook_script="$script_dir/on-stop.sh"
+hook_script="$script_dir/handler.sh"
 
 tmp_root="$(mktemp -d)"
 trap 'rm -rf "$tmp_root"' EXIT
@@ -76,4 +76,4 @@ if ! grep -q '"systemMessage":"BLOCKED:' "$stdout_file"; then
   fail "expected BLOCKED systemMessage on stdout after max tries, got: $(cat "$stdout_file")"
 fi
 
-echo "PASS: claude-stop-hook/on-stop.test.sh"
+echo "PASS: claude-stop-hook/handler.test.sh"

@@ -393,12 +393,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run checks
         run: |
-          # Never use || true, || :, || exit 0, or set +e here
-          echo "running tests" # inline comment mentioning || true
+          # Never use || exit 0, ; exit 0, or set +e here
+          echo "running tests" # inline comment mentioning set +e
           node --test scripts/gate-honesty/suite.test.mts
 `;
   assert.deepEqual(checkWorkflowHonesty(commentsOnlyWorkflow, "comments.yml"), []);
-  assert.equal(stripShellComments("echo ok # || true\n# set +e\nrun_cmd"), "echo ok \n\nrun_cmd");
+  assert.equal(stripShellComments("echo ok # || exit 0\n# set +e\nrun_cmd"), "echo ok \n\nrun_cmd");
 
   // env:-level GITHUB_HEAD_REF / github.event.pull_request.head.* with default checkout -> FAIL
   const envHeadRefWorkflow = `

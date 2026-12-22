@@ -2,3 +2,6 @@
 .worktree.env.*
 node_modules/
 .tmp/
+.env
+.env.*
+!.env.example

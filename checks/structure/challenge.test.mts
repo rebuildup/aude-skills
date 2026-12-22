@@ -108,7 +108,7 @@ test("empty cases cannot claim success", () => {
 });
 test("timeout is an error rather than a killed mutation", () => {
   const root = fixture(
-    `import {readFileSync} from 'node:fs'; if(readFileSync('source.txt','utf8')==='invalid') while(true){}`,
+    `import {readFileSync} from 'node:fs'; if(readFileSync('source.txt','utf8')==='invalid') for(;;){}`,
   );
   const path = join(root, "cases.json");
   const suite = JSON.parse(readFileSync(path, "utf8"));
