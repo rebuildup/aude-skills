@@ -8,7 +8,11 @@ function stat(path: string) {
   try {
     return lstatSync(path);
   } catch (error) {
-    if (error instanceof Error && "code" in error && error.code === "ENOENT")
+    if (
+      error instanceof Error &&
+      "code" in error &&
+      (error.code === "ENOENT" || error.code === "ENOTDIR")
+    )
       return undefined;
     throw error;
   }
