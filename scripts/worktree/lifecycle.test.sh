@@ -34,6 +34,9 @@ mkdir -p "$R/.tmp"
 tmp=$(mktemp -d "$R/.tmp/worktree-contract.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 git -C "$tmp" init -q -b main
+# Fixture commits are not project commits; keep an ambient global
+# core.hooksPath (e.g. the installed guard hook) from auditing them.
+git -C "$tmp" config core.hooksPath "$tmp/.no-hooks"
 git -C "$tmp" -c user.name=eval -c user.email=eval@example.invalid commit -q --allow-empty -m init
 mkdir -p "$tmp/scripts/worktree"
 cp "$R/scripts/worktree/setup.sh" "$R/scripts/worktree/teardown.sh" "$tmp/scripts/worktree/"
@@ -91,6 +94,7 @@ if (cd "$tmp/bare-linked" && bash "$R/scripts/worktree/setup.sh"); then fail "ba
 # A separate Git directory is not the project root.
 separate="$tmp/separate checkout"
 git init -q -b main --separate-git-dir="$tmp/metadata" "$separate"
+git -C "$separate" config core.hooksPath "$separate/.no-hooks"
 git -C "$separate" -c user.name=eval -c user.email=eval@example.invalid commit -q --allow-empty -m init
 (cd "$separate" && bash "$R/scripts/worktree/setup.sh") || fail "separate git dir rejected"
 [ -f "$separate/.tmp/worktree.env" ] || fail "separate checkout state missing"
