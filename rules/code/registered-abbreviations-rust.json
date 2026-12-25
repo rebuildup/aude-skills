@@ -44,7 +44,17 @@
       }
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "path": "external/**",
+      "reason": "Vendored upstream source under external/ is producer-owned; only files registered in .config/vendor-attestation.json with matching sha256 are exempt, so unregistered or modified files remain fully checked.",
+      "contract": "vendored upstream source contract (attestation manifest)",
+      "attestation": {
+        "kind": "sha256-manifest",
+        "manifest": ".config/vendor-attestation.json"
+      }
+    }
+  ],
   "examples": {
     "valid": [
       {
