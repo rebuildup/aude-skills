@@ -8,11 +8,8 @@ import {
   DEFAULT_MAX_VIDEO_BYTES,
   evaluateMediaPaths,
   loadMediaPolicy,
-<<<<<<<< HEAD:checks/gates/media-assets.test.mts
 } from './media-assets.mts';
-========
-} from './checkMediaAssets.mts';
->>>>>>>> f77a4ac (fix(repo): guard hygiene for workflows, naming, and contract placement):checks/gates/checkMediaAssets.test.mts
+} from './media-assets.mts';
 
 function withTempDir(fn: (dir: string) => void): void {
   const dir = mkdtempSync(join(tmpdir(), 'media-assets-test-'));
