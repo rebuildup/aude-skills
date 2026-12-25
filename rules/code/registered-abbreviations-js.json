@@ -28,21 +28,44 @@
             "id": "javascript-registered-long-form-token",
             "language": "JavaScript",
             "rule": {
-              "any": [
+              "all": [
                 {
-                  "kind": "identifier"
+                  "any": [
+                    {
+                      "kind": "identifier"
+                    },
+                    {
+                      "kind": "property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier"
+                    },
+                    {
+                      "kind": "shorthand_property_identifier_pattern"
+                    }
+                  ],
+                  "regex": "(?:^|[^\\p{L}\\p{N}])(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}])|(?:[a-z0-9_])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|(?:[A-Z])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|^(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|^(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|(?:^|[^\\p{L}\\p{N}])(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])|^(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])"
                 },
                 {
-                  "kind": "property_identifier"
-                },
-                {
-                  "kind": "shorthand_property_identifier"
-                },
-                {
-                  "kind": "shorthand_property_identifier_pattern"
+                  "not": {
+                    "any": [
+                      {
+                        "inside": {
+                          "kind": "member_expression",
+                          "field": "property"
+                        }
+                      },
+                      {
+                        "kind": "property_identifier",
+                        "inside": {
+                          "kind": "pair",
+                          "field": "key"
+                        }
+                      }
+                    ]
+                  }
                 }
-              ],
-              "regex": "(?:^|[^\\p{L}\\p{N}])(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}])|(?:[a-z0-9_])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|(?:[A-Z])(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[A-Z_])|^(?:configuration|configurations|repository|repositories|initialization|initializations|environment|environments|temporary|temporaries|identifier|identifiers|specification|specifications|synchronization|synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|^(?:Configuration|Configurations|Repository|Repositories|Initialization|Initializations|Environment|Environments|Temporary|Temporaries|Identifier|Identifiers|Specification|Specifications|Synchronization|Synchronizations)(?:$|[^\\p{L}\\p{N}]|[A-Z])|(?:^|[^\\p{L}\\p{N}])(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])|^(?:CONFIGURATION|CONFIGURATIONS|REPOSITORY|REPOSITORIES|INITIALIZATION|INITIALIZATIONS|ENVIRONMENT|ENVIRONMENTS|TEMPORARY|TEMPORARIES|IDENTIFIER|IDENTIFIERS|SPECIFICATION|SPECIFICATIONS|SYNCHRONIZATION|SYNCHRONIZATIONS)(?:$|[^\\p{L}\\p{N}])"
+              ]
             }
           }
         ]
@@ -58,6 +81,15 @@
         "kind": "sha256-manifest",
         "manifest": "docs/evidence/**/attestation.json"
       }
+    },
+    {
+      "path": "external/**",
+      "reason": "Vendored upstream source under external/ is producer-owned; only files registered in .config/vendor-attestation.json with matching sha256 are exempt, so unregistered or modified files remain fully checked.",
+      "contract": "vendored upstream source contract (attestation manifest)",
+      "attestation": {
+        "kind": "sha256-manifest",
+        "manifest": ".config/vendor-attestation.json"
+      }
     }
   ],
   "examples": {
@@ -65,6 +97,18 @@
       {
         "path": "src/repo.js",
         "content": "export function loadRepo() {}"
+      },
+      {
+        "path": "src/config.ts",
+        "content": "export const testConfig = { environment: 'jsdom' };"
+      },
+      {
+        "path": "src/ast.ts",
+        "content": "ts.isIdentifier(node);"
+      },
+      {
+        "path": "src/touch.ts",
+        "content": "const touch = { identifier: 0 };"
       }
     ],
     "invalid": [
