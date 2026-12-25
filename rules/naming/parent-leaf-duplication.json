@@ -158,6 +158,16 @@
         "kind": "sha256-manifest",
         "manifest": "docs/evidence/**/attestation.json"
       }
+    },
+    {
+      "path": "docs/results/**",
+      "reason": "Per-issue evidence artifact basenames repeat grouping tokens by generation contract and are referenced by evidence reports.",
+      "contract": "evidence archive generation contract"
+    },
+    {
+      "path": "provider/evidence/**",
+      "reason": "Evidence log basenames repeat grouping tokens by generation contract and are referenced by verification reports.",
+      "contract": "evidence generation contract"
     }
   ],
   "examples": {

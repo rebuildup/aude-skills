@@ -1,0 +1,40 @@
+schema_version: 1
+profile_version: 0.1.0
+updated_at: "2026-12-26"
+status: initial-scaffold
+
+# aude-skills 契約 (verification-stage-placement.md / guard-rules.md) の
+# レーン宣言。guard の AG-CI-002 が fast / integration の宣言と参照先
+# script の存在を検証する。
+lanes:
+  fast: "bun run quality:structure"
+  integration: "bun run test:system-quality"
+
+waivers:
+  - rule_id: "AG-TMP-001"
+    reason: >-
+      The root .gitignore intentionally does not list `.tmp/` because this
+      repository predates the temporary-artifacts convention adoption; the
+      remediation is tracked as repo debt under the whole-index audit issue.
+    issue: "rebuildup/aude-skills#357"
+    expires: "2027-03-31"
+    paths:
+      - ".gitignore"
+  - rule_id: "AG-DOC-002"
+    reason: >-
+      Section README.md files under formal/, organization/, rules/, scripts/,
+      and templates/ are directory indexes required by the repository's own
+      documentation layout, not duplicated root entry documents; tracked as
+      repo debt under the whole-index audit issue.
+    issue: "rebuildup/aude-skills#357"
+    expires: "2027-03-31"
+    paths:
+      - "formal/README.md"
+      - "organization/README.md"
+      - "rules/README.md"
+      - "scripts/delivery-status/README.md"
+      - "scripts/review-findings/README.md"
+      - "templates/agent-routing/README.md"
+      - "templates/quality/README.md"
+      - "templates/quality/claude-hooks/README.md"
+      - "templates/supervisor-boundary/README.md"

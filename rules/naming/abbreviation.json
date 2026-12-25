@@ -47,6 +47,16 @@
       "path": "rules/**",
       "reason": "Rule file names are contract identifiers derived from rule IDs and cannot be renamed independently of the catalog.",
       "contract": "guard rule catalog contract"
+    },
+    {
+      "path": "docs/results/**",
+      "reason": "Evidence artifact basenames are assigned by capture/evidence tooling (e.g., environment.log) and referenced by reports.",
+      "contract": "evidence generation contract"
+    },
+    {
+      "path": "provider/evidence/**",
+      "reason": "Evidence log basenames are assigned by evidence tooling and referenced by verification reports.",
+      "contract": "evidence generation contract"
     }
   ],
   "examples": {

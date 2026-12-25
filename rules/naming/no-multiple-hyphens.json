@@ -133,6 +133,21 @@
       "path": "plugins/*/bin/*",
       "reason": "Bundled platform binaries keep the npm optional-dependency package naming (name-os-arch) that publish tooling and the plugin shim resolve by.",
       "contract": "npm platform package naming"
+    },
+    {
+      "path": "docs/results/**",
+      "reason": "Per-issue verification evidence archives keep tool-assigned basenames that encode scenario and run identity and are referenced by evidence reports; renaming them would falsify provenance.",
+      "contract": "evidence archive generation contract"
+    },
+    {
+      "path": "provider/evidence/**",
+      "reason": "Provider evidence logs are generated artifacts whose names are assigned by the evidence tooling and referenced by verification reports.",
+      "contract": "evidence generation contract"
+    },
+    {
+      "path": "patches/**",
+      "reason": "Patch queue files follow the git format-patch NNNN-slug.patch convention mandated by the patch-management workflow.",
+      "contract": "git format-patch naming contract"
     }
   ],
   "examples": {
