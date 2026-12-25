@@ -9,7 +9,6 @@ import {
   evaluateMediaPaths,
   loadMediaPolicy,
 } from './media-assets.mts';
-} from './media-assets.mts';
 
 function withTempDir(fn: (dir: string) => void): void {
   const dir = mkdtempSync(join(tmpdir(), 'media-assets-test-'));
