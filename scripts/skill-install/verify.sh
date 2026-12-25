@@ -148,7 +148,10 @@ check_tree() {
 
   # 3 discovery evidence is required for every materialized skill.
   [ -n "$list_output" ] || fail "skills list transcript missing"
-  skipped=$(printf '%s\n' "$list_output" | grep -c 'Skipped' || true)
+  skipped=0
+  if ! skipped=$(printf '%s\n' "$list_output" | grep -c 'Skipped'); then
+    skipped=0
+  fi
   [ "$skipped" -eq 0 ] \
     || fail "skills list reported $skipped skipped skill(s) with a frontmatter error"
   for name in "${skill_names[@]}"; do

@@ -47,7 +47,10 @@ function inventory(root: string, paths: string[]): Map<string, string> {
 export function changes(trusted: string, candidate: string): string[] {
   trusted = resolve(trusted);
   candidate = resolve(candidate);
-  const manifest = "quality-contract.json";
+  const manifestCandidates = [".config/quality-contract.json", "quality-contract.json"];
+  const manifest =
+    manifestCandidates.find((rel) => stat(join(trusted, rel))) ??
+    manifestCandidates[0];
   for (const root of [trusted, candidate]) {
     rejectSymlink(root);
     if (!stat(root)?.isDirectory())

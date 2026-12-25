@@ -8,7 +8,7 @@ import {
   DEFAULT_MAX_VIDEO_BYTES,
   evaluateMediaPaths,
   loadMediaPolicy,
-} from './check-media-assets.mts';
+} from './checkMediaAssets.mts';
 
 function withTempDir(fn: (dir: string) => void): void {
   const dir = mkdtempSync(join(tmpdir(), 'media-assets-test-'));

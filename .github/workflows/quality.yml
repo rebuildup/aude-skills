@@ -3,8 +3,12 @@ on:
   pull_request:
   push:
     branches: [main, 'release-*']
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   deterministic:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     permissions:
       contents: read

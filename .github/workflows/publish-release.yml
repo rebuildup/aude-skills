@@ -4,15 +4,16 @@ on:
     types: [closed]
 permissions:
   contents: read
+concurrency:
+  group: publish-release-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   publish:
     if: ${{ github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main' && startsWith(github.event.pull_request.head.ref, 'release-') && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    concurrency:
-      group: publish-release-${{ github.event.pull_request.number }}
-      cancel-in-progress: false
+    timeout-minutes: 10
     steps:
       - name: Verify merged release and publish GitHub Release
         env:

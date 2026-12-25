@@ -29,5 +29,5 @@
 ## テスト
 
 ```bash
-bash templates/quality/claude-stop-hook/on-stop.test.sh
+bash templates/quality/claude-hooks/on-stop.test.sh
 ```
