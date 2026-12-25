@@ -4,7 +4,9 @@
   "summary": "Delegate identifier, unused-binding, reference, and lint enforcement to the repository's existing analyzers (oxlint, Biome, Clippy, ast-grep) using only rules those tools actually implement. Semantic judgments that no existing rule or explicit syntax pattern can express are declared unsupported rather than claimed.",
   "rationale": "Reimplementing language analysis inside guard produces false positives and duplicated maintenance; existing analyzers own parsing, and guard owns only which rules are mandatory.",
   "scope": {
-    "include": ["**/*.{ts,tsx,js,jsx,mjs,cjs,rs,py,go,java,kt,swift}"],
+    "include": [
+      "**/*.{ts,tsx,js,jsx,mjs,cjs,rs,py,go,java,kt,swift}"
+    ],
     "exclude": [
       "node_modules/**",
       "target/**",
@@ -19,18 +21,38 @@
       "engine": "external",
       "adapter": "oxlint",
       "granularity": "project-global",
-      "requires": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
+      "requires": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.js",
+        "**/*.jsx",
+        "**/*.mjs",
+        "**/*.cjs"
+      ],
       "config": {
-        "rules": ["eslint/no-debugger", "eslint/no-unused-vars", "eslint/no-var", "eslint/eqeqeq", "eslint/prefer-const"]
+        "rules": [
+          "eslint/no-debugger",
+          "eslint/no-unused-vars",
+          "eslint/no-var",
+          "eslint/eqeqeq",
+          "eslint/prefer-const"
+        ]
       }
     },
     {
       "engine": "external",
       "adapter": "clippy",
       "granularity": "project-global",
-      "requires": ["**/Cargo.toml"],
+      "requires": [
+        "**/Cargo.toml"
+      ],
       "config": {
-        "lints": ["clippy::all", "non_camel_case_types", "non_snake_case", "non_upper_case_globals"]
+        "lints": [
+          "clippy::all",
+          "non_camel_case_types",
+          "non_snake_case",
+          "non_upper_case_globals"
+        ]
       }
     }
   ],
@@ -43,14 +65,31 @@
         "kind": "sha256-manifest",
         "manifest": "docs/evidence/**/attestation.json"
       }
+    },
+    {
+      "path": "external/**",
+      "reason": "Vendored upstream source under external/ is producer-owned; only files registered in .config/vendor-attestation.json with matching sha256 are exempt, so unregistered or modified files remain fully checked.",
+      "contract": "vendored upstream source contract (attestation manifest)",
+      "attestation": {
+        "kind": "sha256-manifest",
+        "manifest": ".config/vendor-attestation.json"
+      }
     }
   ],
   "examples": {
     "valid": [
-      { "path": "src/status.ts", "content": "export function status(): string {\n  return 'ok';\n}", "note": "passes the configured analyzer rules" }
+      {
+        "path": "src/status.ts",
+        "content": "export function status(): string {\n  return 'ok';\n}",
+        "note": "passes the configured analyzer rules"
+      }
     ],
     "invalid": [
-      { "path": "src/status.ts", "content": "const unused = 1;\nexport function status() { return unused; }", "note": "illustrative only; actual rule set is per-adapter" }
+      {
+        "path": "src/status.ts",
+        "content": "const unused = 1;\nexport function status() { return unused; }",
+        "note": "illustrative only; actual rule set is per-adapter"
+      }
     ]
   },
   "message": "{path}: violates the configured analyzer rule set",
