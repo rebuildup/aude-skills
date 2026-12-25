@@ -76,4 +76,8 @@ if ! grep -q '"systemMessage":"BLOCKED:' "$stdout_file"; then
   fail "expected BLOCKED systemMessage on stdout after max tries, got: $(cat "$stdout_file")"
 fi
 
+<<<<<<<< HEAD:templates/quality/claude-hooks/handler.test.sh
 echo "PASS: claude-stop-hook/handler.test.sh"
+========
+echo "PASS: claude-hooks/on-stop.test.sh"
+>>>>>>>> f77a4ac (fix(repo): guard hygiene for workflows, naming, and contract placement):templates/quality/claude-hooks/on-stop.test.sh
