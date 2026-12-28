@@ -9,7 +9,7 @@ type Sync = {enabled:boolean, githubRepo:string|null, paused:unknown[], ready:bo
 type Ref = {headRefName:string, headRefOid:string, baseRefName:string, baseRefOid:string}
 type Snapshot = {
   binding: Binding, urls:string[], branch:string, sha:string, remoteSha:string,
-  permission:boolean, sync?:Sync, pr?:Ref, mirror?:Ref, linked?:boolean, frozen?:boolean
+  permission:boolean, sync?:Sync, pr?:Ref, mirror?:Ref, linked?:boolean, frozen?:boolean, predecessor?:string
 }
 function validateDestination(binding:Binding,urls:string[]) {
   const {mode,repo} = binding
@@ -47,7 +47,12 @@ export function route(state:Snapshot, action:string) {
   assert(['issue-create','issue-edit','pr-draft','pr-ready'].includes(action), 'landing requires separate gates and release authorization')
   assert(state.frozen === false, 'freeze must be excluded')
   assert(/^\d+$/.test(branch) || (branch === 'main' && action === 'issue-create'), 'ticket only')
-  if (action === 'pr-ready') assert(pr && /^release-\d+-\d+-\d+$/.test(pr.baseRefName), 'verify ticket PR')
+  if (action === 'pr-ready') {
+    assert(pr, 'missing PR')
+    const stacked = /^\d+$/.test(pr.baseRefName) && pr.baseRefName !== branch &&
+      state.predecessor === pr.baseRefName
+    assert(stacked || /^release-\d+-\d+-\d+$/.test(pr.baseRefName), 'verify ticket PR')
+  }
   return {cli,repo,branch,sha,action}
 }
 
@@ -74,7 +79,8 @@ function bindingFor(url:string): Binding {
   assert(!git('diff','--name-only','HEAD','--',file), 'uncommitted binding')
   if (git('ls-files','--',file)) {
     const body = readFileSync(file,'utf8')
-    assert.equal(body.replaceAll('\r\n','\n'),git('show','HEAD:' + file) + '\n', 'uncommitted binding')
+    const committed = execFileSync('git',['show','HEAD:' + file],{encoding:'utf8',timeout:30000})
+    assert.equal(body.replaceAll('\r\n','\n'),committed.replaceAll('\r\n','\n'), 'uncommitted binding')
     return JSON.parse(body)
   }
   assert(!existsSync(file) && !git('status','--porcelain','--ignored','--',file), 'untracked binding')
@@ -114,7 +120,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   try {
     const snapshot = inspect()
     const evidence = process.argv[2] ? JSON.parse(readFileSync(process.argv[2],'utf8')) : {}
-    const {linked,frozen} = evidence
+    const {linked,frozen,predecessor} = evidence
     const {mode,repo} = snapshot.binding
     const pull = (cli:string, number:unknown) => {
       assert(typeof number === 'number' && Number.isSafeInteger(number) && number > 0)
@@ -126,7 +132,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     }
     const pr = evidence.pr === undefined ? undefined : pull(mode === 'native' ? 'src' : 'gh',evidence.pr)
     const mirror = mode === 'sync' && evidence.mirror !== undefined ? pull('src',evidence.mirror) : undefined
-    console.log(JSON.stringify(route({...snapshot,pr,mirror,linked,frozen},process.argv[3] ?? 'read')))
+    console.log(JSON.stringify(route({...snapshot,pr,mirror,linked,frozen,predecessor},process.argv[3] ?? 'read')))
   } catch {
     console.error('Unverified route. Stop writes and reconcile binding, permissions, refs and evidence.')
     process.exitCode = 1

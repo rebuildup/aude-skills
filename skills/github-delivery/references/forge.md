@@ -10,7 +10,7 @@
 
 mode は github、sync、native のいずれか。sync は同一 owner/name の GitHub origin と明示リンク済み Source を要求する。native は source.tanstack.com/@owner/project の非 import だけ。切替は別途承認する。ticket で binding を変更してはならない。実行時に origin HEAD の tree と設定の有無・blob を照合する。未取得なら fetch 後に再確認する。複数 remote、push 先相違、未知 host、detached HEAD、remote branch と SHA の不一致、Source の import または権限不明は停止する。現実装の native は sha1 と管理権限を確認できる場合に限定する。
 
-`node <skill>/scripts/route.mts evidence.json pr-ready` は判断補助であり書き込みを実行しない。操作は read、issue-create、issue-edit、pr-draft、pr-ready。evidence は作業用ディレクトリで都度生成し、freeze がないことを確認した場合だけ frozen=false。pr は正本の PR 番号。CLI で最新の headRefName、headRefOid、baseRefName、baseRefOid と open 状態を照合する。sync の repo 閲覧と GitHub での新規作成は既存 item の証跡なしで判断できる。既存 item の操作は両側の PR を照会し、公式リンクを照合して linked=true、Source 側の PR 番号を mirror に記録する。番号・タイトルだけでは不可。根拠が取れない場合は照合のみ。判断結果を保存して後日再利用しない。main からの新規 Issue は閲覧経路で正本を確認し、以下の手順で権限・作成結果を照合する。
+`node <skill>/scripts/route.mts evidence.json pr-ready` は判断補助であり書き込みを実行しない。操作は read、issue-create、issue-edit、pr-draft、pr-ready。evidence は作業用ディレクトリで都度生成し、freeze がないことを確認した場合だけ frozen=false。pr は正本の PR 番号。stack は直前の依存 Issue を照合し、その番号を predecessor に文字列で指定する。CLI で最新の headRefName、headRefOid、baseRefName、baseRefOid と open 状態を照合する。sync の repo 閲覧と GitHub での新規作成は既存 item の証跡なしで判断できる。既存 item の操作は両側の PR を照会し、公式リンクを照合して linked=true、Source 側の PR 番号を mirror に記録する。番号・タイトルだけでは不可。根拠が取れない場合は照合のみ。判断結果を保存して後日再利用しない。main からの新規 Issue は閲覧経路で正本を確認し、以下の手順で権限・作成結果を照合する。
 
 ## 実行
 

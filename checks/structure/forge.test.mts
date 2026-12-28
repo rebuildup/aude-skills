@@ -40,5 +40,13 @@ test('native requires non-import and verified rights',()=>{
 })
 test('routing never grants release landing authority',()=>{
   for(const state of [base,native,linked])
-    assert.throws(()=>route({...state,branch:pr.baseRefName},'release-merge'))
+    assert.throws(()=>route(state,'release-merge'),/release authorization/)
+})
+
+test('only a verified immediate predecessor can be a stacked base',()=>{
+  const stack = {...base,pr:{...pr,baseRefName:'16'}}
+  assert.equal(route({...stack,predecessor:'16'},'pr-ready').cli,'gh')
+  assert.throws(()=>route(stack,'pr-ready'),/verify ticket PR/)
+  assert.throws(()=>route({...stack,predecessor:'15'},'pr-ready'),/verify ticket PR/)
+  assert.throws(()=>route({...base,pr:{...pr,baseRefName:'main'},predecessor:'main'},'pr-ready'))
 })

@@ -1,6 +1,6 @@
 # Release-driven solo development profile
 
-正本は project ごとに一つ。既定は GitHub。明示した TanStack Source native では GitHub 固有手順を [対応表](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/references/forge.md) の検証済み操作に限って置換する。同期コピーから正本を推定しない。保証不足は停止する。
+正本は project ごとに一つ。既定は GitHub。明示した TanStack Source native では GitHub 固有手順を [対応表](../../skills/github-delivery/references/forge.md) の検証済み操作に限って置換する。同期コピーから正本を推定しない。保証不足は停止する。
 
 
 - Status: Current default
@@ -18,16 +18,16 @@
 ### Source and implementation state
 
 - Git: source stateのcanonical authority
-- GitHub Issues: durable implementation scope / acceptance criteria / dependency state
-- GitHub Pull Requests: review / candidate integration / validation evidence
+- 選択した forge の Issues: durable implementation scope / acceptance criteria / dependency state
+- 選択した forge の Pull Requests: review / candidate integration / validation evidence
 - `main`: released/integrated source state
 - `release-x-y-z`: current release integration line
 
 ### Release planning
 
-- GitHub Milestones / release-tracking Issues / committed release records: release goal / target date / health / portfolio view
+- GitHub 既定経路では GitHub Milestones / release-tracking Issues / committed release records: release goal / target date / health / portfolio view
 - [single-forge source of truth](../../docs/specs/github-only-source-of-truth.md)に従い、外部control plane・mirror・二重正本を要求しない
-- implementation/dependency factsはGitHub側のownershipを維持する
+- 実装・依存関係の正本は選択した forge に限定する。native の依存操作は同等性が確認できるまで停止し、GitHub に複製しない。
 
 ### Optional activity coordination
 
