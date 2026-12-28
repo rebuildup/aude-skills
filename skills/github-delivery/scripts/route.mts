@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { isAbsolute, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
@@ -20,42 +21,51 @@ function validateDestination(binding:Binding,urls:string[]) {
   const origins = ['https://' + host + '/' + path, 'git@' + host + ':' + path]
   assert(urls.length === 2 && urls.every(url => origins.includes(url.replace(/\.git$/, ''))), 'ambiguous remote')
 }
-export function route(state:Snapshot, action:string) {
-  const {binding, urls, branch, sha, remoteSha, permission, sync, pr, mirror} = state
+type Evidence = {
+  issue?:number, pr?:number, base?:string, baseSha?:string, predecessor?:string,
+  frozen?:boolean, mirror?:number, linked?:boolean, pendingWrite?:boolean,
+  itemOrigin?:'github'|'native', session?:string
+}
+const oid = /^[a-f0-9]{40}$/
+function numberOf(value:unknown) {
+  assert(typeof value === 'number' && Number.isSafeInteger(value) && value > 0,'missing item number')
+  return value
+}
+export function route(state:Snapshot & EvidenceTarget, action:string) {
+  const {binding,urls,branch,sha,remoteSha,permission,sync,pr} = state
   validateDestination(binding,urls)
   const {mode,repo} = binding
   const native = mode === 'native'
-  assert(branch && /^[a-f0-9]{40}$/.test(sha) && sha === remoteSha, 'stale branch')
-  assert(permission === true, 'permission unverified')
-  if (native) assert(sync?.enabled === false && sync.githubRepo === null, 'import or sync')
-  if (mode === 'sync') {
-    assert(sync?.enabled === true && sync.ready === true && sync.githubRepo === repo &&
-      sync.paused.length === 0 && sync.warnings.length === 0, 'unhealthy sync')
-    if (!pr && !mirror && state.linked === undefined) {
-      if (action === 'read') return {cli:'gh',repo,branch,sha,action}
-      assert(action === 'issue-create' || action === 'pr-draft', 'item evidence required')
-    } else {
-      assert(state.linked === true && pr && mirror, 'unlinked item')
-      for (const key of ['headRefName','headRefOid','baseRefName','baseRefOid'] as const)
-        assert(pr[key] && pr[key] === mirror[key], 'mirror mismatch')
-    }
-  }
-  if (pr) assert(pr.headRefName === branch && pr.headRefOid === sha &&
-    /^[a-f0-9]{40}$/.test(pr.baseRefOid) && pr.baseRefName, 'PR mismatch')
+  if (native) assert(sync?.enabled === false && sync.githubRepo === null,'import or sync')
   const cli = native ? 'src' : 'gh'
-  if (action === 'read') return {cli,repo,branch,sha,action}
-  assert(['issue-create','issue-edit','pr-draft','pr-ready'].includes(action), 'landing requires separate gates and release authorization')
-  assert(state.frozen === false, 'freeze must be excluded')
-  assert(/^\d+$/.test(branch) || (branch === 'main' && action === 'issue-create'), 'ticket only')
-  if (action === 'pr-ready') {
-    assert(pr, 'missing PR')
-    const stacked = /^\d+$/.test(pr.baseRefName) && pr.baseRefName !== branch &&
-      state.predecessor === pr.baseRefName
-    assert(stacked || /^release-\d+-\d+-\d+$/.test(pr.baseRefName), 'verify ticket PR')
+  const result = {cli,repo,branch,sha,action,advisory:true,authorized:false}
+  assert(oid.test(sha),'invalid HEAD')
+  if (action === 'read') return result
+  assert(['issue-create','issue-edit','pr-draft','pr-ready'].includes(action),'landing requires separate gates and release authorization')
+  assert(permission === true,'permission unverified')
+  assert(!state.pendingWrite && state.mirror === undefined && state.linked === undefined,'reconcile prior projection action')
+  assert(state.itemOrigin === undefined || state.itemOrigin === (native?'native':'github'),'wrong authority')
+  if (action === 'issue-create') return result
+  if (action === 'issue-edit') {
+    assert(state.issue?.state === 'OPEN','open canonical issue required')
+    return {...result,issue:numberOf(state.issue.number)}
   }
-  return {cli,repo,branch,sha,action}
+  assert(state.frozen === false,'freeze must be excluded')
+  assert(sha === remoteSha,'stale branch')
+  const agent = native && state.session && /^[\w-]+$/.test(state.session) &&
+    branch === 'agent/'+state.session+'/'+numberOf(state.issue?.number)
+  assert(/^\d+$/.test(branch) || agent,'ticket only')
+  assert(pr && pr.headRefName === branch && pr.headRefOid === sha && oid.test(pr.baseRefOid),'PR mismatch')
+  const stacked = /^\d+$/.test(pr.baseRefName) && pr.baseRefName !== branch &&
+    state.predecessor === pr.baseRefName
+  assert(stacked || /^release-\d+-\d+-\d+$/.test(pr.baseRefName),'verify ticket PR')
+  return {...result,base:pr.baseRefName,baseSha:pr.baseRefOid,
+    claims:{predecessor:state.predecessor,frozen:state.frozen,session:state.session}}
 }
 
+type EvidenceTarget = Pick<Evidence,'pendingWrite'|'itemOrigin'|'session'> & {
+  issue?:{number:number,state:string}
+}
 function run(command:string, ...args:string[]) {
   const options = {encoding:'utf8', timeout:30000, stdio:'pipe'} as const
   if (command === 'src' && process.platform === 'win32') {
@@ -64,22 +74,24 @@ function run(command:string, ...args:string[]) {
     const home = process.env.MISE_DATA_DIR ?? resolve(local,'mise')
     assert(isAbsolute(home))
     const shim = resolve(home,'shims/src.exe')
-    const entry = resolve(local,'TanStackSource/bin/src.mjs')
+    const managed = resolve(homedir(),'.local/share/pc-setup/source/active.mjs')
+    const entry = existsSync(managed) ? managed : resolve(local,'TanStackSource/bin/src.mjs')
     const target = existsSync(shim) ? shim : entry
     const rel = relative(process.cwd(),target)
     assert(isAbsolute(rel) || rel.startsWith('..\\'), 'untrusted launcher')
     return target === shim ? execFileSync(shim,args,options).trim() :
       execFileSync(process.execPath,[entry,...args],options).trim()
   }
-  return execFileSync(command,args,options).trim()
+  const stdout = execFileSync(command,args,options)
+  return command === 'git' && args[0] === 'show' ? stdout : stdout.trim()
 }
-const git = (...args:string[]) => run('git', ...args)
-function bindingFor(url:string): Binding {
+
+function bindingFor(url:string,git:(...args:string[])=>string, read:(file:string)=>string): Binding {
   const file = '.config/forge.json'
   assert(!git('diff','--name-only','HEAD','--',file), 'uncommitted binding')
   if (git('ls-files','--',file)) {
-    const body = readFileSync(file,'utf8')
-    const committed = execFileSync('git',['show','HEAD:' + file],{encoding:'utf8',timeout:30000})
+    const body = read(file)
+    const committed = git('show','HEAD:' + file)
     assert.equal(body.replaceAll('\r\n','\n'),committed.replaceAll('\r\n','\n'), 'uncommitted binding')
     return JSON.parse(body)
   }
@@ -88,51 +100,71 @@ function bindingFor(url:string): Binding {
   assert(match, 'explicit binding required')
   return {mode:'github',repo:match[1]}
 }
-export function inspect() {
+export function inspect(action = 'read', evidence:Evidence = {}, call:typeof run = run, read = (path:string)=>readFileSync(path,'utf8')) {
+  const git = (...args:string[]) => call('git', ...args)
+  const needsRefs = action === 'pr-draft' || action === 'pr-ready'
   assert.equal(git('rev-parse','--show-prefix'),'','run at repository root')
   assert.equal(git('remote'),'origin','multiple remotes need reconciliation')
   const urls = [git('remote','get-url','--all','origin'),git('remote','get-url','--push','--all','origin')]
-  const binding = bindingFor(urls[0])
-  const branch = git('symbolic-ref','--short','HEAD')
+  const binding = bindingFor(urls[0],git,read)
+  const branch = git('rev-parse','--abbrev-ref','HEAD')
   const sha = git('rev-parse','HEAD')
   const {mode,repo} = binding
   validateDestination(binding, urls)
   const native = mode === 'native'
-  if (mode !== 'github') assert(!process.env.SRC_HOST || process.env.SRC_HOST === 'source.tanstack.com')
+  if (native) assert(!process.env.SRC_HOST || process.env.SRC_HOST === 'source.tanstack.com')
   const defaultSha = git('ls-remote','--exit-code','origin','HEAD').split('\t')[0]
   assert(/^[a-f0-9]{40}$/.test(defaultSha))
   const entry = (ref:string) => git('ls-tree',ref,'--','.config/forge.json')
   assert.equal(entry(sha),entry(defaultSha),'binding differs from published default')
-  const remoteSha = git('ls-remote','--exit-code','origin','refs/heads/'+branch).split('\t')[0]
-  const snapshot: Snapshot = {binding,urls,branch,sha,remoteSha,permission:false}
-  const info = JSON.parse(native ?
-    run('src','repo','view',repo,'--json','nameWithOwner,objectFormat,viewerCanAdminister') :
-    run('gh','repo','view','github.com/'+repo,'--json','nameWithOwner,viewerPermission'))
+  const remote = (name:string) => {
+    git('check-ref-format','refs/heads/'+name)
+    const ref = 'refs/heads/'+name
+    const [value,actual] = git('ls-remote','--exit-code','origin',ref).split('\t')
+    assert(actual === ref && oid.test(value))
+    return value
+  }
+  const cli = native?'src':'gh'
+  const target = native?repo:'github.com/'+repo
+  const info = JSON.parse(call(cli,'repo','view',target,'--json',native?
+    'nameWithOwner,objectFormat,viewerCanAdminister':'nameWithOwner,viewerPermission'))
   assert.equal(info.nameWithOwner,repo)
-  snapshot.permission = native ? info.objectFormat === 'sha1' && info.viewerCanAdminister === true :
-    ['ADMIN','MAINTAIN','WRITE'].includes(info.viewerPermission)
-  if (mode !== 'github') snapshot.sync = JSON.parse(run('src','github-sync','status','-R',repo,
+  if (native) assert.equal(info.objectFormat,'sha1')
+  const snapshot: Snapshot & EvidenceTarget = {
+    binding,urls,branch,sha,remoteSha:needsRefs?remote(branch):'',
+    permission:native?info.viewerCanAdminister === true:['ADMIN','MAINTAIN','WRITE'].includes(info.viewerPermission),
+    frozen:evidence.frozen, predecessor:evidence.predecessor, session:evidence.session,
+    pendingWrite:evidence.pendingWrite, itemOrigin:evidence.itemOrigin,linked:evidence.linked
+  }
+  if (native) snapshot.sync = JSON.parse(call('src','github-sync','status','-R',repo,
     '--json','enabled,githubRepo,ready,paused,warnings'))
-  return snapshot
+  if (action !== 'read') assert(evidence.mirror === undefined,'reconcile mirror separately')
+  if (action === 'issue-edit' || (needsRefs && evidence.session)) {
+    const id = numberOf(evidence.issue)
+    const issue = JSON.parse(call(cli,'issue','view',String(id),'-R',target,'--json','number,state'))
+    assert(issue.number === id && issue.state === 'OPEN')
+    snapshot.issue = issue
+  }
+  if (action === 'pr-ready') {
+    const id = numberOf(evidence.pr)
+    const pr = JSON.parse(call(cli,'pr','view',String(id),'-R',target,
+      '--json','number,state,headRefName,headRefOid,baseRefName,baseRefOid,isCrossRepository'))
+    assert(pr.number === id && pr.state === 'OPEN' && pr['isCrossRepository'] === false)
+    assert.equal(remote(pr.baseRefName),pr.baseRefOid)
+    snapshot.pr = pr
+  }
+  if (action === 'pr-draft') {
+    const {base,baseSha} = evidence
+    assert(base && baseSha && !evidence.pr && remote(base) === baseSha,'exact target required')
+    snapshot.pr = {headRefName:branch,headRefOid:sha,baseRefName:base,baseRefOid:baseSha}
+  }
+  return route(snapshot,action)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
-    const snapshot = inspect()
     const evidence = process.argv[2] ? JSON.parse(readFileSync(process.argv[2],'utf8')) : {}
-    const {linked,frozen,predecessor} = evidence
-    const {mode,repo} = snapshot.binding
-    const pull = (cli:string, number:unknown) => {
-      assert(typeof number === 'number' && Number.isSafeInteger(number) && number > 0)
-      const data = JSON.parse(run(cli,'pr','view',String(number),'-R',cli === 'gh' ? 'github.com/'+repo : repo,
-        '--json','state,headRefName,headRefOid,baseRefName,baseRefOid'))
-      assert.equal(data.state,'OPEN')
-      assert.equal(git('ls-remote','--exit-code','origin','refs/heads/'+data.baseRefName).split('\t')[0],data.baseRefOid)
-      return data
-    }
-    const pr = evidence.pr === undefined ? undefined : pull(mode === 'native' ? 'src' : 'gh',evidence.pr)
-    const mirror = mode === 'sync' && evidence.mirror !== undefined ? pull('src',evidence.mirror) : undefined
-    console.log(JSON.stringify(route({...snapshot,pr,mirror,linked,frozen,predecessor},process.argv[3] ?? 'read')))
+    console.log(JSON.stringify(inspect(process.argv[3] ?? 'read',evidence)))
   } catch {
     console.error('Unverified route. Stop writes and reconcile binding, permissions, refs and evidence.')
     process.exitCode = 1
