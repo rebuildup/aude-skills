@@ -7,7 +7,7 @@ functions. Do not infer activation. Start with operator-configured read-only obs
 no custom agents, personal keys, repair, transcript hooks or auto-merge.
 
 Import factory(policy,snapshot) from [factory.mts](../scripts/factory.mts) in the trusted
-Supervisor. See [fixtures](../../../checks/native/factory.test.mts). Resolve the canonical
+Supervisor. See [fixtures](https://github.com/rebuildup/aude-skills/blob/1c3dd164a0bfa564818a13bb95d3e9f1cf47e043/checks/native/factory.test.mts). Resolve the canonical
 Issue and fixes link, review the PR body against the Git scope and decision, read
 `src factory runs --json id,agent,status,costMicros`, `src pr impact N` and
 `src repo architecture --json commit,at,enabled`. Join only source-backed IDs whose detailed

@@ -3,7 +3,7 @@
 Use after the native route and session checks. GitHub and sync keep their existing
 delivery paths. This is a read-only planner. From the repo root feed a fresh JSON
 snapshot on stdin to `node skills/github-delivery/scripts/coordination.mts`.
-See [executable examples](../../../checks/structure/coordination.test.mts).
+See [executable examples](https://github.com/rebuildup/aude-skills/blob/c81040da227e233cb2793da4adb27c9bb63cd50f/checks/structure/coordination.test.mts).
 A candidate result never grants merge permission. Missing evidence stops landing.
 
 ## Stack and queue
