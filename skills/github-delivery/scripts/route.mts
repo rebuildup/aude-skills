@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { isAbsolute, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 
@@ -31,9 +31,14 @@ export function route(state:Snapshot, action:string) {
   if (mode === 'sync') {
     assert(sync?.enabled === true && sync.ready === true && sync.githubRepo === repo &&
       sync.paused.length === 0 && sync.warnings.length === 0, 'unhealthy sync')
-    assert(state.linked === true && pr && mirror, 'unlinked item')
-    for (const key of ['headRefName','headRefOid','baseRefName','baseRefOid'] as const)
-      assert(pr[key] && pr[key] === mirror[key], 'mirror mismatch')
+    if (!pr && !mirror && state.linked === undefined) {
+      if (action === 'read') return {cli:'gh',repo,branch,sha,action}
+      assert(action === 'issue-create' || action === 'pr-draft', 'item evidence required')
+    } else {
+      assert(state.linked === true && pr && mirror, 'unlinked item')
+      for (const key of ['headRefName','headRefOid','baseRefName','baseRefOid'] as const)
+        assert(pr[key] && pr[key] === mirror[key], 'mirror mismatch')
+    }
   }
   if (pr) assert(pr.headRefName === branch && pr.headRefOid === sha &&
     /^[a-f0-9]{40}$/.test(pr.baseRefOid) && pr.baseRefName, 'PR mismatch')
@@ -49,8 +54,17 @@ export function route(state:Snapshot, action:string) {
 function run(command:string, ...args:string[]) {
   const options = {encoding:'utf8', timeout:30000, stdio:'pipe'} as const
   if (command === 'src' && process.platform === 'win32') {
-    assert(args.every(arg => /^[\w.,/@-]+$/.test(arg)))
-    return execFileSync('cmd.exe',['/d','/c','src',...args], options).trim()
+    const local = process.env.LOCALAPPDATA
+    assert(local && isAbsolute(local))
+    const home = process.env.MISE_DATA_DIR ?? resolve(local,'mise')
+    assert(isAbsolute(home))
+    const shim = resolve(home,'shims/src.exe')
+    const entry = resolve(local,'TanStackSource/bin/src.mjs')
+    const target = existsSync(shim) ? shim : entry
+    const rel = relative(process.cwd(),target)
+    assert(isAbsolute(rel) || rel.startsWith('..\\'), 'untrusted launcher')
+    return target === shim ? execFileSync(shim,args,options).trim() :
+      execFileSync(process.execPath,[entry,...args],options).trim()
   }
   return execFileSync(command,args,options).trim()
 }
@@ -79,6 +93,10 @@ export function inspect() {
   validateDestination(binding, urls)
   const native = mode === 'native'
   if (mode !== 'github') assert(!process.env.SRC_HOST || process.env.SRC_HOST === 'source.tanstack.com')
+  const defaultSha = git('ls-remote','--exit-code','origin','HEAD').split('\t')[0]
+  assert(/^[a-f0-9]{40}$/.test(defaultSha))
+  const entry = (ref:string) => git('ls-tree',ref,'--','.config/forge.json')
+  assert.equal(entry(sha),entry(defaultSha),'binding differs from published default')
   const remoteSha = git('ls-remote','--exit-code','origin','refs/heads/'+branch).split('\t')[0]
   const snapshot: Snapshot = {binding,urls,branch,sha,remoteSha,permission:false}
   const info = JSON.parse(native ?
@@ -107,7 +125,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       return data
     }
     const pr = evidence.pr === undefined ? undefined : pull(mode === 'native' ? 'src' : 'gh',evidence.pr)
-    const mirror = mode === 'sync' ? pull('src',evidence.mirror) : undefined
+    const mirror = mode === 'sync' && evidence.mirror !== undefined ? pull('src',evidence.mirror) : undefined
     console.log(JSON.stringify(route({...snapshot,pr,mirror,linked,frozen},process.argv[3] ?? 'read')))
   } catch {
     console.error('Unverified route. Stop writes and reconcile binding, permissions, refs and evidence.')

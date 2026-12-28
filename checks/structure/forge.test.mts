@@ -21,6 +21,10 @@ test('GitHub remains the single default for ticket changes',()=>{
   assert.throws(()=>route({...base,remoteSha:'c'.repeat(40)},'pr-draft'))
 })
 test('linked sync uses canonical GitHub and rejects discrepancies',()=>{
+  const unlinked = {...base,binding:linked.binding,sync}
+  assert.equal(route(unlinked,'read').cli,'gh')
+  assert.equal(route({...unlinked,branch:'main'},'issue-create').cli,'gh')
+  assert.throws(()=>route(unlinked,'issue-edit'))
   assert.equal(route(linked,'pr-ready').cli,'gh')
   for(const change of [{linked:false},{mirror:undefined},{sync:{...sync,ready:false}},
     {sync:{...sync,enabled:false}},{sync:{...sync,paused:['issues']}},
