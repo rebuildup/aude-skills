@@ -2,7 +2,7 @@
 
 aude-skills は、具体的な開発手順より先にorganization semanticsを定義します。
 
-現行の正本管理は[GitHub-only source of truth](../docs/specs/github-only-source-of-truth.md)に従う。
+現行の正本管理は[single-forge source of truth](../docs/specs/github-only-source-of-truth.md)に従う。
 
 ## Constitution
 

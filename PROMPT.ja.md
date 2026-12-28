@@ -1,8 +1,11 @@
 # aude-skills 初期化プロンプト
 
+正本は project ごとに一つ。既定は GitHub。明示した TanStack Source native では GitHub 固有手順を [対応表](./skills/github-delivery/references/forge.md) の検証済み操作に限って置換する。同期コピーから正本を推定しない。保証不足は停止する。
+
+
 > 移行案内: 本リポジトリの正本名称は `rebuildup/aude-skills`（旧称 `rebuildup/project-init`、repository ID `1328121003` 不変）です。過去の指示や handoff に旧称が現れても同一リポジトリとして再解決してください（移行状況: [Issue #212](https://github.com/rebuildup/aude-skills/issues/212)）。
 
-このリポジトリのAIエージェント開発環境を初期化、または再整備してください。[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)に従い、廃止済みの連携・skill・設定・routing・lockを除去してください。通常の `/init` の代わり、または補強として使います。
+このリポジトリのAIエージェント開発環境を初期化、または再整備してください。[single-forge source of truth](./docs/specs/github-only-source-of-truth.md)に従い、廃止済みの連携・skill・設定・routing・lockを除去してください。通常の `/init` の代わり、または補強として使います。
 
 このpromptが持つのは**初期化の手順と、詳細ruleの正本へのrouting**だけです。ruleの中身はここに書き写さず、下の正本を読んで適用してください。
 
@@ -56,7 +59,7 @@ profileとSkillを読み、project固有の事情に合わせてmaterializeし�
 | 実装判断の優先順位、userへ返す判断と返さない判断、設計・ADR・tool選定 | [`engineering-decisions`](./skills/engineering-decisions/SKILL.md) |
 | 非自明なfeature / architecture / product designの実装前整理 | [`design-refinement`](./skills/design-refinement/SKILL.md) |
 | Issue / ticket branch / PR lifecycle / stacked PR / release PR / `main` 保護 / merge method | [`github-delivery`](./skills/github-delivery/SKILL.md)、profile |
-| release planning | profile、[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)、[`github-delivery`](./skills/github-delivery/SKILL.md) |
+| release planning | profile、[single-forge source of truth](./docs/specs/github-only-source-of-truth.md)、[`github-delivery`](./skills/github-delivery/SKILL.md) |
 | 中長期の見積もり | [`agent-delivery-estimation`](./skills/agent-delivery-estimation/SKILL.md) |
 | subagentの分解・委譲・immutable snapshot / result・並列化 | [`parallel-orchestration`](./skills/parallel-orchestration/SKILL.md) |
 | Herdrを使うSupervisor運用 | [`herdr-runtime`](./skills/herdr-runtime/SKILL.md) |

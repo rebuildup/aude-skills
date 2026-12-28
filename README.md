@@ -95,7 +95,7 @@ npx skills add "https://github.com/rebuildup/aude-skills/tree/<tag>" --skill '*'
 
 ## Delivery model
 
-標準deliveryはGitHub IssuesとPull Requestsを中心とし、**1週間のplanning checkpointと適応的なrelease batching** を組み合わせます。週次終了は自動リリースのtriggerではありません。計画・health・portfolio・実装・依存・検証を含む正本はGitHubのみに固定します。[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)を参照してください。
+標準deliveryはGitHub IssuesとPull Requestsを中心とし、**1週間のplanning checkpointと適応的なrelease batching** を組み合わせます。週次終了は自動リリースのtriggerではありません。計画・health・portfolio・実装・依存・検証を含む正本は選択した単一forgeに固定します。[single-forge source of truth](./docs/specs/github-only-source-of-truth.md)を参照してください。
 
 - `main` = released/integrated source state
 - `release-x-y-z` = target version integration branch（開発中は常時release-readyでなく、ticketを自律統合して集約。重いCI/実機受入は原則candidate freeze後）
