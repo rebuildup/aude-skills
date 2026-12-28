@@ -54,7 +54,7 @@ export function route(state:Snapshot & EvidenceTarget, action:string) {
   assert(sha === remoteSha,'stale branch')
   const agent = native && state.session && /^[\w-]+$/.test(state.session) &&
     branch === 'agent/'+state.session+'/'+numberOf(state.issue?.number)
-  assert(/^\d+$/.test(branch) || agent,'ticket only')
+  assert(state.session === undefined ? /^[1-9]\d*$/.test(branch) : agent && state.issue?.state === 'OPEN','ticket only')
   assert(pr && pr.headRefName === branch && pr.headRefOid === sha && oid.test(pr.baseRefOid),'PR mismatch')
   const stacked = /^\d+$/.test(pr.baseRefName) && pr.baseRefName !== branch &&
     state.predecessor === pr.baseRefName

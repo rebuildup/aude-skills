@@ -111,3 +111,9 @@ test('CLI boundary separates canonical operations from projection health and unp
     }
   }
 })
+test('session never falls back to numeric ticket',()=>{
+  const state = {...native,session:'s',issue:{state:'OPEN',number:18},pr}
+  assert.throws(()=>route(state,'pr-ready'))
+  const branch = 'agent/s/18'
+  assert.equal(route({...state,branch,pr:{...pr,headRefName:branch}},'pr-ready').cli,'src')
+})
