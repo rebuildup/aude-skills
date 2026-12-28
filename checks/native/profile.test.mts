@@ -59,3 +59,22 @@ test('dispatch refuses changed control and concurrent writers, releases after fa
     assert(await fenced(file,'active',async()=>true))
   } finally {unlinkSync(file);rmdirSync(dir)}
 })
+
+test('unknown issuance and pending revocation keep the project locked',async()=>{
+  for(const state of ['throw','revoke-pending','denial-unverified','audit-pending','revoked']) {
+    const dir=mkdtempSync(join(tmpdir(),'session-')), file=join(dir,'control.json')
+    writeFileSync(file,'approved')
+    try {
+      const result=fenced(file,'approved',async()=>{
+        if(state==='throw') throw new Error('unknown')
+        return state
+      },x=>x==='revoked')
+      if(state==='revoked') assert.equal(await result,state)
+      else {
+        await assert.rejects(result)
+        await assert.rejects(fenced(file,'approved',async()=>true),/EEXIST/)
+        rmdirSync(join(dir,'integration.lock'))
+      }
+    } finally {unlinkSync(file);rmdirSync(dir)}
+  }
+})

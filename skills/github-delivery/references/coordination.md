@@ -80,7 +80,9 @@ and freeze controllers must honor the same directory's `integration.lock`.
 Hold exclusive remote write authority throughout. Without that fence, decline
 landing because Source does not offer an expected-base condition.
 
-From the target clone run `node <installed>/landing.mts --apply <absolute-ledger>`
+Only unbound isolated fixtures may use the standalone ticket or member adapter.
+For a managed ticket always use profile.mts land with the verified proof.
+From the unbound target clone run `node <installed>/landing.mts --apply <absolute-ledger>`
 or import `land(path)`. Follow the fixture in `checks/native/landing.test.mts`.
 The Ticket JSON includes native mode, repo, release, PR and issue numbers,
 branch, session, worker, maintainer coordinator login, writer none, frozen

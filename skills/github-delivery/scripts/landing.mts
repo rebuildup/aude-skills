@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {existsSync,mkdirSync,readFileSync,realpathSync,rmdirSync} from 'node:fs'
-import {dirname,isAbsolute,relative,resolve} from 'node:path'
+import {dirname,isAbsolute,relative,resolve,sep} from 'node:path'
 import {homedir} from 'node:os'
 import {pathToFileURL} from 'node:url'
 
@@ -28,7 +28,7 @@ function outside(path:string) {
   assert(isAbsolute(path))
   const real=realpathSync(path)
   const rel=relative(realpathSync('.'),real)
-  assert(isAbsolute(rel) || rel.startsWith('..\\') || rel.startsWith('../'),'keep coordinator files outside the checkout')
+  assert(isAbsolute(rel) || rel.startsWith('..'+sep),'keep coordinator files outside the checkout')
   return real
 }
 function operator(p:Authority) {
@@ -86,8 +86,12 @@ function source(cwd:string,repo:string,coordinator:string) {
   return {call,read,commit}
 }
 const view='number,isCrossRepository,state,headRefName,headRefOid,baseRefName,baseRefOid,mergeable,isDraft,closingIssuesReferences,mergeCommit'
-function inspectTicket(cwd:string,p:Ticket,member=false) {
+function inspectTicket(cwd:string,p:Ticket,member=false,managed=false) {
   evidence(p,readFileSync(outside(p.guard.log),'utf8'),member)
+  if(!managed) {
+    const binding=command(cwd,'git','--no-replace-objects','ls-tree',p.baseOid,'--','.config/forge.json')
+    assert(!binding && !existsSync(resolve(cwd,'.config/forge.json')),'bound projects require profile admission')
+  }
   const s=source(cwd,p.repo,p.coordinator)
   const pr=String(p.pr)
   for(const dep of p.dependencies) {
@@ -130,7 +134,7 @@ export function land(path:string,expected?:string) {
   return locked(path,(raw,current)=>{
     assert(expected===undefined || expected===raw,'profile changed')
     const p:Ticket=JSON.parse(raw)
-    const s=inspectTicket('.',p)
+    const s=inspectTicket('.',p,false,expected!==undefined)
     current()
     s.call('pr','merge',String(p.pr),'--merge','--match-head-commit',p.head)
     const mergeOid=merged(s,p)

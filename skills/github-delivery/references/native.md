@@ -56,7 +56,8 @@ untrusted tests with owner credentials. Use a separate isolated test runtime.
    Confirm both externally, then set supervisorStopped, descendantsStopped and frozen
    true, writer none on the protected recovery copy. Run `recover` on that file
    from the trusted service. It can only revoke and audit. Serialize recovery,
-   retain any abandoned integration.lock and reconcile before reopening writes. Otherwise
+   retain any abandoned integration.lock and reconcile before reopening writes.
+   Any dispatch error or unconfirmed revocation also retains this project fence. Otherwise
    follow the numbered ticket procedure in [forge](forge.md). Open a Draft with fixes.
 4. When verify/ticket fails, use [the repair procedure](factory.md). Reconcile on
    resume. Never approve or merge from that worker. Collect fresh independent review,

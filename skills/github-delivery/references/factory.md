@@ -87,7 +87,13 @@ push recheck freeze, refs, scope and owner. Stop on drift, timeout or another wr
 Record success run ID as success in the control, then run repair again on the new
 head. Collection verifies both exact runs, current check, direct parentage, linked
 issue and deltas. Keep the durable claim on failure or interruption. Do not reset
-the attempt on restart. Collect an independent review before landing.
+the attempt on restart. Supply the returned passed job ID as passed to land.
+A rerun can be collected again for the current job. If the release base advances
+after collection, restack the reviewed test and fix in order under coordinator
+control. Reproduce the same red and green on the new base with new run IDs.
+Call repair with success and the updated tuple, without claiming a writer again.
+Only unchanged test and source blobs at all three stages qualify. Preserve the
+original receipt and all subsequent job receipts. Require fresh review. Collect an independent review before landing.
 
 This protocol uses the current harness, with no new model call from the adapter.
 The numbered writer is a trusted operator, never a scoped session impersonating

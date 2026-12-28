@@ -6,6 +6,7 @@ import {inspect,observe,baseGate} from './route.mts'
 import {protectedLane,workflows} from './workflows.mts'
 import {dispatch,recover} from './broker.mts'
 import {land} from './landing.mts'
+import {reproduce} from './reproduction.mts'
 import {handoff} from './handoff.mts'
 
 type Policy = {
@@ -50,13 +51,19 @@ export function reconcile(p:Policy, facts:Facts, refs:Record<string,string>, pro
   }
 }
 
-export async function fenced<T>(file:string,raw:string,work:()=>Promise<T>) {
+export async function fenced<T>(file:string,raw:string,work:()=>Promise<T>,admit?:(result:T)=>boolean) {
   const lock=join(dirname(file),'integration.lock')
   mkdirSync(lock)
+  let release=!admit
   try {
     assert.equal(readFileSync(file,'utf8'),raw,'ledger changed')
-    return await work()
-  } finally {rmdirSync(lock)}
+    const result=await work()
+    if(admit) {
+      assert(admit(result),'revocation unresolved, keep integration fenced')
+      release=true
+    }
+    return result
+  } finally {if(release) rmdirSync(lock)}
 }
 
 // Revocation only. The trusted service confirms process-tree termination and
@@ -106,7 +113,7 @@ async function operate() {
     return fenced(path,raw,async()=>{
       const result=await dispatch(b,b.assignment,AbortSignal.timeout(3600000))
       return {result,audit:await recover(b)}
-    })
+    },receipt=>receipt.audit.state==='revoked')
   }
   if(action==='repair') {
     assert(plan.repair==='codex' && control.writer==='codex' && control.base===proof.release.sha &&
@@ -117,8 +124,10 @@ async function operate() {
     control.baseOid===proof.release.sha && control.required.includes('verify/ticket'))
   const key=join(dir,'repair-'+policy.repo.replace('/','!')+'-'+control.issue+'.json')
   if(existsSync(key)) {
-    const result=JSON.parse(readFileSync(key+'.done','utf8'))
+    assert(typeof control.passed==='string' && /^[a-f0-9-]{36}$/.test(control.passed))
+    const result=JSON.parse(readFileSync(key+'.done.'+control.baseOid+'.'+route.sha+'.'+control.passed,'utf8'))
     assert(result.head===route.sha && result.base===control.baseOid && result.pr===control.pr)
+    assert(reproduce(result).passed===control.passed)
   }
   return land(path,raw)
 }
