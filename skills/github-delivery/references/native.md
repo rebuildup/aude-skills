@@ -34,9 +34,9 @@ Other billing owners need separate proof.
 ## Lifecycle
 
 1. Read agent context and the canonical Goal, acceptance, dependencies and prior
-   decisions. Bind current refs and reconcile the Issue after every handoff. Use
-   [worker admission](worker.md) with an operator-issued lease after runtime proof.
-   Otherwise keep the operator as sole writer on a numbered ticket. Never share login.
+   decisions. Bind current refs and reconcile the Issue after every handoff. Keep the operator
+   as sole writer on a numbered ticket under this policy. Delegation requires a separate
+   adoption decision, runtime proof and [worker admission](worker.md) with an operator-issued lease. Never share login.
 2. Attach scope and decision references to the Draft with fixes link. Reproduce
    locally with [typed CI](native-ci.md), collect [Factory observations](factory.md),
    expand the review lanes and preserve current independent review. No AI-only pass.
