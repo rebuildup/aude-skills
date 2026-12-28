@@ -19,7 +19,7 @@ metadata:
 
 # Quality Gate
 
-GitHub 手順の適用前に github-delivery の forge 選択を確認する。native の保証不足は停止する。
+[正本選択](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/references/forge.md) を先に確認する。
 
 
 ## 全体品質との接続
