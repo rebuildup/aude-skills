@@ -1,5 +1,7 @@
 .worktree.env
 .worktree.env.*
+# Plaintext secrets stay outside Git (AG-SEC-001); .env.example is tracked as schema.
+.env
 node_modules/
 .tmp/
 .env

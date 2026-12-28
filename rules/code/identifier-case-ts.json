@@ -757,5 +757,16 @@
     "This rule enforces only the registered case shapes. It does not judge whether a name preserves meaning; external contracts and repository-specific exceptions require explicit review.",
     "TypeScript-family files are covered here; JavaScript is covered by the separate JavaScript rule.",
     "Rust follows different case conventions (snake_case is canonical) and is not covered by this rule."
+  ],
+  "exceptions": [
+    {
+      "path": "external/**",
+      "reason": "Vendored upstream source under external/ is producer-owned; only files registered in .config/vendor-attestation.json with matching sha256 are exempt, so unregistered or modified files remain fully checked.",
+      "contract": "vendored upstream source contract (attestation manifest)",
+      "attestation": {
+        "kind": "sha256-manifest",
+        "manifest": ".config/vendor-attestation.json"
+      }
+    }
   ]
 }
