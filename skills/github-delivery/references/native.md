@@ -4,7 +4,7 @@ Apply the [binding contract](forge.md) first. Keep GitHub as the default and as
 the writer for sync. Adopt only on a private, non-import Source repository with
 a single owner for the release ledger. Review the project binding on the published
 default branch, shared code, tool digests, permissions, available free CI, data
-scope and external runtime once. Example from [ticket 4](https://source.tanstack.com/@rebuildup/native-live-376/pull/4):
+scope and external runtime once. Historical trial only. Do not copy these private pins. Example from [ticket 4](https://source.tanstack.com/@rebuildup/native-live-376/pull/4):
 
 ```json
 {
@@ -33,6 +33,49 @@ broker and provisions [the Supervisor](worker.md). The observer settings repair 
 coordination observe and isolation operator-only still work. Never send transcripts,
 personal keys or owner credentials to a worker. No paid calls or automatic billing changes.
 Drain writers and revoke leases before changing owners or reverting adoption.
+
+## Install v0.21.0 (#388)
+
+Use the published tag in the project root, after reviewing its source. Run the
+installed scripts from a trusted copy outside worker control. For existing projects
+keep the original skills-lock.json and installed directory for rollback. No global
+install or forge migration is required.
+
+```sh
+bunx skills@1.12.2 add https://github.com/rebuildup/aude-skills/tree/v0.21.0 --skill github-delivery --agent codex --copy -y
+```
+
+Check the resulting .agents/skills/github-delivery contents against the approved
+tag and lock the copy. Use Node 26.15.1. For Windows or WSL use pc-setup main
+ba6c64298602d167d31ac63c3cc154d2bcdff607, run
+`node scripts/toolchain/forge/sourceCli.mjs apply` in that checkout on first
+adoption, then replace apply with status. Expect signed Source commit
+820628c48c16c50fa81dee3a8cef8bb0ed3cb4d0. Preserve any conflicting launcher,
+resolve ownership first and use a dedicated environment. Authenticate with src
+and check repo identity, private visibility and disabled GitHub sync.
+
+Install [guard v0.3.0](https://github.com/rebuildup/guard/releases/tag/v0.3.0)
+as `"github:rebuildup/guard" = "0.3.0"` under [tools] in the project's mise.toml.
+Review the matching archive digest and mise.lock, then use `mise install --locked`.
+Check `mise exec -- guard --version`. Do not change the global pin. The release's
+[producer inputs](native-ci.md) supersede the historical private fixture below.
+
+Exclude projects with AG-CI-001 waivers from this native release. A broad GitHub
+waiver can hide a missing Source lane in guard v0.3.0 ([guard issue 191](https://github.com/rebuildup/guard/issues/191)).
+Always compare both lane files, the approved lock and required service jobs independently.
+Stop if the approved scope, unwaived profile or service evidence cannot be verified.
+
+Start with repair false, isolation operator-only and coordination observe. Adopt
+a separate reviewed binding for each additional capability. A numbered ticket can
+use exact-head landing with a protected release branch, current independent
+review and exclusive controller. The one-file repair protocol requires one Bun
+test, one source and the original test-only failure commit. It is unsuitable for
+general changes. Never enable the broker without proven runtime containment.
+Normal GitHub delivery stays unchanged. Disable unsupported Factory dispatch,
+automatic queue landing, native retry and sync writes. Bootstrap and control
+records are still operator responsibilities. On rollback freeze, drain and
+revoke first, retain audit records, restore the prior approved tools, skill and
+lock together, and check the binding before resuming. Never move a published tag.
 
 ## Normal operation
 
