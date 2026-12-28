@@ -78,3 +78,31 @@ Bun ran the extracted consumer test with one pass, zero failures. No production
 distribution, server-enforced merge-only policy or live sync claim.
 After restoration the same profile with updated main job evidence and live API
 read-back reported both lanes as hosted-candidate. Authorization stayed false.
+
+## Post-bootstrap controls (#375)
+
+- [Freeze trial](https://source.tanstack.com/@rebuildup/native-ci-375/pull/6) at
+  3da9e786218f03b9c5c2481c002788ad4e6680ce failed smoke in 9s (38b57e84-7dfa-be93-9af6-d93782221256).
+  The required job denied merge. Restored smoke and uploaded dist/digest with the
+  native artifact step. Run 99bb5b32-a8e9-9052-cef7-dbbb516e1efc passed in 13s at
+  29d4c2b73fdd77e2897b4eb43a452fff3ba80c45. Downloaded artifact b9d7e73d-4cd3-4f09-a723-2a1dbcf526ba
+  (two-day retention) contained 871d272f874bf58a287eb9bd0ab32a2b015a32c90e3492a8fcb0c0ba8d17e57a,
+  matching SHA-256 of price.ts at that commit. Closed without merging.
+- On release-0-1-1 require one approval, dismiss stale approvals, require resolved
+  conversations, current branch and verify/ticket. [PR 5](https://source.tanstack.com/@rebuildup/native-ci-375/pull/5)
+  passed CI yet src ci checks 5 explicitly required one more approval. No approval was cast.
+  A separate [thread](https://source.tanstack.com/@rebuildup/native-ci-375/pull/7#comment-19)
+  on release-0-1-3 isolated conversation enforcement at the identical head. May merge
+  changed yes → no → yes when opened then resolved. Closed without merging.
+  Neither positive human approval nor stale approval invalidation was exercised.
+- Generate preflight.ts via guardProbe(fullBaseSha, 'guard-probe-375') in
+  [workflows.mts](../scripts/workflows.mts). Use only for an isolated trial with that
+  base fetched. Run src ci run preflight tools --no-forge-cache and compare the push
+  on the probe branch. Local guard 0.2.0 passed against 3f3e5fb898bc2318b47b9da2798d620d9c3fd25f.
+  In a second local run on ticket 4 an ad hoc staged scope-control.json caused AG-DOC-002
+  and exit 1. Clean index passed. No quality profile was present (AG-CI-002 advisory).
+  [Hosted preflight](https://source.tanstack.com/@rebuildup/native-ci-375/ci/c0cd23ff-7e75-18c9-7152-f68bb347b630)
+  at 9722ced315de3a3a64a552ea5edd8d4664b70c22 reported guard missing, exit 127.
+  Keep hostedGuard false. Provision pinned tools, rule roots and a trusted clean index
+  before relying on hosted enforcement. Never upload personal rules or credentials.
+  A hosted-candidate lane only describes CI planning. Check the branch policy separately.

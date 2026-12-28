@@ -35,6 +35,8 @@ export function reconcile(p:Policy, facts:Facts, refs:Record<string,string>, pro
     repo:p.repo, intake:'agent context + canonical issue', worker:'operator-only',
     ticket:lane(p.release,proof.release), freeze:lane('main',proof.main),
     reproduce:'local-repro', coordination:'plan-only', factory:'observe-only',
+    guard:'local-required', hostedGuard:false, aiBudgetMicros:p.aiMicros,
+    reviewRequired:facts.rules?.find(r=>r.pattern===p.release)?.requiredApprovals ?? null,
     observations:Array.isArray(facts.runs)?facts.runs.length:null, repair:false,
     production:false, authorized:false
   }

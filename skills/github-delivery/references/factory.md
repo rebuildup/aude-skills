@@ -21,7 +21,7 @@ Use one current row per kind or leave unknown. Recollect after any movement.
 - Before landing collect scope, value, verification, review, impact and domain signals.
   Only map an explicit clean result to clear. Unknown or adverse signals add lanes and
   require adjudication. Always retain deterministic guard, selected tests and independent
-  review. The verified field describes deterministic reproduction only.
+  review. The observed field binds an optional contract transition to these refs. Leave verified false until separate assertion review. Never promote a combined job result to a model verdict.
 - For CI failure only, stop external writers, drain queue and acquire an exclusive lease.
   Confirm repair is project-enabled, covered by hard cost and attempt ceilings, and confined
   to reviewed source paths. Snapshot attempts and cumulative spend from the trusted ledger.
@@ -44,3 +44,31 @@ at 3cf9b35d5bc6d4e7fe113eed10085d0da51fe8c9 and frozen b92336b6c30844d27b950a59b
 One manual repair push and one independent static review. No Factory verdict, automatic
 repair, exclusion of concurrent server writers or protected release behavior demonstrated.
 No admin settings accessed. Keep #378 open.
+
+## Read-only reproduction evidence (#378)
+
+For a single numbered ticket with one test-only commit and one source-only correction,
+use Node to run [reproduction.mts](../scripts/reproduction.mts) from the project root.
+Provide the following shape on stdin using current reviewed paths and identifiers.
+The installed CLI entry checks the published native binding. The private sandbox
+exercised the imported reproduce function directly with actual src and Git readbacks.
+The routine executes no checkout code. Neither a new agent nor a model key is needed.
+
+    {"repo":"rebuildup/native-ci-375","issue":4,"pr":5,"base":"b92336b6c30844d27b950a59bdab86647c38e91c","red":"602a38d2e22b4f39a468809c05d98de6b2d8fe58","head":"ffed9b6eaeddf638719ba5e010c97a3f372fadcd","release":"release-0-1-1","test":"price.test.ts","source":"price.ts","failure":"4d82f56e-a84d-8ace-9a19-8eb9275d1fc8","success":"1fed1544-b0b0-bd47-f1bf-ae9703605f77"}
+
+Feed the returned evidence into the trusted supervisor as transition. The adapter
+checks the Issue link twice, exact parents and changed paths, matching ticket jobs,
+Contract step results and the currently displayed job URL. Recollect after any movement.
+A failing combined step can be infrastructure or guard failure. Always inspect the
+assertion, independently rerun identical tests on both versions, and record output
+without secrets. No caller-provided flag can turn this evidence into an approval.
+
+[Issue 4](https://source.tanstack.com/@rebuildup/native-ci-375/issues/4) and
+[PR 5](https://source.tanstack.com/@rebuildup/native-ci-375/pull/5) had an explicit fixes link.
+The failure took 31s and local --repro returned expected 29 versus 28.999999999999996
+without another push. One manual repair push passed in 29s. In two independent Git
+exports the identical price.test.ts (SHA-256
+5ba70639a604eef482728537d8f4c20246cd7f6afeacdd3ee10ace80eb4f9e3a) ran against base
+and head. The base passed one assertion and failed the hundredths case. The head
+passed both. Static review confirmed scope. Impact off at both heads, no Factory runs,
+no AI entitlement or paid overage. This is a deterministic fallback only.

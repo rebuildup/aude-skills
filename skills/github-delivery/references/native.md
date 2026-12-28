@@ -41,8 +41,8 @@ Other billing owners need separate proof.
    locally with [typed CI](native-ci.md), collect [Factory observations](factory.md),
    expand the review lanes and preserve current independent review. No AI-only pass.
 3. For dependencies use [Stack, Queue and paired contracts](coordination.md).
-   Numeric supervisor tickets only for that planner. Session branches use the worker
-   boundary and individual PRs. Recheck all affected refs after sync. Queue admission
+   The planner accepts numbered and session-bound predecessors. Keep the worker
+   boundary even when a stack is recognized. Recheck all affected refs after sync. Queue admission
    and paired landing stay manual or blocked without review and authority fences.
 4. Use the exact-head ticket and freeze procedure in [forge](forge.md). No auto-merge
    or repair on release heads. Production landing remains disabled. Only a current

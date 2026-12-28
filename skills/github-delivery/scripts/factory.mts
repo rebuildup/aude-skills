@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
+import type {reproduce} from './reproduction.mts'
 
 type Ref = { repo:string, issue:number, pr:number, base:string, head:string }
 type Run = Ref & { id:string, kind:string, status:string, verdict:string, costMicros:number }
 type Snapshot = Ref & {
   mode:string, linked:number, target:string, branch:string, runs:Run[],
   owner:string, drained:boolean, frozen:boolean, attempts:number, spentMicros:number,
-  paths:string[], gate:string, baseFailed:boolean, headPassed:boolean
+  transition?:ReturnType<typeof reproduce>, paths:string[], gate:string, baseFailed:boolean, headPassed:boolean
 }
 type Policy = { repo:string, allowed:string[], limitMicros:number, tries:number, repair:boolean }
 const kinds = ['audit','triage','investigate','scope','value','verification','review','architecture','impact','domain']
@@ -30,8 +31,11 @@ export function factory(p:Policy,s:Snapshot) {
   for(const signal of signals)
     if(signal.state!=='clear') lanes.push(signal.kind==='audit'?'security':signal.kind+'-review')
   if(signals.some(r=>r.state!=='clear')) lanes.push('full')
-  const verified=s.baseFailed===true && s.headPassed===true && s.gate==='pass'
-  const result=(reason:string)=>({signals,lanes,verified,reason,authorized:false})
+  const proof=s.transition
+  const observed=!!proof && proof.repo===s.repo && proof.issue===s.issue && proof.pr===s.pr &&
+    proof.release===s.target && proof.head===s.head && proof.base===s.base &&
+    s.branch===String(s.issue) && s.baseFailed===true && s.headPassed===true && s.gate==='pass'
+  const result=(reason:string)=>({signals,lanes,observed,verified:false,reason,authorized:false})
   if(s.frozen!==false || !/^release-\d+-\d+-\d+$/.test(s.target) ||
      !(s.branch===String(s.issue) || new RegExp('^agent/[\\w-]+/'+s.issue+'$').test(s.branch)))
     return result('fenced')

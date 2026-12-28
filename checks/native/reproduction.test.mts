@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict'
+import {test} from 'node:test'
+import {factory} from '../../skills/github-delivery/scripts/factory.mts'
+import {reproduce} from '../../skills/github-delivery/scripts/reproduction.mts'
+
+const trial={"repo":"rebuildup/native-ci-375","issue":4,"pr":5,"base":"b92336b6c30844d27b950a59bdab86647c38e91c","red":"602a38d2e22b4f39a468809c05d98de6b2d8fe58","head":"ffed9b6eaeddf638719ba5e010c97a3f372fadcd","release":"release-0-1-1","test":"price.test.ts","source":"price.ts","failure":"4d82f56e-a84d-8ace-9a19-8eb9275d1fc8","success":"1fed1544-b0b0-bd47-f1bf-ae9703605f77"}
+const failed='8e395e06-a925-42e5-adf2-0137d3da26e9'
+const passed='cd266026-38bf-4c13-a7b5-5cd5ff2233c3'
+function collect(change='') {
+  let reads=0
+  const {repo,issue,pr,release,red,base,head,test,source,failure}=trial
+  const url='https://source.tanstack.com/@'+repo
+  const extra={...trial,extra:'never-echo'}
+  return reproduce(extra,(target,kind,key,end)=>{
+    assert.equal(target,repo)
+    if(kind==='delta') {
+      if(key===base && end===red) return change==='extra'?[test,source]:[test]
+      assert(key===red && end===head)
+      return change==='weakening'?[test]:[source]
+    }
+    if(kind==='pr') {
+      reads++
+      return {number:pr,state:'OPEN',['isCrossRepository']:false,headRefName:String(issue),
+        headRefOid:change==='race' && reads===2?red:head,baseRefOid:base,baseRefName:release,
+        closingIssuesReferences:change==='unlinked'?[]:[{number:issue,state:'OPEN',url:url+'/issues/'+issue}],
+        mergeStateStatus:'BLOCKED',statusCheckRollup:[{name:'ticket',status:'COMPLETED',conclusion:'SUCCESS',
+          detailsUrl:url+'/jobs/'+(change==='old'?failed:passed)}]}
+    }
+    const bad=key===failure
+    const conclusion=bad?'failure':'success'
+    const status='completed'
+    return {databaseId:key,headSha:bad?red:head,headBranch:String(issue),event:'pull_request',
+      workflowName:'verify',status,conclusion,jobs:[{name:'ticket',databaseId:bad?failed:passed,
+        status,conclusion,steps:[{name:change==='infra'?'Compile':'Contract',status,conclusion}]}]}
+  })
+}
+test('current run, issue, assertion and scope must agree even when merge is separately blocked',()=>{
+  const proof=collect()
+  assert.equal(proof.mergeState,'BLOCKED')
+  assert.equal(proof.authorized,false)
+  assert(!JSON.stringify(proof).includes('never-echo'))
+  assert.equal(proof.factoryVerdict,null)
+  for(const key of ['extra','weakening','infra','race','unlinked','old'])
+    assert.throws(()=>collect(key))
+})
+
+test('a deterministic transition is usable without crediting Factory or authorizing repair',()=>{
+  const transition=collect()
+  const snapshot={...trial,mode:'native',linked:trial.issue,target:trial.release,branch:String(trial.issue),
+    runs:[],owner:'operator',drained:true,frozen:false,attempts:0,spentMicros:0,paths:[trial.source,trial.test],
+    gate:'pass',baseFailed:true,headPassed:true,transition}
+  const policy={repo:trial.repo,allowed:[],limitMicros:0,tries:0,repair:false}
+  const result=factory(policy,snapshot)
+  assert(result.observed && !result.verified && !result.authorized && result.lanes.includes('full'))
+  assert(!factory(policy,{...snapshot,head:'d'.repeat(40)}).observed)
+  assert(!factory(policy,{...snapshot,base:'e'.repeat(40)}).observed)
+})
