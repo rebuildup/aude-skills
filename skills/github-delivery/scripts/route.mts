@@ -170,3 +170,28 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     process.exitCode = 1
   }
 }
+// Read-only personal-plan observations. No collection of credentials or Factory settings.
+export function observe(repo:string, release:string) {
+  assert(/^[\w-]+\/[\w.-]+$/.test(repo) && /^release-\d+-\d+-\d+$/.test(release))
+  const read = (...args:string[])=>JSON.parse(run('src',...args))
+  const info = read('repo','view',repo,'--json','isPrivate,nameWithOwner')
+  assert(info.nameWithOwner===repo && info.isPrivate===true)
+  const endpoint='repos/'+repo+'/ci/'
+  const optional = (...args:string[])=>{
+    try { return read(...args) } catch { return undefined }
+  }
+  const own = optional('api','user')?.username===repo.split('/')[0]
+  const facts = {
+    billing:own ? optional('billing','view','--json','left,overageEnabled') : undefined,
+    settings:optional('api',endpoint+'settings'),
+    rules:optional('api',endpoint+'rules'),
+    runs:optional('factory','runs','-R',repo,'--json','id,agent,status,costMicros')
+  }
+  const refs:Record<string,string>={}
+  const rows=run('git','ls-remote','origin','refs/heads/main','refs/heads/'+release)
+  for(const row of rows.split(/\r?\n/)) {
+    const [sha,name]=row.split('\trefs/heads/')
+    if(oid.test(sha) && (name==='main'||name===release)) refs[name]=sha
+  }
+  return {facts,refs}
+}

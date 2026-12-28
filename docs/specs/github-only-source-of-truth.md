@@ -6,6 +6,18 @@ Status: Required for the release-driven operating model (Issue #266).
 
 One selected forge is the sole canonical development and release system. GitHub is the unchanged default. The historical filename remains stable for adoption links. [ADR-0039](../adr/ADR-0039.md) and the [binding and capability matrix](../../skills/github-delivery/references/forge.md) govern selection before any GitHub-specific procedure, including bootstrap, recovery, quality checks and publication. For explicit native projects substitute only verified Source operations, with equivalent durable fields on that forge. Absent proof stops that operation. This decision supersedes the planning/control-plane portions of ADR-0014 and ADR-0016 and the frontend-specific portions of ADR-0031; all other guarantees remain in force. The Constitution remains tool-neutral. No external planning system or retired frontend integration is a supported dependency of this framework. Independent execution frontends remain permissible when they do not own canonical state.
 
+## Common guarantees and native refinement
+
+Keep one durable Goal and item identity, explicit acceptance and dependency continuity,
+a single writer per resource, independently reviewed immutable base/head evidence and
+a current user release decision across all profiles. Never promote mutable memory,
+impact or a worker report to canonical state. Resolve conflicting evidence before writes.
+[ADR-0040](../adr/ADR-0040.md) assigns responsibility. The [native profile](../../skills/github-delivery/references/native.md)
+defines admission, execution and limitations. On native projects use Source Issues for
+scope and dependencies, Git for decisions and requirements, Source PRs and CI for review
+and gates, and the selected distribution channel for availability. Missing fields need
+a single committed record on the selected forge.
+
 ## Canonical ownership on the default GitHub route
 
 - Specs, ADRs, code, durable checkpoints and release decision records: committed Git files and refs on GitHub.

@@ -1,5 +1,5 @@
 skill	source	path	capability	status	invocation	license	review_depth	reviewed_rev	reviewed_on	reason
-github-delivery	rebuildup/aude-skills	skills/github-delivery/SKILL.md	delivery	default	auto	MIT	read	self	2026-12-28	単一正本の選択とGitHub・TanStack Sourceのdelivery
+github-delivery	rebuildup/aude-skills	skills/github-delivery/SKILL.md	delivery	default	auto	MIT	read	self	2026-12-28	単一正本の選択とGitHub・Source nativeの実行、検証、協調
 agent-recovery	rebuildup/aude-skills	skills/agent-recovery/SKILL.md	recovery	default	auto	MIT	read	self	2026-10-17	aude-skillsの正本
 parallel-orchestration	rebuildup/aude-skills	skills/parallel-orchestration/SKILL.md	orchestration	default	auto	MIT	read	self	2026-10-17	aude-skillsの正本
 quality-gate	rebuildup/aude-skills	skills/quality-gate/SKILL.md	quality-gate	default	auto	MIT	read	self	2026-10-17	aude-skillsの正本

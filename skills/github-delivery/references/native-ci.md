@@ -60,3 +60,21 @@ zero required approvals, no conversation requirement. No merge-only enforcement 
 (76ed806f-776a-c4be-5a09-5599c058767d) yet required check blocked merge because the initial
 main 798e7b104b45669828a8aabe978885254c3a18ca lacked the job. No production parity claim.
 See [CI](https://source.tanstack.com/docs/ci) and [local execution](https://source.tanstack.com/docs/ci/run-locally).
+
+## Approved private prerelease
+
+Local freeze/quality rejected an injected smoke failure (exit 1) and passed after
+restoring the same code (exit 0). Hosted freeze passed. Hosted failing freeze was
+not exercised. After explicit approval for this private bootstrap only, the operator
+retained required PR and current base, temporarily removed the unavailable check,
+merged the approved b92336b6c30844d27b950a59bdab86647c38e91c and immediately restored
+and read back freeze/quality with skipped checks disallowed. This exception is not
+a normal deployment procedure. Main 3f3e5fb898bc2318b47b9da2798d620d9c3fd25f had
+the expected two parents and the tested tree. The downloaded
+[prerelease](https://source.tanstack.com/@rebuildup/native-ci-375/releases/tag/v0.1.1-test.1)
+price.zip matched the local archive (SHA-256
+cf73facc32b3da8a731d49646bb4634ce83014868f74cfc8881c334844ef9a54).
+Bun ran the extracted consumer test with one pass, zero failures. No production
+distribution, server-enforced merge-only policy or live sync claim.
+After restoration the same profile with updated main job evidence and live API
+read-back reported both lanes as hosted-candidate. Authorization stayed false.
