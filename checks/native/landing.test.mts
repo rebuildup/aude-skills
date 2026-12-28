@@ -43,6 +43,7 @@ test('only explicit partial state with immutable member landing permits native r
     mergeable:true,mergeOid:null,mergeState:'pending'}))
   const group={parts:observed,state:'open',mayMerge:true}
   assert.equal(pairAction(plan,group),'merge')
+  assert.throws(()=>pairAction({...plan,worker:'Other'},group))
   assert.throws(()=>pairAction({...plan,exclusive:false},group))
   assert.throws(()=>pairAction({...plan,root:pin.head},group))
   assert.throws(()=>pairAction(plan,{...group,mayMerge:false}))

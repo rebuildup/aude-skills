@@ -106,6 +106,8 @@ export async function dispatch(input:Policy, job:Assignment, stop:AbortSignal) {
   const policy = structuredClone(input)
   demand(Number(process.versions.node.split('.')[0]) >= 26)
   demand(isDeepStrictEqual(policy.assignment,job))
+  demand(isDeepStrictEqual(Object.keys(job).sort(),
+    ['actor','base','baseSha','goal','issue','profile','purpose','repo','ttl','worker']))
   const {src,save,path,revoke} = service(policy)
   demand(!existsSync(path('intent')))
   let scoped = ''

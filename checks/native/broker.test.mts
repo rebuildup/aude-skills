@@ -60,6 +60,8 @@ test('policy-bound process handoff verifies read, revocation and audit without s
   const p=fixture(t)
   for (const patch of [{profile:'fixer' as const},{issue:9},{ttl:200},{purpose:'other'}])
     await assert.rejects(dispatch(p,{...p.assignment,...patch},signal))
+  const extra={...p.assignment,generation:3}
+  await assert.rejects(dispatch({...p,assignment:extra},extra,signal))
   assert.equal(records(p),'')
   assert.deepEqual(await dispatch(p,p.assignment,signal),{id:'trial',state:'exited'})
   assert.equal((await recover(p)).state,'revoked')

@@ -115,7 +115,7 @@ Waivers are accepted **only** for rules marked Waiver-eligible below, and only w
 
 ## Source native CI enforcement (#375, guard #184)
 
-For an explicitly adopted native project use the [locked delivery contract](../../github-delivery/references/native-ci.md).
+For an explicitly adopted native project use the [locked delivery contract](https://github.com/rebuildup/aude-skills/blob/20c129cdf6ae4eab706b3de3d99819e18e7dfff0/skills/github-delivery/references/native-ci.md).
 GitHub YAML requirements and diagnostics continue unchanged on GitHub.
 Apply the following controls cumulatively. No waiver, severity reduction or new baseline.
 

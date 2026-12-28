@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {readFileSync,realpathSync,existsSync} from 'node:fs'
+import {readFileSync,realpathSync,existsSync,mkdirSync,rmdirSync} from 'node:fs'
 import {dirname,isAbsolute,relative,sep,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {inspect,observe,baseGate} from './route.mts'
@@ -50,6 +50,15 @@ export function reconcile(p:Policy, facts:Facts, refs:Record<string,string>, pro
   }
 }
 
+export async function fenced<T>(file:string,raw:string,work:()=>Promise<T>) {
+  const lock=join(dirname(file),'integration.lock')
+  mkdirSync(lock)
+  try {
+    assert.equal(readFileSync(file,'utf8'),raw,'ledger changed')
+    return await work()
+  } finally {rmdirSync(lock)}
+}
+
 async function operate() {
   const route=inspect()
   if(route.cli==='gh') return route
@@ -67,7 +76,7 @@ async function operate() {
   assert(control.repo===policy.repo && control.release===policy.release)
   if(action==='recover') {
     assert(control.broker.assignment.repo===policy.repo)
-    return recover(control.broker)
+    return fenced(path,raw,()=>recover(control.broker))
   }
   const proof=control.proof
   assert(control.frozen===false && proof.release.sha===refs[policy.release])
@@ -80,12 +89,16 @@ async function operate() {
     const b=control.broker
     assert(plan.worker==='executable' && b.assignment.repo===policy.repo &&
       b.assignment.base===policy.release && b.assignment.baseSha===proof.release.sha)
-    return dispatch(b,b.assignment,AbortSignal.timeout(3600000))
+    assert(control.writer===b.assignment.worker && control.issue===b.assignment.issue)
+    return fenced(path,raw,async()=>{
+      const result=await dispatch(b,b.assignment,AbortSignal.timeout(3600000))
+      return {result,audit:await recover(b)}
+    })
   }
   if(action==='repair') {
     assert(plan.repair==='codex' && control.writer==='codex' && control.base===proof.release.sha &&
       route.branch===String(control.issue))
-    return handoff(dir,policy,control,route.sha)
+    return fenced(path,raw,async()=>handoff(dir,policy,control,route.sha))
   }
   assert(action==='land' && plan.coordination==='executable' && control.head===route.sha &&
     control.baseOid===proof.release.sha && control.required.includes('verify/ticket'))
@@ -94,7 +107,7 @@ async function operate() {
     const result=JSON.parse(readFileSync(key+'.done','utf8'))
     assert(result.head===route.sha && result.base===control.baseOid && result.pr===control.pr)
   }
-  return land(path)
+  return land(path,raw)
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   try { console.log(JSON.stringify(await operate())) }

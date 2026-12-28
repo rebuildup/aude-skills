@@ -41,3 +41,21 @@ test('free repair is exclusive and independent of worker and main capabilities',
   assert.equal(reconcile({...live,repair:'factory'},ready,refs,proof,true).repair,'blocked')
   assert.equal(reconcile(live,ready,{},proof,true).coordination,'read-only')
 })
+
+import {fenced} from '../../skills/github-delivery/scripts/profile.mts'
+import {mkdtempSync,writeFileSync,unlinkSync,rmdirSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+test('dispatch refuses changed control and concurrent writers, releases after failure',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'control-'))
+  const file=join(dir,'control.json')
+  writeFileSync(file,'active')
+  try {
+    await assert.rejects(fenced(file,'stale',async()=>true),/ledger changed/)
+    await assert.rejects(fenced(file,'active',async()=>{
+      await assert.rejects(fenced(file,'active',async()=>true),/EEXIST/)
+      throw new Error('interrupted')
+    }),/interrupted/)
+    assert(await fenced(file,'active',async()=>true))
+  } finally {unlinkSync(file);rmdirSync(dir)}
+})

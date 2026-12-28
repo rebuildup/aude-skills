@@ -126,8 +126,9 @@ function locked<T>(path:string,execute:(raw:string,current:()=>void)=>T) {
     return execute(raw,()=>assert(readFileSync(file,'utf8')===raw,'ledger changed'))
   } finally {rmdirSync(lock)}
 }
-export function land(path:string) {
+export function land(path:string,expected?:string) {
   return locked(path,(raw,current)=>{
+    assert(expected===undefined || expected===raw,'profile changed')
     const p:Ticket=JSON.parse(raw)
     const s=inspectTicket('.',p)
     current()
@@ -160,6 +161,7 @@ export function pairAction(p:Pair,g:Group) {
     /^(integration|release-\d+-\d+-\d+)$/.test(p.branch) && /^[a-f0-9-]{36}$/.test(p.run))
   assert(r.root===p.root && r.run===p.run && r.generation===p.generation &&
     r.decision==='approve' && r.summary.trim() && actor(r.reviewer) &&
+    ![p.coordinator,p.worker].some(x=>x.toLowerCase()===r.reviewer.toLowerCase()) &&
     p.parts.length>=2 && g.parts.length===p.parts.length && p.parts.length===r.pins.length)
   const seen=new Set([p.repo])
   let count=0
