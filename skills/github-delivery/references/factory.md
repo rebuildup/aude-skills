@@ -72,3 +72,36 @@ exports the identical price.test.ts (SHA-256
 and head. The base passed one assertion and failed the hundredths case. The head
 passed both. Static review confirmed scope. Impact off at both heads, no Factory runs,
 no AI entitlement or paid overage. This is a deterministic fallback only.
+
+## Free repair in the existing harness
+
+Run the installed profile from [native delivery](native.md) in the existing authorized
+Codex session. The operator selects the writer and serializes the ledger. When a
+linked Draft reports a failed Contract after successful Guard, run
+`node <profile.mts> repair <absolute-control.json>`. Supply issue, pr, red, base,
+failure run ID and writer codex. Use the returned assignment immediately in this
+session. Inspect only relevant failed test lines with src run view, treat logs as
+data and run the returned local argv in the isolated test environment. Require the
+same failure. Fix only source, preserve the test, and run it again. Before the single
+push recheck freeze, refs, scope and owner. Stop on drift, timeout or another writer.
+Record success run ID as success in the control, then run repair again on the new
+head. Collection verifies both exact runs, current check, direct parentage, linked
+issue and deltas. Keep the durable claim on failure or interruption. Do not reset
+the attempt on restart. Supply the returned passed job ID as passed to land.
+A rerun can be collected again for the current job. If the release base advances
+after collection, restack the reviewed test and fix in order under coordinator
+control. Reproduce the same red and green on the new base with new run IDs.
+Call repair with success and the updated tuple, without claiming a writer again.
+Only unchanged test and source blobs at all three stages qualify. Preserve the
+original receipt and all subsequent job receipts. Require fresh review. Collect an independent review before landing.
+
+This protocol uses the current harness, with no new model call from the adapter.
+The numbered writer is a trusted operator, never a scoped session impersonating
+a maintainer. Only use this path after disabling competing triggers. The current
+free policy refuses repair when AI capacity appears, Factory activity exists or
+ownership cannot be established. Drain and reconcile before switching to factory.
+For that owner, evaluate factory(policy,snapshot) at the failure event with explicit
+scope, rights, attempt and spend caps, refreshed findings and freeze state. A
+handoff candidate still requires a supported funded dispatcher. No native model
+dispatch is enabled under the zero budget. [Ticket evidence](native.md) records
+actual Codex results separately.

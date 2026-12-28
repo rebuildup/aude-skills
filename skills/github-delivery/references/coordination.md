@@ -1,7 +1,7 @@
 # Source-native coordination (#379)
 
 Use after the native route and session checks. GitHub and sync keep their existing
-delivery paths. This is a read-only planner. From the repo root feed a fresh JSON
+delivery paths. For the read-only plan, from the repo root feed a fresh JSON
 snapshot on stdin to `node skills/github-delivery/scripts/coordination.mts`.
 See `checks/structure/coordination.test.mts` at the same revision for executable examples.
 A candidate result never grants merge permission. Missing evidence stops landing.
@@ -62,11 +62,75 @@ for merged parts mergeOid and ordered parents), tested refs and result.
 Read allowed from the member authorization decision and frozen from that
 member's controller. Bind each open part to its own mayMerge, mergeable
 and refusal from the same read-back. Require explicit approval to proceed.
-Only a person merges or runs `src monorepo pr retry N`. After a partial failure
+Only the designated maintainer coordinator can integrate or retry. After a partial failure
 confirm immutable first-parent and second-parent evidence per landed member,
 repair the remaining cause and verify the combined contract again before retry.
 Stop on any drift. Keep release-to-main authorization separate for each repo.
 The planner supports a common release branch name only.
+
+## Trusted coordinator
+
+Run the installed code in the trusted coordinator environment with a private
+operator ledger outside the checkout. The controller owns that directory,
+including guard logs, and supplies a verified, independent review from its own
+channel. Worker input cannot serve as a ledger. Review identity and the
+assignment are trusted controller inputs, not inferred from the Source login.
+Do not run from untrusted code or pass a worker token. All release writers
+and freeze controllers must honor the same directory's `integration.lock`.
+Hold exclusive remote write authority throughout. Without that fence, decline
+landing because Source does not offer an expected-base condition.
+
+Only unbound isolated fixtures may use the standalone ticket or member adapter.
+For a managed ticket always use profile.mts land with the verified proof.
+From the unbound target clone run `node <installed>/landing.mts --apply <absolute-ledger>`
+or import `land(path)`. Follow the fixture in `checks/native/landing.test.mts`.
+The Ticket JSON includes native mode, repo, release, PR and issue numbers,
+branch, session, worker, maintainer coordinator login, writer none, frozen
+false, generation, baseOid, head, required check names and dependencies.
+Populate dependencies from canonical issue edges as issue, pr and mergeOid.
+Fetch the base first to prove ancestry. The review binds repo, pr, head,
+baseOid, generation, reviewer, decision approve and summary. Record a fresh
+successful `guard check --base <baseOid>` on the exact head as guard with
+baseOid, head, result passed and absolute log. The command checks a private
+native repo, authenticated admin, queue drain, Source PR and required checks,
+actual approvals and one open linked issue. It uses an exact-head merge
+commit even when the planner proposes queueing. Confirm both parents before
+issue closure. On transport failure inspect the PR, release tip and issue
+before resuming. A merged PR cannot re-enter this path.
+
+Use `--pair` or `landPair(path)` from the monorepo root only with
+exclusive control of all members. Supply the Pair fields in the adapter.
+Each part is a ticket with its checkout folder. A paired change with no
+individual ticket uses issue zero and an update- prefixed branch. An empty
+required list is confined to paired members without a branch rule and
+requires explicitly adopting the shared root gate. Root review binds the
+workflow SHA and run ID to ordered member pins captured during that run.
+Source run metadata alone cannot reconstruct those pins. Match latest PR
+run, root job, protection and current parts before dispatch. A partial
+receipt must have a verified merge SHA and both parents for every landed
+member. Only a recognized partial state can request native retry. Never
+rerun a global merge on an ambiguous response.
+
+## Coordinator trial, 2026-12-28 UTC
+
+[Ticket 9](https://source.tanstack.com/@rebuildup/native-stack-379/pull/9)
+passed independent review, local guard and contract/verify. One invocation
+integrated 4df0550fcf30531fcee3b6e64db5aad7700f0c5b over
+a282ecfbdb1b7ba51a41d0bfa55dbf51f2a03951 into release-0-1-0 and verified
+f4710c7eab0f8484568f57fc663e5cef290b8c8e with those exact parents in
+base-first order. Issue 8 closed without a separate operator command.
+
+After the approval control below, a controlled interruption used the
+supported single-member exact-head merge only after independent review,
+both member guards, member checks and the latest shared pair/verify passed.
+API landed as acc748c13ee366628a7742d5d98e5cf2006b0385 over
+c1d8d32e8d3cd6b081e78f28fcad1be53aa8ce7d with the reviewed API head.
+Web stayed at acc549f0c0446bd92628a6e0a1a7cd018b35226e. The root remained
+open and the API part reported merged with mergeState pending and null
+mergeOid. The coordinator rejected this real partial result before any
+second write. Native batch failure and successful retry remain unproven.
+The partially_merged response in the unit test is synthetic. No retry
+savings claimed. No standalone member merge is exposed by the adapter.
 
 ## Private trial, 2026-12-28 UTC
 
@@ -107,8 +171,8 @@ disallowed. Q #3 and R #4 linked to issues 1 and 2.
   in 10s at the same root bda28af903325a2bbd2f22b397e0d9239461398f.
   Both parts readable, mayMerge true even on failure, no member checks.
   Root and member secret lists empty under owner access. Restricted identities
-  and secret isolation remain unverified. Both parts left open for a person.
-  Partial merge and retry read-back are simulated in the test only.
+  and secret isolation remain unverified. Both parts initially remained
+  open until the controlled interruption above.
   No comparative wall-clock speed claim or changes to real memberships.
 
 ## Member isolation control, 2026-12-28 UTC

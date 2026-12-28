@@ -2,30 +2,74 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
-// Generate reviewable text only. The protected project owns the executable quality commands.
-export function workflows(input:{release:string, shared:string, pin:string, trust:string}) {
-  const {release,shared,pin,trust} = input
-  assert(typeof release === 'string' && /^release-\d+-\d+-\d+$/.test(release))
-  assert(typeof shared === 'string' && /^[\w-]+\/[\w-]+$/.test(shared))
-  assert(typeof pin === 'string' && /^[a-f0-9]{40}$/.test(pin) && !/^0+$/.test(pin))
-  assert(trust === 'private-isolated','no cache or private imports across trust boundaries')
-  const header = "import {defineWorkflow,pullRequest} from '@tanstack-source/ci'\n"
-  return {
-    'jobs.ts': [
-      "import {defineJob} from '@tanstack-source/ci'",
-      "export const ticket = defineJob({steps:[",
-      "  {name:'Prepare', run:'bun run prepare:ci', cache:{",
-      "    inputs:['.source/**','.config/**','package.json','bun.lock','src/**','scripts/**','tsconfig*.json'],",
-      "    outputs:['dist']}},",
-      "  {name:'Contract', run:'bun run guard:ci && bun run test:scope'}",
-      "]})",''
-    ].join('\n'),
-    'verify.ts': header + "import {ticket} from 'src:" + shared + "@" + pin + "/jobs.ts'\n" +
-      "export default defineWorkflow('verify',{on:[pullRequest({branches:['" + release + "']})]}).job('ticket',ticket)\n",
-    'freeze.ts': header + "export default defineWorkflow('freeze',{on:[pullRequest({branches:['main']})]})" +
-      ".job('quality',{steps:[{name:'Full',run:'bun run prepare:ci && bun run guard:ci && bun run quality:full'}]})\n"
-  }
+// The private producer publishes these jobs once. Consumers pin that commit and lock.
+type Kit = {tools:string,rev:string,catalog:string,archive:string,binary:string}
+export function deployment(k:Kit) {
+  assert(/^[\w-]+\/[\w-]+$/.test(k.tools) && /^[a-f0-9]{40}$/.test(k.rev))
+  for(const digest of [k.catalog,k.archive,k.binary])
+    assert(typeof digest==='string' && /^[a-f0-9]{64}$/.test(digest))
+  return ("set -eu\n" +
+    "kit=\"$(mktemp -d)\"\n" +
+    "trap 'rm -rf \"$kit\"' EXIT\n" +
+    "cat ci-tools/catalog.tar.gz.* > \"$kit/catalog.tar.gz\"\n" +
+    "echo \"CAT  $kit/catalog.tar.gz\" | sha256sum -c -\n" +
+    "echo \"ARC  ci-tools/guard.gz\" | sha256sum -c -\n" +
+    "tar -xzf \"$kit/catalog.tar.gz\" -C \"$kit\"\n" +
+    "gzip -dc ci-tools/guard.gz > \"$kit/bin/guard\"\n" +
+    "echo \"BIN  $kit/bin/guard\" | sha256sum -c -\n" +
+    "chmod 755 \"$kit\"/bin/*\n" +
+    "(cd \"$kit\" && sha256sum --quiet -c SHA256SUMS)\n" +
+    "export PATH=\"$kit/bin:$PATH\" GUARD_CONFIG_DIR=\"$kit\" GUARD_STATE_DIR=\"$kit/state\" XDG_STATE_HOME=\"$kit/logs\"\n" +
+    "mkdir \"$kit/state\"\n" +
+    "guard --version\n" +
+    "ast-grep --version\n" +
+    "oxlint --version\n" +
+    "head=\"$(git rev-parse HEAD)\"\n" +
+    "base=\"${NX_BASE:-}\"\n" +
+    "echo \"base=$base head=$head ci=${NX_HEAD:-} event=${TANSTACK_SOURCE_SHA:-}\"\n" +
+    "git diff --quiet\n" +
+    "test \"$(git write-tree)\" = \"$(git rev-parse HEAD^{tree})\"\n" +
+    "test \"$(git rev-parse \"$base^{commit}\")\" = \"$base\"\n" +
+    "test \"$head\" = \"$NX_HEAD\"\n" +
+    "git merge-base --is-ancestor \"$base\" \"$head\"\n" +
+    "echo \"index=$(git write-tree) binary=BIN catalog=CAT\"\n" +
+    "test \"$head\" = \"$TANSTACK_SOURCE_SHA\"\n" +
+    "(\n" +
+    "  export GIT_INDEX_FILE=\"$kit/negative\"\n" +
+    "  git read-tree HEAD\n" +
+    "  bad=$(printf 'export default dynamic()\\n" +
+    "' | git hash-object -w --stdin)\n" +
+    "  git update-index --cacheinfo 100644,\"$bad\",.source/workflows/verify.ts\n" +
+    "  if guard check --base \"$base\" > \"$kit/control\" 2>&1; then exit 1; fi\n" +
+    "  grep -q '^error\\[AG-CI-004\\]' \"$kit/control\"\n" +
+    "  echo 'control=AG-CI-004'\n" +
+    ")\n" +
+    "guard check --base \"$base\"")
+    .replaceAll('CAT',k.catalog).replaceAll('ARC',k.archive).replaceAll('BIN',k.binary)
 }
+export function jobs(k:Kit,scope:string) {
+  assert(typeof scope==='string' && /^(?:[\w-]+\/)*[\w-]+\.test\.[jt]s$/.test(scope))
+  const run=deployment(k)
+  const checkout={depth:0,extra:[{repo:k.tools,ref:k.rev,path:'ci-tools'}]}
+  const job=(name:string,command:string)=>'export const '+name+' = defineJob('+
+    JSON.stringify({checkout,steps:[{name:'Guard',run},{name:'Contract',run:command}]})+')\n'
+  return "import {defineJob} from '@tanstack-source/ci'\n"+
+    job('ticket','bun test ./'+scope)+job('quality','bun test && node smoke.mjs')
+}
+export function workflows(input:{release:string, shared:string, pin:string, trust:string}) {
+  const {release,shared,pin,trust}=input
+  assert(typeof release==='string' && /^release-\d+-\d+-\d+$/.test(release))
+  assert(typeof shared==='string' && /^[\w-]+\/[\w-]+$/.test(shared))
+  assert(typeof pin==='string' && /^[a-f0-9]{40}$/.test(pin) && !/^0+$/.test(pin))
+  assert(trust==='private-isolated')
+  function lane(name:string,job:string,base:string) {
+    return "import {defineWorkflow,pullRequest} from '@tanstack-source/ci'\n"+
+      "import {"+job+"} from 'src:"+shared+"@"+pin+"/jobs.ts'\n"+
+      "export default defineWorkflow('"+name+"',{on:[pullRequest({branches:['"+base+"']})]}).job('"+job+"',"+job+")\n"
+  }
+  return {'verify.ts':lane('verify','ticket',release),'freeze.ts':lane('freeze','quality','main')}
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   console.log(JSON.stringify(workflows(JSON.parse(readFileSync(0,'utf8')))))
 

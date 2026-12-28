@@ -13,8 +13,8 @@ export type Assignment = {
   profile: keyof typeof rights, ttl: number, base: string, baseSha: string
 }
 type Grant = { id: string, profile: string, expiresAt: string, token: string }
-type Receipt = Assignment & { id: string, expiresAt: string, branch: string }
-type Runtime = { executable: string, args: string[], cwd: string, home: string, path: string }
+export type Receipt = Assignment & { id: string, expiresAt: string, branch: string }
+export type Runtime = { executable: string, args: string[], cwd: string, home: string, path: string }
 type Control = {
   src: (args: string[]) => Promise<string>
   reconcile: (job: Readonly<Assignment>, data: Awaited<ReturnType<typeof readContext>>) =>
@@ -22,7 +22,7 @@ type Control = {
   // Trusted operator bridge. It must bind one fresh grant to exactly this assignment.
   receive: (job: Readonly<Assignment>) => Promise<Grant>
   record: (receipt: Readonly<Receipt>) => Promise<void>
-  revoke: (id: string) => Promise<void>
+  revoke: (id: string, state: string) => Promise<void>
 }
 
 function requireValid(ok: unknown): asserts ok {
@@ -43,7 +43,7 @@ function check(job: Assignment) {
 export async function readContext(repo: string, issue: number, src: (args: string[]) => Promise<string>) {
   requireValid(/^[\w-]+\/[\w.-]+$/.test(repo) && Number.isSafeInteger(issue) && issue > 0)
   const read = (...args: string[]) => src([...args,'-R',repo])
-  const info = JSON.parse(await read('repo','view','--json','nameWithOwner,objectFormat'))
+  const info = JSON.parse(await src(['repo','view',repo,'--json','nameWithOwner,objectFormat']))
   const sync = JSON.parse(await read('github-sync','status','--json','enabled,githubRepo'))
   requireValid(info.nameWithOwner === repo && info.objectFormat === 'sha1' &&
     sync.enabled === false && sync.githubRepo === null)
@@ -192,7 +192,7 @@ export async function supervise(job: Assignment, runtime: Runtime, control: Cont
     // No runtime, CLI or bridge error text crosses the credential boundary.
     state = 'blocked'
   } finally {
-    try { await control.revoke(id) }
+    try { await control.revoke(id,state) }
     catch { return {id,state:'revoke-pending'} }
   }
   return {id,state}

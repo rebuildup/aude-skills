@@ -210,3 +210,17 @@ export function readTrial(repo:string,kind:'pr'|'run'|'delta',key:string,end?:st
     'databaseId,headSha,status,conclusion,workflowName,event,headBranch,jobs'
   return JSON.parse(run('src',kind,'view',key,'-R',repo,'--json',fields))
 }
+
+// Compare committed data only. Never evaluate the ticket workflow in the control process.
+export function baseGate(base:string,expected:Record<string,string>,key:string,digest:string) {
+  assert(oid.test(base) && /^sha256:[a-f0-9]{64}$/.test(digest))
+  const git=(...args:string[])=>run('git','--no-replace-objects',...args)
+  assert(!git('diff','--no-ext-diff','--name-only',base,'HEAD','--','.source','.config'))
+  const names=git('ls-tree','-r','--name-only',base,'--','.source').split(/\r?\n/)
+  assert.deepEqual(names,['.source/src.lock','.source/workflows/freeze.ts','.source/workflows/verify.ts'])
+  for(const [name,body] of Object.entries(expected))
+    assert.equal(git('show',base+':.source/workflows/'+name),body.trim())
+  const lock=JSON.parse(git('show',base+':.source/src.lock'))
+  assert(lock.version===1 && Object.keys(lock.imports).length===1 &&
+    lock.imports[key].hash===digest && lock.imports[key].commit===key.split('@')[1])
+}

@@ -33,7 +33,7 @@ native では [導入時照合](native.md)、[worker](worker.md)、[Factory](fac
 | Issue 作成・更新・依存 | issue create/edit、同一 forge の記録 | [試験 Issue](https://source.tanstack.com/@rebuildup/source-proof-370/issues/1) 作成、担当、明示 close 実測。依存・milestone は同等性未確認。欠ける durable field は同一 repo の単一 committed record に限定 |
 | PR 作成・Draft・Ready・review | pr create/view/ready/review | [試験 PR](https://source.tanstack.com/@rebuildup/source-proof-370/pull/2) の Draft→Ready 実測。別試験で独立の静的 review を実施。承認不足による拒否を実測。人による承認後の解除は未検証 |
 | refs・merge commit | pr merge、Git parents | head 135d968cf90c677bf2c4c08fb86b0b0ad033bb30 と merge 862973aee56026356accdeb7cbc66679338d9492 の2親を確認。[隔離 queue](coordination.md) は実測。production queue・auto merge 不可 |
-| checks・logs・保護 | .source/workflows/、pr checks、run view | [別試験](native-ci.md) で必須検査失敗による拒否、pass、保護と base 未導入による拒否を確認。必須承認と会話の拒否、ローカルの実 guard を確認。標準 hosted runner では guard が欠落。production merge 不可 |
+| checks・logs・保護 | .source/workflows/、pr checks、run view | [別試験](native-ci.md) で必須検査失敗による拒否、pass、保護と base 未導入による拒否を確認。必須承認と会話の拒否、ローカルの実 guard を確認。標準 runner には guard がないため、検証済みの固定配備と独立レビューを満たす ticket に限定 |
 | release・availability | release view、実配布先 | [隔離 prerelease](native-ci.md) の取得・digest 一致・展開後のテストを確認。production 公開不可 |
 | sync 伝播 | github-sync status、両 forge の read-back | 有効なリンクの実測なし。fixture のみ。Source 経由の書き込み不可 |
 

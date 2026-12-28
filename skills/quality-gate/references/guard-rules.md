@@ -112,3 +112,29 @@ Waivers are accepted **only** for rules marked Waiver-eligible below, and only w
 | --- | --- | --- | --- | --- | --- |
 | `AG-DEP-001` | `warning` (`false`, hint) | `mise.toml`, lockfiles, `.github/workflows/*.yml` | Pre-commit hint for unpinned tool versions (`"latest"` in `mise.toml`), missing lockfile alongside manifest, third-party GitHub Actions pinned to mutable branch (`@main`/`@master`), or missing workflow `permissions:` | N/A (warning) | [security-maintenance](https://github.com/rebuildup/aude-skills/blob/main/skills/security-maintenance/SKILL.md), [quality-gate](../SKILL.md) §8 |
 | `AG-SEC-003` | `warning` (`false`, hint) | Staged source & scripts | Pre-commit security hint for high-risk patterns (`eval(`, unsanitized shell interpolation, `dangerouslySetInnerHTML`, `chmod 777`, `--no-verify`, plaintext `http://` external endpoints) pointing to [`security-audit`](https://github.com/rebuildup/aude-skills/blob/main/skills/security-audit/SKILL.md) | N/A (warning) | [security-audit](https://github.com/rebuildup/aude-skills/blob/main/skills/security-audit/SKILL.md) |
+
+## Source native CI enforcement (#375, guard #184)
+
+For an explicitly adopted native project use the [locked delivery contract](https://github.com/rebuildup/aude-skills/blob/20c129cdf6ae4eab706b3de3d99819e18e7dfff0/skills/github-delivery/references/native-ci.md).
+GitHub YAML requirements and diagnostics continue unchanged on GitHub.
+Apply the following controls cumulatively. No waiver, severity reduction or new baseline.
+
+- AG-CI-001 requires both tracked ticket and freeze lanes. Bind verify/ticket to the
+  exact release and reviewed scope, freeze/quality to main with full suite and smoke.
+  Unknown scope requires full verification or refusal. Never omit tests to get green.
+- AG-CI-004 accepts only the supported static pull request declarations with a single
+  pinned shared producer and matching lock. Reject dynamic code, alternate triggers,
+  wrong job or base, inline success, missing or stale imports and malformed bindings.
+  The scanner reads index blobs without executing the workflow. The reviewed plan,
+  verified module bytes, allowed producer, extra checkout, immutable tool hashes and
+  actual service protection remain separate runtime requirements.
+- AG-GATE-001 and AG-GATE-002 protect deletion and changes of tracked Source gate
+  inputs relative to the comparison base. Treat gate, scope, tests and authority
+  changes as review boundaries. Never accept skipped, swallowed, stale or absent
+  checks. Inspect exit status as well as diagnostics. Never cache a verdict.
+- The trusted runner matches event head to checkout, clean index tree and reachable
+  exact base. The coordinator independently rechecks base, head, review, required
+  jobs, conversations, freeze, permissions and branch rules. Invalidate evidence
+  on any change including stack sync, rerun or pin drift. Require a new review
+  and evaluation for the new tuple. Service approvals are additional to independent
+  review. A main integration always requires a current explicit decision.
