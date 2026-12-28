@@ -25,7 +25,7 @@ test('retired integrations are absent from active bootstrap and distribution', (
   }
   for (const path of ['skills', 'catalog', 'organization', 'templates', 'scripts/worktree', '.github/workflows']) checkTree(path);
 });
-test('planning, delivery and migration route to the GitHub-only contract', () => {
+test('planning, delivery and migration route to the single-forge contract', () => {
   for (const path of ['PROMPT.ja.md', 'organization/profiles/release-driven-solo.md', 'skills/github-delivery/SKILL.md']) {
     assert.match(read(path), /github-only-source-of-truth\.md/);
   }

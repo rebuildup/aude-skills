@@ -1,8 +1,11 @@
 # Project-local AI Agent Initialization Policy
 
+正本は project ごとに一つ。既定は GitHub。明示した TanStack Source native では GitHub 固有手順を [対応表](../skills/github-delivery/references/forge.md) の検証済み操作に限って置換する。同期コピーから正本を推定しない。保証不足は停止する。
+
+
 AI coding agent の `/init` や新規リポジトリ初期化時に追加で渡す、project-local AI agent環境構築用のポリシープロンプトです。
 
-現行の正本管理契約は[GitHub-only source of truth](specs/github-only-source-of-truth.md)を参照。
+現行の正本管理契約は[single-forge source of truth](specs/github-only-source-of-truth.md)を参照。
 
 ## Policy hierarchy
 
@@ -491,7 +494,7 @@ project固有のarchitecture / UI / release / debugging等は必要に応じて�
 - Global plugin/configurationは原則使用せずproject scope前提。
 - local directoryではなくGit remote/refをsource SoTとする。
 - GitHub Issuesをdurable implementation/dependency SoTとする。
-- release planning / health / portfolioもGitHubを唯一の正本とする。
+- release planning / health / portfolioも選択したforgeを唯一の正本とする。
 - `main`をreleased source stateとする。
 - public repositoryでは`main`をprotected branch/rulesetで保護し、direct push/editを禁止してrelease branchからのPRのみを正規更新経路にする。
 - 通常sprintは1週間。

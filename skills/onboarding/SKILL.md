@@ -21,6 +21,9 @@ keywords:
 
 # Onboarding
 
+[正本選択](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/references/forge.md) を先に確認する。
+
+
 onboarding documentationは「READMEがある」ことではなく、fresh contributor / fresh agentがproject truthへ自力で到達できることを目的とする。
 
 ## 1. Onboarding completion target

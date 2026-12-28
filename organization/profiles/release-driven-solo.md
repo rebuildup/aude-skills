@@ -1,5 +1,8 @@
 # Release-driven solo development profile
 
+正本は project ごとに一つ。既定は GitHub。明示した TanStack Source native では GitHub 固有手順を [対応表](../../skills/github-delivery/references/forge.md) の検証済み操作に限って置換する。同期コピーから正本を推定しない。保証不足は停止する。
+
+
 - Status: Current default
 - Constitutional authority: none; this profile must refine the Constitution
 - Related: ADR-0004, ADR-0008, ADR-0012, ADR-0013, ADR-0016, ADR-0018, ADR-0022, ADR-0023, ADR-0024, ADR-0025, ADR-0026, ADR-0031, ADR-0032
@@ -15,20 +18,20 @@
 ### Source and implementation state
 
 - Git: source stateのcanonical authority
-- GitHub Issues: durable implementation scope / acceptance criteria / dependency state
-- GitHub Pull Requests: review / candidate integration / validation evidence
+- 選択した forge の Issues: durable implementation scope / acceptance criteria / dependency state
+- 選択した forge の Pull Requests: review / candidate integration / validation evidence
 - `main`: released/integrated source state
 - `release-x-y-z`: current release integration line
 
 ### Release planning
 
-- GitHub Milestones / release-tracking Issues / committed release records: release goal / target date / health / portfolio view
-- [GitHub-only source of truth](../../docs/specs/github-only-source-of-truth.md)に従い、外部control plane・mirror・二重正本を要求しない
-- implementation/dependency factsはGitHub側のownershipを維持する
+- GitHub 既定経路では GitHub Milestones / release-tracking Issues / committed release records: release goal / target date / health / portfolio view
+- [single-forge source of truth](../../docs/specs/github-only-source-of-truth.md)に従い、外部control plane・mirror・二重正本を要求しない
+- 実装・依存関係の正本は選択した forge に限定する。native の依存操作は同等性が確認できるまで停止し、GitHub に複製しない。
 
 ### Optional activity coordination
 
-Operator/project-local opt-in がある場合だけ [optional activity sharing](../../skills/parallel-orchestration/references/activity-sharing.md) を利用できる。設計client・Supervisor・Worker・観測clientは既存のHTTP capabilityを使い、実際のlifecycle boundaryで共有する。GitHub-only正本・既存権限・fencingを維持し、外部storeを必須dependencyにしない。未設定時は通常運用を変更しない。
+Operator/project-local opt-in がある場合だけ [optional activity sharing](../../skills/parallel-orchestration/references/activity-sharing.md) を利用できる。設計client・Supervisor・Worker・観測clientは既存のHTTP capabilityを使い、実際のlifecycle boundaryで共有する。single-forge正本・既存権限・fencingを維持し、外部storeを必須dependencyにしない。未設定時は通常運用を変更しない。
 
 ### Delivery defaults
 

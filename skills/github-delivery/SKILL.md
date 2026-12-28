@@ -1,6 +1,6 @@
 ---
 name: github-delivery
-description: current release-driven Operating ModelをGitHub Issues / Pull Requestsへmaterializeし、release sprint / dependency / review / durable delivery stateを扱う時に使用する。
+description: GitHub または TanStack Source で Issue / PR、依存、review、release を扱う。
 keywords:
   - pull request
   - merge
@@ -11,10 +11,7 @@ keywords:
 
 Layer: **Operating Model + Practice**
 
-このSkillはcurrent release-driven profileのGitHub materializationを定義する。Issue / PR / branch / PR state lifecycleそのものはConstitutionではない。
-
-重要なのは、durable implementation identity、reviewable evidence、canonical consistency、authority boundary、organizational continuityを維持すること。将来別platform/topologyがこれらを同等以上に満たす場合は置換できる。
-
+[正本選択](references/forge.md) と scripts/route.mts で forge・ref を確認する。以下は既定の GitHub 手順。native は同じ保証を検証できた操作に限る。Issue / PR の形は Constitution に固定しない。
 ## Source of Truth
 
 - released source state: `main`
@@ -141,9 +138,9 @@ Issueのtitle/bodyは日本語を標準とする。
 
 Issue dependency graphはcanonical dependency SoTであり、Git branch topologyだけでdependencyを表現しない。
 
-## GitHub-only planning
+## single-forge planning
 
-release planning / health / portfolioもGitHubを唯一の正本とする。GitHub Milestonesにscopeとtarget date、release-tracking Issueまたはcommitted release recordにgoal・health・blocker・decisionを記録し、PRとimmutable evidenceへlinkする。外部control planeやmirrorを要求しない。詳細は[GitHub-only source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)に従う。
+release planning / health / portfolioも選択したforgeを唯一の正本とする。GitHub Milestonesにscopeとtarget date、release-tracking Issueまたはcommitted release recordにgoal・health・blocker・decisionを記録し、PRとimmutable evidenceへlinkする。外部control planeやmirrorを要求しない。詳細は[single-forge source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)に従う。
 
 ## Sprint / release cycle
 

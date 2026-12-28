@@ -19,7 +19,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 
 ## 基本方針
 
-[GitHub-only source of truth](./docs/specs/github-only-source-of-truth.md)を現行の正本管理契約とする。
+[single-forge source of truth](./docs/specs/github-only-source-of-truth.md)を現行の正本管理契約とする。
 
 初期化promptは [`PROMPT.ja.md`](./PROMPT.ja.md) の1本だけを保守します（ADR-0028）。promptは初期化手順とprofile / Skillへのroutingだけを持ち、詳細ruleを書き写しません。ruleを追加・変更する場合は正本（profile / Skill / ADR）を更新し、promptには必要ならpointerだけを足してください。
 
@@ -141,7 +141,7 @@ non-constitutional ruleの追加時は、可能な範囲でre-evaluate/remove条
 - [ADR-0011](docs/adr/ADR-0011.md): agent policy as evaluated executable contract (execution profile / cold review / context budget)
 - [ADR-0012](docs/adr/ADR-0012.md): release merge authorization boundary（ADR-0027によりticket PRへの一律適用はsuperseded）
 - [ADR-0013](docs/adr/ADR-0013.md): Worktrunk as default WSL/Linux worktree operations layer (branch base / port allocation contract)
-- [ADR-0014](docs/adr/ADR-0014.md): historical planning decision (現行のGitHub-only規定で失効)
+- [ADR-0014](docs/adr/ADR-0014.md): historical planning decision (現行のsingle-forge規定で失効)
 - [ADR-0015](docs/adr/ADR-0015.md): active source security audit / advisory maintenance separation
 - [ADR-0016](docs/adr/ADR-0016.md): current release-driven profileのversion intent / main protection / Worktrunk defaults
 - [ADR-0017](docs/adr/ADR-0017.md): Constitution / Operating Model / Practice / Skill hierarchy、refinement、policy decay、formal model
