@@ -31,10 +31,10 @@ native では [導入時照合](native.md)、[worker](worker.md)、[Factory](fac
 |---|---|---|
 | 認証・権限・read | auth status、repo view | 認証済み。隔離 repo の明示 binding で src、既存2件の単一 origin で gh と判定。ido-bata/ty-plus PR 1155 は sync off。両対象 repo も off |
 | Issue 作成・更新・依存 | issue create/edit、同一 forge の記録 | [試験 Issue](https://source.tanstack.com/@rebuildup/source-proof-370/issues/1) 作成、担当、明示 close 実測。依存・milestone は同等性未確認。欠ける durable field は同一 repo の単一 committed record に限定 |
-| PR 作成・Draft・Ready・review | pr create/view/ready/review | [試験 PR](https://source.tanstack.com/@rebuildup/source-proof-370/pull/2) の Draft→Ready 実測。独立 review は未検証 |
-| refs・merge commit | pr merge、Git parents | head 135d968cf90c677bf2c4c08fb86b0b0ad033bb30 と merge 862973aee56026356accdeb7cbc66679338d9492 の2親を確認。queue・auto merge 不可 |
+| PR 作成・Draft・Ready・review | pr create/view/ready/review | [試験 PR](https://source.tanstack.com/@rebuildup/source-proof-370/pull/2) の Draft→Ready 実測。別試験で独立の静的 review を実施。forge 上の承認強制は未検証 |
+| refs・merge commit | pr merge、Git parents | head 135d968cf90c677bf2c4c08fb86b0b0ad033bb30 と merge 862973aee56026356accdeb7cbc66679338d9492 の2親を確認。[隔離 queue](coordination.md) は実測。production queue・auto merge 不可 |
 | checks・logs・保護 | .source/workflows/、pr checks、run view | [別試験](native-ci.md) で必須検査失敗による拒否、pass、保護と base 未導入による拒否を確認。必須承認・会話・実 guard は未実証。production merge 不可 |
-| release・availability | release view、実配布先 | 未検証。公開不可 |
+| release・availability | release view、実配布先 | [隔離 prerelease](native-ci.md) の取得・digest 一致・展開後のテストを確認。production 公開不可 |
 | sync 伝播 | github-sync status、両 forge の read-back | 有効なリンクの実測なし。fixture のみ。Source 経由の書き込み不可 |
 
 公式 source Skill は同名 repo の存在を trigger に src を優先するため、選択後のコマンド参照だけに使う。再配布 license は未確認で同梱しない。vendor setup、global router、AGENTS/CLAUDE の編集、listener、remote execution、transcript upload は既定で無効。login 前に既存 hook と送信先を確認する。machine-local auth または最小 scope の process token を使用する。[MCP](https://source.tanstack.com/docs/mcp) は任意。CLI がなければ検証済みの connector 読み取り範囲に限り、判定不能時は書き込まない。
