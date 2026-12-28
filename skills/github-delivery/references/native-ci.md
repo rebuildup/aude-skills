@@ -8,22 +8,58 @@ as pin and regenerate verify.ts and freeze.ts in .source/workflows/. Example inp
 
 Replace the example pin. Review every imported file, allow only this producer with
 `src ci source add org/steps`, require commit pins, run `src ci update --pin`, inspect and commit
-.source/src.lock and generated tsconfig. Compare the shared job to the reviewed template after
+.source/src.lock and keep machine-specific tsconfig local. Compare the shared job to the reviewed template after
 every change. Run `src ci plan` on each target base **before** requiring verify/ticket or
 freeze/quality there. Compare those job names with live rules using protectedLane. A new
 base missing the definition needs an explicit bootstrap decision. Never relax rules on failure.
 
-The project supplies four package scripts. prepare:ci produces deterministic dist only. Include
-all toolchain and build inputs in its cache key or remove caching. guard:ci validates the
-restored output independently and runs the same pinned guard against the live diff base.
-test:scope executes the project quality profile selected by that diff with a full fallback
-for unknown scope. quality:full runs all release checks and distribution smoke. Fail on missing
-scripts, dependencies, guard or evidence. Keep tests and verdicts uncached. Use isolated,
-secret-free hosted jobs. Forks, different trust levels or unverified writers must not share
-private modules or caches. No Nx/Turbo in this workload. Docker unavailable locally, no host
-daemon installed. Hosted warm-start snapshots and cache isolation across identities unverified.
-For a different runtime, keep the contract, replace the commands and demonstrate both outcomes.
+## Locked Linux deployment
 
+In the trusted producer call jobs(kit, 'price.test.ts') from the generator. Publish the
+returned jobs.ts and allow extra checkout only to the intended consumer. kit contains
+tools (private owner/repo), rev (40 hex commit), and binary, archive and catalog
+(SHA-256 hex). Check out that tools revision as ci-tools locally. Use deployment(kit)
+as a shell program in a clean Linux checkout with NX_BASE, NX_HEAD and TANSTACK_SOURCE_SHA
+set to the independently verified base, head and event SHA. Verify the reviewed shared
+source and lock via src ci sync, src ci update --check and src ci plan. Compare every
+trigger, job and command against generated output. Do this in isolation before allowing
+the producer or executing a new pin. Reject paths outside the reviewed scope mapping,
+or adopt a full fallback first. This adapter covers a single Bun suite and a Node
+smoke file. It is not a general scope resolver.
+
+Build the candidate from a clean Git archive using cargo build --locked --release on
+Linux x86_64, gzip -n the executable. Pack the reviewed rules root, config with required
+minimum 19 rules, bin/ast-grep, bin/oxlint and SHA256SUMS covering those files in
+catalog.tar.gz. Split into ordered catalog.tar.gz.00 onward. Do not include personal
+settings. Inspect all checker dependencies anew when the workload changes. This
+manifest-free sandbox has no dependency graph for knip. No cached verdicts.
+
+Private evidence, 2026-12-28, guard 0.2.0 candidate 678c68be9dcffa8c39cca77c320d19561b0a096e
+from guard #185, aude catalog d12a2cfd8fbc87292f70d4118f7fc3edb95188fd,
+ast-grep 0.51.4 and oxlint 1.99.0. The earlier probe accepted an unsupported workflow.
+The corrected job requires a second index with a dynamic workflow to fail AG-CI-004
+before checking the clean index. Do not infer success from the violation count alone.
+An error diagnostic exits nonzero even with zero reported violations.
+
+```json
+{
+  "tools": "rebuildup/native-tools-375",
+  "rev": "33d420569d0bd9e353aab429d7009dd650a237a9",
+  "archive": "39893f4d7f67c388fc683e8406057b0afd875b86c8449a756ecd93d8de5da5c3",
+  "binary": "338255c5ea5ce484cde912c1ab9bc4a1602ec2222f9eac49e8ec1e311f1a54fa",
+  "catalog": "0d4e6866ca755c71a1f46e99302e93ba5ca5945ffeb62d741b61d16f67c2f4aa"
+}
+```
+
+[Failure](https://source.tanstack.com/@rebuildup/native-live-376/ci/dd891edd-a5b9-2258-3f95-bb81e5379a0a)
+and [success](https://source.tanstack.com/@rebuildup/native-live-376/ci/e1f6c82c-514d-1946-fbde-8bec45c0a6c0)
+matched WSL on the same binary, catalog, base cc2bcb99, red index c86d6de6 and
+green index 39e8d311. Guard passed both with AG-CI-002 advisory for absent quality-profile.
+The changed contract failed then passed. Local cold and repeat checks took 10.001 and
+10.759 s. Corrupt digest expectations for archive, catalog or binary, missing oxlint
+and stale event head failed locally. No hosted cache saving claimed. The branch
+required a PR, current base, verify/ticket and resolved threads, skipped checks fail.
+Zero required human approvals did not remove independent review.
 Run `src ci run verify ticket --no-forge-cache` locally. Diagnose with
 `src run view ID --log-failed` and `src ci run --repro ID/ticket --no-forge-cache`
 in disposable storage. Preserve run/job IDs, findings and logs on the PR. Reproduce only
@@ -103,6 +139,3 @@ read-back reported both lanes as hosted-candidate. Authorization stayed false.
   and exit 1. Clean index passed. No quality profile was present (AG-CI-002 advisory).
   [Hosted preflight](https://source.tanstack.com/@rebuildup/native-ci-375/ci/c0cd23ff-7e75-18c9-7152-f68bb347b630)
   at 9722ced315de3a3a64a552ea5edd8d4664b70c22 reported guard missing, exit 127.
-  Keep hostedGuard false. Provision pinned tools, rule roots and a trusted clean index
-  before relying on hosted enforcement. Never upload personal rules or credentials.
-  A hosted-candidate lane only describes CI planning. Check the branch policy separately.

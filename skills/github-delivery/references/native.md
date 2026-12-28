@@ -1,71 +1,103 @@
-# Source-native project profile
+# Source-native delivery
 
-## Selection and adoption
-
-Apply the [binding contract](forge.md) first. A single delivery skill owns a project.
-No setting means the existing GitHub path. Sync keeps GitHub writes and optional
-read-only observations. For a new private personal Source project, review this full
-.config/forge.json on the default branch before delegation. Replace repo and release.
+Apply the [binding contract](forge.md) first. Keep GitHub as the default and as
+the writer for sync. Adopt only on a private, non-import Source repository with
+a single owner for the release ledger. Review the project binding on the published
+default branch, shared code, tool digests, permissions, available free CI, data
+scope and external runtime once. Example from [ticket 4](https://source.tanstack.com/@rebuildup/native-live-376/pull/4):
 
 ```json
-{"mode":"native","repo":"owner/project","release":"release-1-2-0","delivery":"github-delivery",
- "data":"private-project","ciMilli":2000,"aiMicros":0,"transcripts":false,
- "isolation":"operator-only","repair":false,"coordination":"observe"}
+{
+  "mode": "native",
+  "repo": "rebuildup/native-live-376",
+  "release": "release-0-2-1",
+  "delivery": "github-delivery",
+  "data": "private-project",
+  "ciMilli": 2000,
+  "aiMicros": 0,
+  "transcripts": false,
+  "isolation": "operator-only",
+  "repair": "codex",
+  "coordination": "exact-head",
+  "shared": "rebuildup/native-steps-375",
+  "pin": "41230f196cb06f9486734375bf88576fafbdc703",
+  "test": "price.test.ts",
+  "source": "price.ts",
+  "tries": 1
+}
 ```
 
-This is the trial policy. No operator keys, BYOK, paid overage, external model or transcript
-transfer, listeners or automatic edits. Only reviewed project code and public-to-project
-Issue/PR intent may be sent to this private forge. Existing basic native bindings keep
-the basic route until adoption. No mass enablement. Revert adoption through a reviewed
-binding change after draining writers and revoking leases, preserving canonical history.
+Use your repo, release and reviewed producer commit. Keep the regular numbered branch
+for the existing trusted Codex harness. A broker-enabled project sets isolation to
+broker and provisions [the Supervisor](worker.md). The observer settings repair false,
+coordination observe and isolation operator-only still work. Never send transcripts,
+personal keys or owner credentials to a worker. No paid calls or automatic billing changes.
+Drain writers and revoke leases before changing owners or reverting adoption.
 
-Run Node on the installed [profile.mts](../scripts/profile.mts) from the repo root.
-Pipe a JSON object with main and release entries, each containing sha and jobs (array
-of workflow/job names from src ci plan at that exact, trusted base in isolation).
-The command checks the existing binding, fetches rules, pins, personal free capacity,
-Factory run count and remote tips. It never runs project code. Inputs are evidence,
-not authorization. Verify trigger branches, workload trust and source allowlist too.
-Recheck on resume, ref drift, limits or settings change. Stop affected features when
-evidence is missing. Require overage off, private CI only and a trusted ledger reserving
-a worst-case run inside the project budget in milli-minutes before dispatch. The tool
-checks remaining capacity only. Never infer an enforceable cap or approval from a plan.
-Other billing owners need separate proof.
+## Normal operation
 
-## Lifecycle
+Use Node 26 and the installed [profile.mts](../scripts/profile.mts) from a clean repository
+root. Keep the controller, operator files and one durable private ledger directory per
+project outside all checkouts, writable only by the trusted service. Serialize control
+updates, freeze and dispatch there. No worker-supplied paths or evidence. Do not run
+untrusted tests with owner credentials. Use a separate isolated test runtime.
 
-1. Read agent context and the canonical Goal, acceptance, dependencies and prior
-   decisions. Bind current refs and reconcile the Issue after every handoff. Keep the operator
-   as sole writer on a numbered ticket under this policy. Delegation requires a separate
-   adoption decision, runtime proof and [worker admission](worker.md) with an operator-issued lease. Never share login.
-2. Attach scope and decision references to the Draft with fixes link. Reproduce
-   locally with [typed CI](native-ci.md), collect [Factory observations](factory.md),
-   expand the review lanes and preserve current independent review. No AI-only pass.
-3. For dependencies use [Stack, Queue and paired contracts](coordination.md).
-   The planner accepts numbered and session-bound predecessors. Keep the worker
-   boundary even when a stack is recognized. Recheck all affected refs after sync. Queue admission
-   and paired landing stay manual or blocked without review and authority fences.
-4. Use the exact-head ticket and freeze procedure in [forge](forge.md). No auto-merge
-   or repair on release heads. Production landing remains disabled. Only a current
-   user decision can authorize release to main, including test projects.
+1. Read the Source Issue and agent context. Check the published binding and scope.
+   Run [native CI setup](native-ci.md) on adoption or pin drift. Capture the approved
+   lock hash from the reviewed producer, base tip and planned job names. Set the
+   external control JSON as below with actual values. Reserve worst-case CI in the
+   ledger and refresh after each operation. The capacity check cannot enforce a spend cap.
+2. Run `node <profile.mts> status <absolute-control.json>`. Old stdin proof alone
+   reports planning only. Missing settings or stale evidence block affected commands.
+   A main lane without its own plan remains blocked. Check active freeze and generation
+   before every write and drain the queue. Keep a single writer until collection.
+3. For broker projects use `worker` with the exact broker Policy under broker in that
+   file. Use `recover` for an uncertain session, including during freeze. Otherwise
+   follow the numbered ticket procedure in [forge](forge.md). Open a Draft with fixes.
+4. When verify/ticket fails, use [the repair procedure](factory.md). Reconcile on
+   resume. Never approve or merge from that worker. Collect fresh independent review,
+   resolve findings, mark ready and capture successful checks on the reviewed SHA.
+5. Use `land` with the same proof and the [coordinator ticket record](coordination.md)
+   in that directory, writer none and required including verify/ticket. The controller
+   validates current service requirements even with zero human approvals. Inspect
+   the merge parents and closed issue. Reconcile any uncertain result before retry.
+   Re-run dependent lanes after stack sync. Never enqueue, integrate or publish main
+   without the separate release decision.
 
-## Measured deltas and remaining gates
+```json
+{
+  "repo": "rebuildup/native-live-376",
+  "release": "release-0-2-1",
+  "proof": {
+    "release": {
+      "sha": "cc2bcb99e7b6ef8bc1af11e0bf872c2919c81f33",
+      "jobs": [
+        "verify/ticket"
+      ]
+    }
+  },
+  "lockHash": "sha256:e43bf9a51206d3228cbc75d4a60c4373d3921d7da7707524eb87a9d0bc080fe3",
+  "frozen": false,
+  "writer": "codex",
+  "issue": 3,
+  "pr": 4,
+  "base": "cc2bcb99e7b6ef8bc1af11e0bf872c2919c81f33",
+  "red": "1371c808a61c86db089c1401779d68221ca7f7e1",
+  "failure": "dd891edd-a5b9-2258-3f95-bb81e5379a0a"
+}
+```
 
-- [Workers](worker.md) exercised two child processes and isolated cancellation using
-  synthetic credentials. No measured reduction in credential exposure. Human issuance,
-  denial, revocation, isolation and audit remain gates.
-- [Factory](factory.md) returned no runs. No credit for review or repair savings. The
-  same deterministic bug required one repair push and manual review. GitHub reviewer
-  quota errors also count as unavailable.
-- [CI](native-ci.md) reproduced one hosted failure without a push. A warm local run saved
-  one setup and 504 ms in one sample. Direct commands were faster. No measured hosted
-  warm-start advantage. GitHub retains Actions. Do not double-run checks for parity.
-- [Coordination](coordination.md) saved one manual upper merge with identical tree,
-  stopped on conflict and refreshed a stale queued ticket without a manual retry.
-  A single paired run identified incompatible private members despite a green-looking
-  merge hint. No claim of atomic landing or tested cross-identity isolation.
+## Measured limits
 
-At the private trial, live rules plus captured job names for b92336b6 and initial main
-798e7b10 yielded hosted-candidate for tickets, blocked freeze and zero Factory runs.
-Account read-back showed 998561 CI milli-minutes left, zero AI, overage off, charge
-and credits used zero. These account snapshots cannot attribute spend to one job.
-No equivalent wall-time GitHub benchmark was collected. Do not extrapolate throughput.
+On the same two-price failure, manual replay required reading the linked PR,
+run, current check and test diff. The repair command combined those four observations
+and claimed the writer once. One collection command joined both runs and both diffs.
+These are command counts, not a measured reduction in human minutes. Direct local red
+took 100 ms. The actual Codex red, edit, green, smoke, commit and push took 28.83 s.
+Hosted red and green took 10 and 11 seconds. One correction push, zero hosted reruns,
+zero ticket-specific human approvals. Initial adoption separately needed a producer
+correction and fresh lane after a failed negative control. No matched GitHub wall time
+or per-job bill. See [sessions](worker.md) for concurrent revocation, [coordination](coordination.md)
+for a saved upper merge, queue refresh, and a real partial integration that stopped safely.
+Only verified operations on matching projects are enabled. Cross-identity containment,
+unrestricted queue landing, successful native partial retry and paid Factory remain outside proof.

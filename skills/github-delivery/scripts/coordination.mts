@@ -81,7 +81,7 @@ export function coordinate(p:Plan) {
     }
   }
   return {action:!pending.length ? 'reconciled' :
-    pending.length === p.parts.length ? 'human-merge' : 'human-retry', pending}
+    pending.length === p.parts.length ? 'verify-merge' : 'verify-retry', pending}
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

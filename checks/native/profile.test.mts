@@ -19,9 +19,25 @@ test('missing Factory and unbootstrapped main do not stall protected ticket plan
   assert.equal(result.aiBudgetMicros,0)
   assert.equal(result.reviewRequired,null)
   assert.equal(result.observations,null)
-  assert(!result.authorized && !result.production)
+  assert.equal(result.coordination,'read-only')
   assert.equal(reconcile(p,{},refs,proof).ticket,'blocked')
   assert.equal(reconcile(p,facts,{},proof).ticket,'blocked')
   assert.equal(reconcile({...p,ciMilli:6000},facts,refs,proof).ticket,'blocked')
   assert.throws(()=>reconcile({...p,...JSON.parse('{"repair":true}')},facts,refs,proof))
+})
+
+test('free repair is exclusive and independent of worker and main capabilities',()=>{
+  const live={...p,coordination:'exact-head',repair:'codex',isolation:'broker'} as const
+  const ready={...facts,runs:[]}
+  const plan=reconcile(live,ready,refs,proof,true)
+  assert.equal(plan.worker,'executable')
+  assert.equal(plan.coordination,'executable')
+  assert.equal(plan.ticket,'executable')
+  assert.equal(plan.freeze,'blocked')
+  assert.equal(plan.factory,'unavailable')
+  assert.equal(plan.repair,'codex')
+  assert.equal(reconcile(live,ready,refs,proof).repair,'blocked')
+  assert.equal(reconcile(live,{...facts,runs:[{}]},refs,proof,true).repair,'blocked')
+  assert.equal(reconcile({...live,repair:'factory'},ready,refs,proof,true).repair,'blocked')
+  assert.equal(reconcile(live,ready,{},proof,true).coordination,'read-only')
 })

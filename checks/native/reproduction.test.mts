@@ -55,3 +55,26 @@ test('a deterministic transition is usable without crediting Factory or authoriz
   assert(!factory(policy,{...snapshot,head:'d'.repeat(40)}).observed)
   assert(!factory(policy,{...snapshot,base:'e'.repeat(40)}).observed)
 })
+
+import {claim} from '../../skills/github-delivery/scripts/handoff.mts'
+
+test('claim only a linked, current test failure with the pinned guard already green',()=>{
+  const {repo,issue,pr,release,red,base,test,source,failure}=trial
+  const target={repo,release,test,source,tries:1}
+  const url='https://source.tanstack.com/@'+repo
+  const collect=(fault='')=>claim({...target,tries:fault==='cap'?0:1},trial,(_,kind)=>{
+    if(kind==='delta') return fault==='scope'?[source]:[test]
+    if(kind==='pr') return {number:pr,state:'OPEN',['isCrossRepository']:false,headRefName:String(issue),
+      headRefOid:fault==='head'?base:red,baseRefOid:base,baseRefName:release,
+      closingIssuesReferences:fault==='link'?[]:[{number:issue,state:'OPEN',url:url+'/issues/'+issue}],
+      statusCheckRollup:[{name:'ticket',status:'COMPLETED',conclusion:'FAILURE',
+        detailsUrl:url+'/jobs/'+(fault==='old'?passed:failed)}]}
+    const status='completed',conclusion='failure'
+    return {databaseId:failure,headSha:red,headBranch:String(issue),event:'pull_request',
+      workflowName:'verify',status,conclusion,jobs:[{name:'ticket',databaseId:failed,status,conclusion,
+        steps:[{name:'Guard',status,conclusion:fault==='infra'?'failure':'success'},
+          {name:'Contract',status,conclusion}]}]}
+  })
+  assert.equal(collect().source,source)
+  for(const bad of ['link','head','old','scope','infra','cap']) assert.throws(()=>collect(bad))
+})

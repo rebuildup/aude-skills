@@ -54,7 +54,7 @@ test('a positive root decision cannot override member refusal or a freeze',()=>{
   assert.throws(()=>coordinate({...pair,observedGeneration:1}))
 })
 test('pair binds both pins independently of root SHA and mayMerge',()=>{
-  assert.deepEqual(coordinate(pair),{action:'human-merge',pending:pair.members})
+  assert.deepEqual(coordinate(pair),{action:'verify-merge',pending:pair.members})
   assert.throws(()=>coordinate({...pair,result:'failure'}))
   assert.throws(()=>coordinate({...pair,tested:[q,{...web,head:q.head}]}))
   assert.throws(()=>coordinate({...pair,parts:[parts[0]]}))
@@ -63,7 +63,7 @@ test('pair binds both pins independently of root SHA and mayMerge',()=>{
 test('partial reconciliation retains verified merge and retries only the open part',()=>{
   const merged = parts.map((part,i)=>({...part,state:'merged' as const,mergeOid:String(i+1).repeat(40),
     tip:String(i+1).repeat(40),parents:[part.baseOid,part.head]}))
-  assert.deepEqual(coordinate({...pair,parts:[merged[0],parts[1]]}),{action:'human-retry',pending:[web.repo]})
+  assert.deepEqual(coordinate({...pair,parts:[merged[0],parts[1]]}),{action:'verify-retry',pending:[web.repo]})
   assert.throws(()=>coordinate({...pair,parts:[{...merged[0],parents:[q.head]},parts[1]]}))
   assert.throws(()=>coordinate({...pair,parts:[merged[0],{...parts[1],tip:q.head}]}))
   assert.deepEqual(coordinate({...pair,parts:merged}),{action:'reconciled',pending:[]})

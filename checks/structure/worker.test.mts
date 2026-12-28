@@ -28,7 +28,8 @@ if (process.argv[2] === 'fixture') {
 }
 
 async function src(args: string[]) {
-  assert.deepEqual(args.slice(-2),['-R',spec.repo])
+  if (args[0]==='repo' && args[1]==='view') assert.equal(args[2],spec.repo)
+  else assert.deepEqual(args.slice(-2),['-R',spec.repo])
   switch (args.slice(0,2).join(' ')) {
     case 'repo view': return JSON.stringify({nameWithOwner:spec.repo,objectFormat:'sha1'})
     case 'issue view': return JSON.stringify({number:17,state:'OPEN'})
