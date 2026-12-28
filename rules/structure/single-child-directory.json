@@ -4,7 +4,9 @@
   "summary": "Reject a directory whose only child is one entry, because the level adds no structure and should be collapsed (src/parser/token.ts becomes src/token.ts). Deletions that reduce a directory to a single child are violations too, since the whole index tree is evaluated.",
   "rationale": "A hierarchy level that groups exactly one entry carries no classification value; removing it keeps paths shorter without losing meaning.",
   "scope": {
-    "include": ["**"],
+    "include": [
+      "**"
+    ],
     "exclude": [
       ".git/**",
       "target/**",
@@ -400,6 +402,11 @@
       "path": "npm/*/bin/",
       "reason": "npm package bin directories hold executable entries; a single-binary package legitimately contains one file, and bin targets are contractually confined under bin/.",
       "contract": "npm package bin layout"
+    },
+    {
+      "path": "**/__snapshots__/",
+      "reason": "Test-runner snapshot directories (Vitest/Jest __snapshots__ adjacent to their test files) are tool-mandated locations; a suite with a single snapshot legitimately holds one entry.",
+      "contract": "test tooling snapshot convention"
     }
   ],
   "examples": {
