@@ -1,7 +1,7 @@
 # Native CI and freeze (#375)
 
 For a trusted private project, feed [workflows.mts](../scripts/workflows.mts) JSON on stdin via Node.
-Start with a reviewed shared repo. Publish the generated jobs.ts there, then supply its full commit
+Start with a reviewed shared repo. Publish jobs(kit, test) output as jobs.ts there, then supply its full commit
 as pin and regenerate verify.ts and freeze.ts in .source/workflows/. Example input shape:
 
     {"release":"release-1-2-0","shared":"org/steps","pin":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","trust":"private-isolated"}
@@ -13,7 +13,55 @@ every change. Run `src ci plan` on each target base **before** requiring verify/
 freeze/quality there. Compare those job names with live rules using protectedLane. A new
 base missing the definition needs an explicit bootstrap decision. Never relax rules on failure.
 
-## Locked Linux deployment
+## v0.21.0 release inputs
+
+Use the signed CLI and Node described in [adoption](native.md). The first consumer
+is a private single-suite Bun project. Its versioned producer is an example for
+authorized readers, not a public dependency. The published skill includes the
+generator and requires no private account for GitHub projects.
+
+- [Guard release](https://github.com/rebuildup/guard/releases/tag/v0.3.0) at
+  e1dfb499d50075887fca61eaa9f946225c48ce68. Pin SHA256SUMS to
+  265eff32b1cbf0909b4790afccc58f4313f2d149e7a1580911d0d0bac16a49de. Verify the manifest against this pin before trusting the archive.
+  Linux x64 archive SHA-256 072cae1d9c5fa12c58e7eec31f367b43b6318c3b9049ede961362eb952d2aed0.
+  Windows x64 archive SHA-256 49687764b5e63776bc6939f1bbfbb0ee00287ed028a48873e30b93342698cf88.
+- Use the 19 JSON rules from this tag's rules tree
+  2e5ae90fd26f70e64415d116065f108088b773dd. Check git rev-parse v0.21.0:rules.
+  This tree was already immutable in the adopted pre-publication commit
+  675a9f60a3e2c67292720b684b4f633b29d77ffa. No download from a mutable
+  release branch or from the generated skill is needed to build the tool bundle.
+- Extract the verified Linux executable and gzip -n it as guard.gz. For the
+  catalog include rules/, config.json with a required minimum of 19 rules,
+  executable bin/oxlint 1.99.0 and bin/ast-grep 0.51.4. Generate SHA256SUMS
+  in byte-sorted path order. Archive those four inputs with GNU tar sorted by
+  name, numeric owner/group 0, mtime @0, gzip -n and split into 3900000-byte
+  chunks. Recheck the checker hashes and the entire archive before use.
+  The external checker hashes are fcacec8993d7335dd58a75caad1e9e22bd5b4cc4e381e1bfebe31453816a8224
+  and 5ceda19837666c23f196d802402e17d13ce5b1bc9af3a9fb0d6e5cb8f96568b4 respectively.
+- Generate jobs(kit, 'release.test.ts'), review both jobs and publish the
+  producer before pinning the consumer. Use the input below only on the
+  authorized private consumer. Other operators must publish their own
+  reviewed extra checkout and producer, then regenerate the lock and compare
+  the actual plan. No fallback to an earlier fixture or a missing binary.
+
+```json
+{
+  "tools": "rebuildup/native-tools-375",
+  "rev": "e1ad0c30dda319bcb9db92224936bb4d38508b11",
+  "binary": "6b9dac050adb34db707a5c68969b22fda012e58c545f56d45c6c77d24690b244",
+  "archive": "24b75236702eaca9dd79c1ad814a7f7acd4ee9e19ac33fbe2b2704facc2ee3ee",
+  "catalog": "9141fcf3110ca076fef778e49a510d4b3793018d727b8e033597c45d1422e5f8"
+}
+```
+
+Producer rebuildup/native-steps-375@1a44ba0bd81d0ff27f969c0fa1627ff68c844e2c,
+module hash sha256:5ddc74d6fda5380c9418c3a37b622300aa5404a17ca4d17a240e7578c280ef97.
+The protected controller gets this hash independently of the ticket. Bind the
+exact release branch and require verify/ticket. Keep freeze/quality disabled
+until the base has that workflow, its own protection and an approved release.
+No ticket command authorizes main.
+
+## Producer contract and historical evidence
 
 In the trusted producer call jobs(kit, 'price.test.ts') from the generator. Publish the
 returned jobs.ts and allow extra checkout only to the intended consumer. kit contains
@@ -27,7 +75,7 @@ the producer or executing a new pin. Reject paths outside the reviewed scope map
 or adopt a full fallback first. This adapter covers a single Bun suite and a Node
 smoke file. It is not a general scope resolver.
 
-Build the candidate from a clean Git archive using cargo build --locked --release on
+For the historical pre-release experiment only, build with cargo build --locked --release on
 Linux x86_64, gzip -n the executable. Pack the reviewed rules root, config with required
 minimum 19 rules, bin/ast-grep, bin/oxlint and SHA256SUMS covering those files in
 catalog.tar.gz. Split into ordered catalog.tar.gz.00 onward. Do not include personal

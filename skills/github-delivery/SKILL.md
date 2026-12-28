@@ -11,7 +11,7 @@ keywords:
 
 Layer: **Operating Model + Practice**
 
-[正本選択](references/forge.md) と scripts/route.mts で forge・ref を確認する。Goal・受入条件・依存・単一の書き手・現行 SHA の独立検証とリリース時の明示承認を維持する。native 選択時は [専用手順](references/native.md) へ進み、以降の GitHub 手順は適用しない。Issue / PR の形は Constitution に固定しない。
+[正本選択](references/forge.md) と scripts/route.mts で forge・ref を確認する。Goal・受入条件・依存・単一の書き手・現行 SHA の独立検証とリリース時の明示承認を維持する。native 選択時は [導入・専用手順](references/native.md) へ進み、以降の GitHub 手順は適用しない。Issue / PR の形は Constitution に固定しない。
 ## Source of Truth
 
 - released source state: `main`
