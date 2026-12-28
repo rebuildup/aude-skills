@@ -35,7 +35,8 @@ export function route(state:Snapshot, action:string) {
     for (const key of ['headRefName','headRefOid','baseRefName','baseRefOid'] as const)
       assert(pr[key] && pr[key] === mirror[key], 'mirror mismatch')
   }
-  if (pr) assert(pr.headRefName === branch && pr.headRefOid === sha, 'PR mismatch')
+  if (pr) assert(pr.headRefName === branch && pr.headRefOid === sha &&
+    /^[a-f0-9]{40}$/.test(pr.baseRefOid) && pr.baseRefName, 'PR mismatch')
   const cli = native ? 'src' : 'gh'
   if (action === 'read') return {cli,repo,branch,sha,action}
   assert(['issue-create','issue-edit','pr-draft','pr-ready'].includes(action), 'landing requires separate gates and release authorization')
@@ -55,6 +56,7 @@ function run(command:string, ...args:string[]) {
 const git = (...args:string[]) => run('git', ...args)
 function bindingFor(url:string): Binding {
   const file = '.config/forge.json'
+  assert(!git('diff','--name-only','HEAD','--',file), 'uncommitted binding')
   if (git('ls-files','--',file)) {
     const body = readFileSync(file,'utf8')
     assert.equal(body.replaceAll('\r\n','\n'),git('show','HEAD:' + file) + '\n', 'uncommitted binding')
@@ -92,7 +94,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   try {
     const snapshot = inspect()
     const evidence = process.argv[2] ? JSON.parse(readFileSync(process.argv[2],'utf8')) : {}
-    const {pr,mirror,linked,frozen} = evidence
+    const {linked,frozen} = evidence
+    const {mode,repo} = snapshot.binding
+    const pull = (cli:string, number:unknown) => {
+      assert(typeof number === 'number' && Number.isSafeInteger(number) && number > 0)
+      const data = JSON.parse(run(cli,'pr','view',String(number),'-R',cli === 'gh' ? 'github.com/'+repo : repo,
+        '--json','state,headRefName,headRefOid,baseRefName,baseRefOid'))
+      assert.equal(data.state,'OPEN')
+      assert.equal(git('ls-remote','--exit-code','origin','refs/heads/'+data.baseRefName).split('\t')[0],data.baseRefOid)
+      return data
+    }
+    const pr = evidence.pr === undefined ? undefined : pull(mode === 'native' ? 'src' : 'gh',evidence.pr)
+    const mirror = mode === 'sync' ? pull('src',evidence.mirror) : undefined
     console.log(JSON.stringify(route({...snapshot,pr,mirror,linked,frozen},process.argv[3] ?? 'read')))
   } catch {
     console.error('Unverified route. Stop writes and reconcile binding, permissions, refs and evidence.')

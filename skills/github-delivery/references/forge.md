@@ -10,7 +10,7 @@
 
 mode は github、sync、native のいずれか。sync は同一 owner/name の GitHub origin と明示リンク済み Source を要求する。native は source.tanstack.com/@owner/project の非 import だけ。切替は別途承認する。ticket で binding を変更してはならない。実行前に既定 ref と差分がないことを確認する。複数 remote、push 先相違、未知 host、detached HEAD、remote branch と SHA の不一致、Source の import または権限不明は停止する。現実装の native は sha1 と管理権限を確認できる場合に限定する。
 
-`node <skill>/scripts/route.mts evidence.json pr-ready` は判断補助であり書き込みを実行しない。操作は read、issue-create、issue-edit、pr-draft、pr-ready。evidence は作業用ディレクトリで都度生成し、freeze がないことを確認した場合だけ frozen=false。pr は最新の headRefName、headRefOid、baseRefName、baseRefOid。sync は両側の PR を照会し、公式リンクを照合して linked=true、Source 側の同じ4項目を mirror に記録する。番号・タイトルだけでは不可。根拠が取れない場合は照合のみ。判断結果を保存して後日再利用しない。main からの新規 Issue は閲覧経路で正本を確認し、以下の手順で権限・作成結果を照合する。
+`node <skill>/scripts/route.mts evidence.json pr-ready` は判断補助であり書き込みを実行しない。操作は read、issue-create、issue-edit、pr-draft、pr-ready。evidence は作業用ディレクトリで都度生成し、freeze がないことを確認した場合だけ frozen=false。pr は正本の PR 番号。CLI で最新の headRefName、headRefOid、baseRefName、baseRefOid と open 状態を照合する。sync は両側の PR を照会し、公式リンクを照合して linked=true、Source 側の PR 番号を mirror に記録する。番号・タイトルだけでは不可。根拠が取れない場合は照合のみ。判断結果を保存して後日再利用しない。main からの新規 Issue は閲覧経路で正本を確認し、以下の手順で権限・作成結果を照合する。
 
 ## 実行
 
@@ -25,7 +25,7 @@ mode は github、sync、native のいずれか。sync は同一 owner/name の 
 
 | 操作 | Source の仕様・確認経路 | 観測と対応範囲 |
 |---|---|---|
-| 認証・権限・read | auth status、repo view | 認証済み。ido-bata/ty-plus PR 1155 は sync off。両対象 repo も off |
+| 認証・権限・read | auth status、repo view | 認証済み。隔離 repo の明示 binding で src、既存2件の単一 origin で gh と判定。ido-bata/ty-plus PR 1155 は sync off。両対象 repo も off |
 | Issue 作成・更新・依存 | issue create/edit、同一 forge の記録 | [試験 Issue](https://source.tanstack.com/@rebuildup/source-proof-370/issues/1) 作成、担当、明示 close 実測。依存・milestone は同等性未確認。欠ける durable field は同一 repo の単一 committed record に限定 |
 | PR 作成・Draft・Ready・review | pr create/view/ready/review | [試験 PR](https://source.tanstack.com/@rebuildup/source-proof-370/pull/2) の Draft→Ready 実測。独立 review は未検証 |
 | refs・merge commit | pr merge、Git parents | head 135d968cf90c677bf2c4c08fb86b0b0ad033bb30 と merge 862973aee56026356accdeb7cbc66679338d9492 の2親を確認。queue・auto merge 不可 |
