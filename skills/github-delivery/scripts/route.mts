@@ -200,8 +200,8 @@ export function observe(repo:string, release:string) {
 export function readTrial(repo:string,kind:'pr'|'run'|'delta',key:string,end?:string) {
   if(kind==='delta') {
     assert(oid.test(key) && end && oid.test(end))
-    assert.equal(run('git','rev-list','--parents','-n','1',end),end+' '+key)
-    return run('git','diff','--no-ext-diff','--no-renames','--name-only',key,end,'--').split('\n')
+    assert.equal(run('git','--no-replace-objects','rev-list','--parents','-n','1',end),end+' '+key)
+    return run('git','--no-replace-objects','diff','--no-ext-diff','--no-renames','--name-only',key,end,'--').split('\n')
   }
   assert(/^[\w-]+\/[\w-][\w.-]*$/.test(repo))
   assert(kind==='pr' ? /^[1-9]\d*$/.test(key) : kind==='run' && /^[a-f0-9-]{36}$/.test(key))

@@ -138,7 +138,7 @@ test('unsafe launchers, checkout PATH and reused homes fail before receiving a g
 
 test('Git verifies the exact session ref and every outgoing commit, including after restack',()=>{
   const win = process.platform === 'win32'
-  const executable = execFileSync(win?'where.exe':'which',[win?'git.exe':'git'],{encoding:'utf8'}).split(/\r?\n/)[0]
+  const executable = execFileSync(win?'where.exe':'sh',win?['git.exe']:['-c','command -v git'],{encoding:'utf8'}).split(/\r?\n/)[0]
   const cwd = mkdtempSync(join(root,'git-'))
   const git = (args:string[],input='') => execFileSync(executable,args,{
     cwd,encoding:'utf8',stdio:'pipe',input,
@@ -161,6 +161,16 @@ test('Git verifies the exact session ref and every outgoing commit, including af
   assert.equal(proof(head,'agent/prev/16'),head)
   for (const base of ['17','agent/prev/17']) assert.throws(()=>proof(head,base))
   assert.throws(()=>proof(first))
+  // A local replacement changes the apparent parent. Evidence must follow the original object.
+  git(['replace',head,create('replacement',baseSha)])
+  assert.equal(git(['rev-parse',head+'^']),baseSha)
+  assert.equal(proof(head),head)
+  const route = new URL('../../skills/github-delivery/scripts/route.mts',import.meta.url).href
+  const run = (parent:string)=>spawnSync(process.execPath,['--input-type=module','-e',
+    "import {readTrial} from "+JSON.stringify(route)+";readTrial('example/project','delta',process.argv[1],process.argv[2])",
+    parent,head],{cwd,encoding:'utf8',timeout:15000})
+  assert.equal(run(first).status,0)
+  assert.equal(run(baseSha).status,1)
   git(['symbolic-ref','HEAD','refs/heads/agent/other/17'])
   git(['update-ref','HEAD',head])
   assert.throws(()=>proof(head))
