@@ -1,0 +1,105 @@
+# Source-native coordination (#379)
+
+Use after the native route and session checks. GitHub and sync keep their existing
+delivery paths. This is a read-only planner. From the repo root feed a fresh JSON
+snapshot on stdin to `node skills/github-delivery/scripts/coordination.mts`.
+See [executable examples](../../../checks/structure/coordination.test.mts).
+A candidate result never grants merge permission. Missing evidence stops landing.
+
+## Stack and queue
+
+1. Derive one bottom-first chain from canonical ticket dependencies. Split forks
+   into separate chains and wait on extra dependencies. Bind each numeric ticket
+   branch to its own session before editing. Read `src pr stack view N` and
+   `src pr view N --json headRefName,headRefOid,baseRefName,baseRefOid,mergeable`.
+   Compare observed refs to the expected predecessor, or to the release trunk
+   after predecessor landing. Never infer a new dependency from observed refs.
+2. Supply mode native, release, frozen, kind stack and lanes. Each lane carries
+   repo, branch, base, baseOid, head and the same five fields captured separately
+   as reviewed and tested. Map only MERGEABLE to true. Set required and upToDate
+   from `src ci rule list`, and checks to success only on all current required
+   checks. On sync, invalidate affected (base, head) tuples and repeat CI and
+   review there. On conflict, wait for sync to stop, reclaim the upper session,
+   fetch both tips, merge the predecessor locally, resolve and push normally.
+   No rebase or force push. On collapse re-read retarget and both parents.
+3. Queue only independent bottom tickets with all dependencies landed. Transfer
+   exclusive write ownership from worker to coordinator. No Factory auto-fix,
+   worker edits or stack updates while queued. Require merge-only policy and
+   enforced current gates including review invalidation on head changes.
+   `src pr queue add N --merge` lacks an expected-head fence. When automatic
+   refresh could bypass independently required review, keep the ticket manual
+   and use a separately authorized exact-head merge after rechecking the base.
+   Never queue main or a release PR. Before freeze, stop intake, remove pending
+   entries with `src pr queue remove N`, verify empty queue, settle in-flight
+   merges and re-read release SHA before sealing. Unknown freeze blocks intake.
+4. Use `src watch pr N --exit-status` for queued landing. Verify merge parents
+   [previous release tip, tested head] on the canonical repo. Re-read linked
+   issues and close completed ones explicitly if still open. Reconcile the
+   next lane against the new trunk before allowing it to land.
+
+## Paired contracts
+
+Prefer one Source monorepo context for coupled provider/consumer changes.
+Keep independent releases separate. Check access per member and agent profile,
+use secret-free root CI and verify every private checkout. Never expose member
+secrets to shared jobs. Create parts via `src monorepo pr create` only after
+confirming both target integration branches. Record `src monorepo pr view N
+--json parts,state,mayMerge`, per-member tips, root workflow SHA, run ID,
+and exact ordered member refs tested. Re-read on any movement. Root SHA or
+mayMerge alone cannot identify a passing pair.
+
+For kind pair supply members in expected order, parts (ref, allowed, state,
+tip, and for merged parts mergeOid and ordered parents), tested refs and result.
+Only a person merges or runs `src monorepo pr retry N`. After a partial failure
+confirm immutable first-parent and second-parent evidence per landed member,
+repair the remaining cause and verify the combined contract again before retry.
+Stop on any drift. Keep release-to-main authorization separate for each repo.
+The planner supports a common release branch name only.
+
+## Private trial, 2026-12-28 UTC
+
+[Stack](https://source.tanstack.com/@rebuildup/native-stack-379/pull/4)
+on release-0-1-0 with required contract/verify, up-to-date and skipped checks
+disallowed. Q #3 and R #4 linked to issues 1 and 2.
+
+- Q push 7238f7f77b6240fa33248e98382d8bbb91337394 triggered R sync
+  d7c3546205520cdb3ee613d816521a5a2a6f133d at 02:46:56 with parents
+  ab4d45e3eba33bed505014d1e0ea06466df75bd1 and Q. R CI began 2s after Q CI.
+  Local manual control from those parents used one explicit merge, tree diff
+  zero. Source required zero upper merges or pushes by the worker.
+- Q d9ad74603e6f11280f07b1a694e1e9cba69f7efc produced CONFLICTING with
+  R unchanged. One resolution push 8e5c2381b9d5f07ba52e236fe9f810be27fe4c79.
+  Q landed 3adf630f4bb8c337aa5f352933e9ee2bb10268f8. R automatically retargeted
+  and merged those two commits into b11751a1e472bcf0cb248cae5d86719cfff8a1bf.
+  Fresh CI passed in 10s. R landed 2ec6a81e900bef5a053e2c380312456df16c8a1e.
+  Both issues remained open on this nondefault trunk and were closed explicitly.
+- [Queue](https://source.tanstack.com/@rebuildup/native-stack-379/pull/6)
+  positions 1–3 were #5 checking, #6 and #7 waiting. #5 CI started 02:49:24
+  for 0045e565fdd82a0541807f1038d301abe90812ad and landed at 02:49:33 as
+  8a8cf9b5120563b30e1d75ab55b7babfd756ca29. #6 had green CI on
+  57564d5f1527de3a6c28c68e41b765c7e925adfd. Source merged that tip with #5's
+  landing into 3cb4b9badd83748f0676e0f615c8d1717f80cf9e, reran CI (7s) and
+  landed a282ecfbdb1b7ba51a41d0bfa55dbf51f2a03951 at 02:49:44.
+  #7 failed before and after refresh. Run 751a12c0-234e-d9f4-22d9-2d3328ab32b8
+  failed at cef64aeb1f6ed7769de7d4d918f47ea4bb8e84cc. Queue empty, #7 open,
+  release still at #6. No manual queue retries. This isolated stress test
+  allowed pending/red entries, symbolic branch names and zero required approvals.
+  Freeze and review fences were local tests only.
+- [Pair](https://source.tanstack.com/@rebuildup/native-mono-379/ci/a890fa10-88dd-52d6-f27d-d170c23f60c5)
+  #1 created two private PRs in one invocation. native-api-379 #1 at
+  8b70f0f390e20ba6f89c626d4adfed1a04384c6b supplied v2. native-web-379 #1
+  at 251eb6d3e4b3e1f2107acae411b59c9fc69526b4 still consumed v1. Root
+  pair/verify compared contract.txt across both folders and failed in 22s.
+  One web push to 14c5a2255be5097851bb461dc366553069ace402 triggered a
+  [passing run](https://source.tanstack.com/@rebuildup/native-mono-379/ci/0dbb18d5-26f4-9265-1760-ca1674f0f229)
+  in 10s at the same root bda28af903325a2bbd2f22b397e0d9239461398f.
+  Both parts readable, mayMerge true even on failure, no member checks.
+  Root and member secret lists empty under owner access. Restricted identities
+  and secret isolation remain unverified. Both parts left open for a person.
+  Partial merge and retry read-back are simulated in the test only.
+  No comparative wall-clock speed claim or changes to real memberships.
+
+[Stacks](https://source.tanstack.com/docs/pull-requests-stacks) ·
+[Queue](https://source.tanstack.com/docs/merge-queue) ·
+[Parts](https://source.tanstack.com/docs/monorepos/pull-requests) ·
+[CI](https://source.tanstack.com/docs/monorepos/ci)
