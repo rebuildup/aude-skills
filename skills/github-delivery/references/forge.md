@@ -16,6 +16,8 @@ mode は github、sync、native。GitHub と sync の正本は GitHub で、直�
 - PR は公開済み head と一致し、frozen=false の申告と実際の freeze 状態を要する。pr-draft は base と baseSha、pr-ready は pr 番号を渡し、実際の head/base の名前と SHA を照合する。stack は直前の依存番号を predecessor に指定。native の agent/<session>/<issue> は session と issue を明記し、別途 session 証跡を照合する。release → main は判定対象外。
 ## 実行
 
+native では [導入時照合](native.md)、[worker](worker.md)、[Factory](factory.md)、[協調](coordination.md) を適用する。以下の数字 branch は supervisor が操作する場合に限る。
+
 - GitHub は従来の gh / API、Actions、repository-settings、review policy を適用する。既存 GitHub 専用の集計・bootstrap・検査を native に実行しない。
 - sync は [方向別仕様](https://source.tanstack.com/docs/github-sync-what-syncs) と [PR 仕様](https://source.tanstack.com/docs/github-sync-pull-requests) に従う。現時点の src / MCP は補助閲覧だけ。Source 作成 Issue、非 release PR、bot review、assignee note を GitHub 更新に数えない。release-base PR も対象 branch、author、リンク、両 ref、checks、GitHub read-back が揃うまで保留する。遅延時は両側のイベントと最新 SHA を照合し再送しない。
 - native は src repo view、src github-sync status、src agent context で開始する。src issue create に scope、acceptance、dependency を記し、src issue develop N --name N --checkout、git push、src pr create --draft --base release-x-y-z --head N --fixes N の順で進める。src pr view で refs と Draft を読み戻す。レビューと ticket gate 通過後 src pr ready。src pr checks と src run view の実ログを SHA に結ぶ。未報告は未実施。必須保護・レビュー・merge-only 設定の実証なしでは production landing 不可。
