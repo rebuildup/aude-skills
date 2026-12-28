@@ -1,6 +1,6 @@
 ---
 name: github-delivery
-description: current release-driven Operating ModelをGitHub または TanStack Source の Issues / Pull Requestsへmaterializeし、release sprint / dependency / review / durable delivery stateを扱う時に使用する。
+description: GitHub または TanStack Source で Issue / PR、依存、review、release を扱う。
 keywords:
   - pull request
   - merge
@@ -11,14 +11,7 @@ keywords:
 
 Layer: **Operating Model + Practice**
 
-このSkillはcurrent release-driven profileの単一forgeへの適用を定義する。Issue / PR / branch / PR state lifecycleそのものはConstitutionではない。
-
-重要なのは、durable implementation identity、reviewable evidence、canonical consistency、authority boundary、organizational continuityを維持すること。将来別platform/topologyがこれらを同等以上に満たす場合は置換できる。
-
-## Forge selection
-
-最初に [forge binding](references/forge.md) を読み、同梱の scripts/route.mts で正本と現在の ref を確認する。以降の GitHub 固有手順は既定の実装例。native は同じ保証を満たす検証済み対応操作だけを使う。未確認なら停止する。
-
+[正本選択](references/forge.md) と scripts/route.mts で forge・ref を確認する。以下は既定の GitHub 手順。native は同じ保証を検証できた操作に限る。Issue / PR の形は Constitution に固定しない。
 ## Source of Truth
 
 - released source state: `main`

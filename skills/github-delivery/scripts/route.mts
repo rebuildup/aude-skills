@@ -40,7 +40,8 @@ export function route(state:Snapshot, action:string) {
   const cli = native ? 'src' : 'gh'
   if (action === 'read') return {cli,repo,branch,sha,action}
   assert(['issue-create','issue-edit','pr-draft','pr-ready'].includes(action), 'landing requires separate gates and release authorization')
-  assert(state.frozen === false && /^\d+$/.test(branch), 'ticket only, freeze must be excluded')
+  assert(state.frozen === false, 'freeze must be excluded')
+  assert(/^\d+$/.test(branch) || (branch === 'main' && action === 'issue-create'), 'ticket only')
   if (action === 'pr-ready') assert(pr && /^release-\d+-\d+-\d+$/.test(pr.baseRefName), 'verify ticket PR')
   return {cli,repo,branch,sha,action}
 }
@@ -77,6 +78,7 @@ export function inspect() {
   const {mode,repo} = binding
   validateDestination(binding, urls)
   const native = mode === 'native'
+  if (mode !== 'github') assert(!process.env.SRC_HOST || process.env.SRC_HOST === 'source.tanstack.com')
   const remoteSha = git('ls-remote','--exit-code','origin','refs/heads/'+branch).split('\t')[0]
   const snapshot: Snapshot = {binding,urls,branch,sha,remoteSha,permission:false}
   const info = JSON.parse(native ?
