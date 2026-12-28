@@ -29,7 +29,7 @@ export function workflows(input:{release:string, shared:string, pin:string, trus
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   console.log(JSON.stringify(workflows(JSON.parse(readFileSync(0,'utf8')))))
 
-type Rule = {pattern:string,requirePull:boolean,requiredChecks:string[],
+type Rule = {pattern:string,requirePull:boolean,requiredChecks:string[],requiredApprovals?:number,
   requireUpToDate:boolean,skippedCountsAsPassed:boolean}
 export function protectedLane(base:string,rule:Rule,baseJobs:string[]) {
   const check = base === 'main' ? 'freeze/quality' : 'verify/ticket'
@@ -37,4 +37,17 @@ export function protectedLane(base:string,rule:Rule,baseJobs:string[]) {
     rule.requirePull === true && rule.requireUpToDate === true && rule.skippedCountsAsPassed === false &&
     Array.isArray(rule.requiredChecks) && rule.requiredChecks.includes(check) &&
     Array.isArray(baseJobs) && rule.requiredChecks.every(name=>baseJobs.includes(name))
+}
+
+// Run locally or on a disposable branch before selecting hosted guard execution.
+export function guardProbe(base:string,branch='guard-probe') {
+  assert(typeof base==='string' && /^[a-f0-9]{40}$/.test(base) && !/^0+$/.test(base))
+  assert(typeof branch==='string' && /^guard-probe(-[0-9]+)?$/.test(branch))
+  return [
+    "import {defineWorkflow,push} from '@tanstack-source/ci'",
+    "export default defineWorkflow('preflight',{on:[push({branches:['"+branch+"']})]}).job('tools',{steps:[",
+    " {name:'Runtime',run:'node --version && bun --version && git --version'},",
+    " {name:'Guard',run:'guard --version && guard check --base "+base+"'}",
+    "]})",''
+  ].join('\n')
 }

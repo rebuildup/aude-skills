@@ -1,6 +1,6 @@
-import { spawn } from 'node:child_process'
-import { isAbsolute, join } from 'node:path'
-import { devNull } from 'node:os'
+import { spawn, execFileSync } from 'node:child_process'
+import { mkdirSync, realpathSync, statSync } from 'node:fs'
+import { basename, dirname, delimiter, isAbsolute, join, relative, sep } from 'node:path'
 
 const rights = {
   reviewer: ['read', 'comment'],
@@ -36,7 +36,8 @@ function check(job: Assignment) {
   requireValid([job.worker,job.actor].every(name => identity.test(name)))
   requireValid(Object.hasOwn(rights, job.profile) && job.goal.trim() && job.purpose.trim())
   requireValid(Number.isInteger(job.ttl) && job.ttl > 0 && job.ttl <= 28800)
-  requireValid(hash.test(job.baseSha) && /^(?:release-\d+-\d+-\d+|agent\/[\w-]+\/[1-9]\d*)$/.test(job.base))
+  requireValid(job.base.split('/').at(-1) !== String(job.issue))
+  requireValid(hash.test(job.baseSha) && /^(?:release-\d+-\d+-\d+|[1-9]\d*|agent\/[\w-]+\/[1-9]\d*)$/.test(job.base))
 }
 
 export async function readContext(repo: string, issue: number, src: (args: string[]) => Promise<string>) {
@@ -66,13 +67,13 @@ export function checkAction(receipt: Receipt, target: {
   commits?: { sha: string, trailers: string[] }[]
 }, active: boolean) {
   check(receipt)
+  requireValid(identity.test(receipt.id) && receipt.branch === 'agent/' + receipt.id + '/' + receipt.issue)
   requireValid(active === true && Date.parse(receipt.expiresAt) > Date.now())
   requireValid(receipt.repo === target.repo && receipt.issue === target.issue)
   requireValid(rights[receipt.profile].some(action => action === target.action))
   if (target.action !== 'push' && target.action !== 'open-pr') return
-  requireValid(identity.test(receipt.id) && receipt.branch === 'agent/' + receipt.id + '/' + receipt.issue)
   requireValid(target.branch === receipt.branch && target.base === receipt.base &&
-    target.base !== receipt.branch && target.baseSha === receipt.baseSha)
+    target.base !== receipt.branch && !target.base.startsWith('agent/'+receipt.id+'/') && target.baseSha === receipt.baseSha)
   requireValid(target.commits?.length)
   for (const {sha,trailers} of target.commits) {
     requireValid(hash.test(sha))
@@ -83,13 +84,63 @@ export function checkAction(receipt: Receipt, target: {
   }
 }
 
+// Read a clean, supervisor-owned checkout. Push the returned immutable SHA, never a moving ref.
+export function checkGitWrite(receipt: Receipt, target: {
+  repo: string, issue: number, action: 'push'|'open-pr', branch: string,
+  base: string, baseSha: string, headSha: string
+}, active: boolean, executable: string, cwd: string) {
+  requireValid(isAbsolute(executable) && isAbsolute(cwd) && hash.test(target.headSha))
+  requireValid(target.action === 'push' || target.action === 'open-pr')
+  checkAction(receipt,{...target,action:'read'},active)
+  const git = (...args:string[]) => {
+    try {
+      return execFileSync(executable,['--no-replace-objects',...args],{
+        cwd, encoding:'utf8', timeout:5000, stdio:'pipe',
+        env:{GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1',GIT_NO_LAZY_FETCH:'1'},
+      }).trimEnd()
+    } catch { throw new Error('Git evidence unavailable') }
+  }
+  requireValid(git('symbolic-ref','HEAD') === 'refs/heads/' + receipt.branch &&
+    git('rev-parse','HEAD') === target.headSha && git('rev-parse','--is-shallow-repository') === 'false')
+  git('merge-base','--is-ancestor',receipt.baseSha,target.headSha)
+  const range = git('rev-list','--max-count=257',receipt.baseSha+'..'+target.headSha)
+  const ids = range.split('\n')
+  requireValid(ids.length <= 256 && ids.every(sha => hash.test(sha)))
+  const commits = ids.map(sha => ({sha,trailers:git('show','-s','--no-show-signature',
+    '--format=%(trailers:only,unfold)',sha).split('\n')}))
+  checkAction(receipt,{...target,commits},active)
+  return target.headSha
+}
+
+function prepare(runtime: Runtime) {
+  const {cwd,home,executable,path} = runtime
+  const directories = path.split(delimiter)
+  requireValid([cwd,home,executable,...directories].every(isAbsolute))
+  const repo = realpathSync(cwd)
+  const outside = (root:string,item:string) => {
+    const diff = relative(root,item)
+    return isAbsolute(diff) || diff === '..' || diff.startsWith('..'+sep)
+  }
+  const binary = realpathSync(executable)
+  requireValid(statSync(binary).isFile() && outside(repo,binary))
+  const trusted = directories.map(directory => realpathSync(directory))
+  requireValid(trusted.every(directory => statSync(directory).isDirectory() &&
+    outside(repo,directory) && outside(directory,repo)))
+  const fresh = join(realpathSync(dirname(home)),basename(home))
+  requireValid(outside(repo,fresh) && outside(fresh,repo) &&
+    trusted.every(directory => outside(directory,fresh)))
+  // Exclusive creation prevents accidental reuse, including concurrent attempts.
+  mkdirSync(fresh,{mode:0o700})
+  return {cwd:repo,home:fresh,executable:binary,path:trusted.join(delimiter),args:[...runtime.args]}
+}
+
 function launch(runtime: Runtime, lease: Receipt, token: string, signal: AbortSignal) {
   const {executable,args,cwd,home,path} = runtime
   const env = {
     HOME: home, USERPROFILE: home, PATH: path, APPDATA: join(home,'roaming'),
     LOCALAPPDATA: join(home,'local'), XDG_CONFIG_HOME: join(home,'.config'),
     TEMP: home, TMP: home, TMPDIR: home,
-    GIT_TERMINAL_PROMPT:'0', GIT_CONFIG_GLOBAL:devNull, GIT_CONFIG_NOSYSTEM:'1',
+    GIT_TERMINAL_PROMPT:'0', GIT_CONFIG_GLOBAL:'/dev/null', GIT_CONFIG_NOSYSTEM:'1',
     GIT_CONFIG_COUNT:'2', GIT_CONFIG_KEY_0:'credential.helper', GIT_CONFIG_VALUE_0:'',
     GIT_CONFIG_KEY_1:'credential.https://source.tanstack.com.helper',
     GIT_CONFIG_VALUE_1:'!src auth git-credential',
@@ -109,7 +160,8 @@ export async function supervise(job: Assignment, runtime: Runtime, control: Cont
   requireValid([repo,goal,worker,actor,purpose,profile,base,baseSha].every(value => typeof value === 'string'))
   const task = Object.freeze({repo,goal,issue,worker,actor,purpose,profile,ttl,base,baseSha})
   check(task)
-  requireValid([runtime.executable,runtime.home,runtime.cwd].every(isAbsolute) && runtime.path)
+  let isolated: Runtime
+  try { isolated = prepare(runtime) } catch { throw new Error('Unsafe worker runtime') }
   requireValid(!stop.aborted)
 
   let source
@@ -134,7 +186,7 @@ export async function supervise(job: Assignment, runtime: Runtime, control: Cont
     const remaining = expiry - Date.now()
     requireValid(remaining > 0 && !stop.aborted)
     const timeout = AbortSignal.timeout(remaining)
-    const success = await launch(runtime,lease,grant.token,AbortSignal.any([timeout,stop]))
+    const success = await launch(isolated,lease,grant.token,AbortSignal.any([timeout,stop]))
     state = stop.aborted ? 'stopped' : timeout.aborted ? 'timeout' : success ? 'exited' : 'failed'
   } catch {
     // No runtime, CLI or bridge error text crosses the credential boundary.

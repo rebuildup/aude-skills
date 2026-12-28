@@ -3,22 +3,30 @@
 Use after the native route and session checks. GitHub and sync keep their existing
 delivery paths. This is a read-only planner. From the repo root feed a fresh JSON
 snapshot on stdin to `node skills/github-delivery/scripts/coordination.mts`.
-See [executable examples](https://github.com/rebuildup/aude-skills/blob/c81040da227e233cb2793da4adb27c9bb63cd50f/checks/structure/coordination.test.mts).
+See `checks/structure/coordination.test.mts` at the same revision for executable examples.
 A candidate result never grants merge permission. Missing evidence stops landing.
+Capture the release controller's nonnegative integer freeze counter as
+`generation` when gathering evidence and again as `observedGeneration`
+under the coordinator lock. Advance it on every freeze and thaw. Missing or
+different counters stop admission. The caller holds the lock through handoff.
 
 ## Stack and queue
 
 1. Derive one bottom-first chain from canonical ticket dependencies. Split forks
-   into separate chains and wait on extra dependencies. Bind each numeric ticket
-   branch to its own session before editing. Read `src pr stack view N` and
+   into separate chains and wait on extra dependencies. Bind each ticket
+   to its assignment before editing. Read `src pr stack view N` and
    `src pr view N --json headRefName,headRefOid,baseRefName,baseRefOid,mergeable`.
    Compare observed refs to the expected predecessor, or to the release trunk
    after predecessor landing. Never infer a new dependency from observed refs.
 2. Supply mode native, release, frozen, kind stack and lanes. Each lane carries
-   repo, branch, base, baseOid, head and the same five fields captured separately
-   as reviewed and tested. Map only MERGEABLE to true. Set required and upToDate
+   repo, branch, base, baseOid, head, issue and session. Capture the same seven
+   fields separately as reviewed and tested. Supply session null for a numeric
+   human ticket or the verified assignment receipt id for `agent/<id>/<issue>`.
+   Check worker actions with the session adapter before handoff. Never reuse a
+   grant for a second ticket. Map only MERGEABLE to true. Set required and upToDate
    from `src ci rule list`, and checks to success only on all current required
-   checks. On sync, invalidate affected (base, head) tuples and repeat CI and
+   checks. Set reviewFence true only for enforced review invalidation on head
+   changes. On sync, invalidate affected (base, head) tuples and repeat CI and
    review there. On conflict, wait for sync to stop, reclaim the upper session,
    fetch both tips, merge the predecessor locally, resolve and push normally.
    No rebase or force push. On collapse re-read retarget and both parents.
@@ -48,8 +56,12 @@ confirming both target integration branches. Record `src monorepo pr view N
 and exact ordered member refs tested. Re-read on any movement. Root SHA or
 mayMerge alone cannot identify a passing pair.
 
-For kind pair supply members in expected order, parts (ref, allowed, state,
-tip, and for merged parts mergeOid and ordered parents), tested refs and result.
+For kind pair supply root and testedRoot workflow SHAs, members in expected
+order, parts (seven-field ref, allowed, state, tip, readable, frozen and
+for merged parts mergeOid and ordered parents), tested refs and result.
+Read allowed from the member authorization decision and frozen from that
+member's controller. Bind each open part to its own mayMerge, mergeable
+and refusal from the same read-back. Require explicit approval to proceed.
 Only a person merges or runs `src monorepo pr retry N`. After a partial failure
 confirm immutable first-parent and second-parent evidence per landed member,
 repair the remaining cause and verify the combined contract again before retry.
@@ -98,6 +110,25 @@ disallowed. Q #3 and R #4 linked to issues 1 and 2.
   and secret isolation remain unverified. Both parts left open for a person.
   Partial merge and retry read-back are simulated in the test only.
   No comparative wall-clock speed claim or changes to real memberships.
+
+## Member isolation control, 2026-12-28 UTC
+
+On the same two open heads above, a temporary one-approval rule with stale
+dismissal on the disposable web release branch made `src ci checks 1`
+refuse web. The root still reported mayMerge true. API reported true,
+web false with a refusal requiring one more approval. Neither tip changed.
+Removing the test rule restored the initial empty rule list and both parts
+reported true again. This exercises one blocked member and recovery before
+landing. It does not exercise a partially committed merge.
+
+The trusted [member push](https://source.tanstack.com/@rebuildup/native-api-379/ci/cea42faf-de93-a78f-5fff-dbc48a6bf401)
+at 9a2178fcfe151ed0238569c55ab15b62fbd8cc3f passed self checkout with
+contract.txt present and no sibling web directory. The parallel foreign job
+requested private native-stack-379 at a282ecfbdb1b7ba51a41d0bfa55dbf51f2a03951.
+Source refused checkout before starting that job because the member lacked
+checkoutReaders access. The initiating owner could read both repos. No
+reader grant was added. This checks CI file access only. Restricted-person
+and secret visibility tests require separate authorization.
 
 [Stacks](https://source.tanstack.com/docs/pull-requests-stacks) ·
 [Queue](https://source.tanstack.com/docs/merge-queue) ·

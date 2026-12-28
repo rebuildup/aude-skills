@@ -23,5 +23,5 @@ test('observations expand review and never stand in for a deterministic reproduc
   const result = factory(policy,{...data,runs:[]})
   assert(result.lanes.includes('security') && result.lanes.includes('full'))
   assert.equal(result.verified,false)
-  assert.equal(factory(policy,{...data,headPassed:true,gate:'pass'}).verified,true)
+  assert.equal(factory(policy,{...data,headPassed:true,gate:'pass'}).verified,false)
 })

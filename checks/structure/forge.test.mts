@@ -126,3 +126,16 @@ test('session never falls back to numeric ticket',()=>{
   const branch = 'agent/s/18'
   assert.equal(route({...state,branch,pr:{...pr,headRefName:branch}},'pr-ready').cli,'src')
 })
+test('native predecessors bind the full branch and a different ticket and lease',()=>{
+  const branch='agent/new/18'
+  const state={...native,session:'new',issue:{state:'OPEN',number:18},branch}
+  const ready=(baseRefName:string,predecessor=baseRefName)=>route({...state,predecessor,
+    pr:{...pr,headRefName:branch,baseRefName}},'pr-ready')
+  assert.equal(ready('agent/old/17').cli,'src')
+  assert.equal(ready('17').cli,'src')
+  for(const invalid of ['agent/old/18','18','agent/new/17','agent/old/017','agent/old/17/extra'])
+    assert.throws(()=>ready(invalid))
+  assert.throws(()=>ready('agent/old/17','17'))
+  const predecessor='agent/old/16'
+  assert.throws(()=>route({...base,predecessor,pr:{...pr,baseRefName:predecessor}},'pr-ready'))
+})

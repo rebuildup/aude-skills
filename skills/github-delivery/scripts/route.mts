@@ -56,8 +56,9 @@ export function route(state:Snapshot & EvidenceTarget, action:string) {
     branch === 'agent/'+state.session+'/'+numberOf(state.issue?.number)
   assert(state.session === undefined ? /^[1-9]\d*$/.test(branch) : agent && state.issue?.state === 'OPEN','ticket only')
   assert(pr && pr.headRefName === branch && pr.headRefOid === sha && oid.test(pr.baseRefOid),'PR mismatch')
-  const stacked = /^\d+$/.test(pr.baseRefName) && pr.baseRefName !== branch &&
-    state.predecessor === pr.baseRefName
+  const prior = /^(?:agent\/([\w-]{1,128})\/)?([1-9]\d*)$/.exec(pr.baseRefName)
+  const stacked = prior && prior[2] !== branch.split('/').at(-1) &&
+    (!prior[1] || (native && prior[1] !== state.session)) && state.predecessor === pr.baseRefName
   assert(stacked || /^release-\d+-\d+-\d+$/.test(pr.baseRefName),'verify ticket PR')
   return {...result,base:pr.baseRefName,baseSha:pr.baseRefOid,
     claims:{predecessor:state.predecessor,frozen:state.frozen,session:state.session}}
@@ -194,4 +195,18 @@ export function observe(repo:string, release:string) {
     if(oid.test(sha) && (name==='main'||name===release)) refs[name]=sha
   }
   return {facts,refs}
+}
+
+export function readTrial(repo:string,kind:'pr'|'run'|'delta',key:string,end?:string) {
+  if(kind==='delta') {
+    assert(oid.test(key) && end && oid.test(end))
+    assert.equal(run('git','--no-replace-objects','rev-list','--parents','-n','1',end),end+' '+key)
+    return run('git','--no-replace-objects','diff','--no-ext-diff','--no-renames','--name-only',key,end,'--').split('\n')
+  }
+  assert(/^[\w-]+\/[\w-][\w.-]*$/.test(repo))
+  assert(kind==='pr' ? /^[1-9]\d*$/.test(key) : kind==='run' && /^[a-f0-9-]{36}$/.test(key))
+  const fields=kind==='pr' ?
+    'number,state,isCrossRepository,headRefName,baseRefName,headRefOid,baseRefOid,closingIssuesReferences,statusCheckRollup,mergeStateStatus' :
+    'databaseId,headSha,status,conclusion,workflowName,event,headBranch,jobs'
+  return JSON.parse(run('src',kind,'view',key,'-R',repo,'--json',fields))
 }
