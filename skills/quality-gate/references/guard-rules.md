@@ -71,12 +71,12 @@ Waivers are accepted **only** for rules marked Waiver-eligible below, and only w
 | `AG-SEC-001` | Tracked files & `.gitignore` | Committed plaintext secret files (`.env`, `.env.local`, `.env.*.local`, `*.pem`, `*.key`, `id_rsa`, `credentials.json`; excluding `.env.example` / `.env.schema`) or missing `.env` ignore rules in `.gitignore` | Not allowed | [secrets-management](https://github.com/rebuildup/aude-skills/blob/main/skills/secrets-management/SKILL.md) |
 | `AG-SEC-002` | Staged diff / tracked files | High-confidence hardcoded secret tokens, API keys, or private-key headers detected in staged changes | Not allowed | [secrets-management](https://github.com/rebuildup/aude-skills/blob/main/skills/secrets-management/SKILL.md) |
 
-### 5. Skill Lock & GitHub-only Source of Truth ([`skill-selection`](https://github.com/rebuildup/aude-skills/blob/main/skills/skill-selection/SKILL.md), [`github-delivery`](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md))
+### 5. Skill Lock & single-forge Source of Truth ([`skill-selection`](https://github.com/rebuildup/aude-skills/blob/main/skills/skill-selection/SKILL.md), [`github-delivery`](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md))
 
 | Rule ID | Target | Violation (Fail) condition | Waiver | Canonical ref |
 | --- | --- | --- | --- | --- |
 | `AG-SKILL-001` | `skills-lock.json`, `.agents/skills/`, `.gitignore` | Malformed `skills-lock.json`, unrecorded vendoring of external skill files/scripts outside declared lock/ignore boundaries, or missing `.gitignore` alignment for `--gitignore`-installed external skills | Allowed (issue + expiry) | [skill-selection](https://github.com/rebuildup/aude-skills/blob/main/skills/skill-selection/SKILL.md) |
-| `AG-SOT-001` | Repo files & Markdown | Reintroduction of deprecated non-GitHub tracker SoT configs (per [GitHub-only source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)) or broken local relative Markdown links | Allowed (issue + expiry for intentional fixture files) | [github-delivery](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md), ADR-0037 |
+| `AG-SOT-001` | Repo files & Markdown | Reintroduction of retired tracker SoT configs (per [single-forge source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)) or broken local relative Markdown links | Allowed (issue + expiry for intentional fixture files) | [github-delivery](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md), ADR-0037 |
 
 ### 6. Worktree & Build-Cache Hygiene ([`worktree-workflow`](https://github.com/rebuildup/aude-skills/blob/main/skills/worktree-workflow/SKILL.md), [`resource-efficiency`](https://github.com/rebuildup/aude-skills/blob/main/skills/resource-efficiency/SKILL.md))
 

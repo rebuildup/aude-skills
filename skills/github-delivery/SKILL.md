@@ -1,6 +1,6 @@
 ---
 name: github-delivery
-description: current release-driven Operating ModelをGitHub Issues / Pull Requestsへmaterializeし、release sprint / dependency / review / durable delivery stateを扱う時に使用する。
+description: current release-driven Operating ModelをGitHub または TanStack Source の Issues / Pull Requestsへmaterializeし、release sprint / dependency / review / durable delivery stateを扱う時に使用する。
 keywords:
   - pull request
   - merge
@@ -11,9 +11,13 @@ keywords:
 
 Layer: **Operating Model + Practice**
 
-このSkillはcurrent release-driven profileのGitHub materializationを定義する。Issue / PR / branch / PR state lifecycleそのものはConstitutionではない。
+このSkillはcurrent release-driven profileの単一forgeへの適用を定義する。Issue / PR / branch / PR state lifecycleそのものはConstitutionではない。
 
 重要なのは、durable implementation identity、reviewable evidence、canonical consistency、authority boundary、organizational continuityを維持すること。将来別platform/topologyがこれらを同等以上に満たす場合は置換できる。
+
+## Forge selection
+
+最初に [forge binding](references/forge.md) を読み、同梱の scripts/route.mts で正本と現在の ref を確認する。以降の GitHub 固有手順は既定の実装例。native は同じ保証を満たす検証済み対応操作だけを使う。未確認なら停止する。
 
 ## Source of Truth
 
@@ -141,9 +145,9 @@ Issueのtitle/bodyは日本語を標準とする。
 
 Issue dependency graphはcanonical dependency SoTであり、Git branch topologyだけでdependencyを表現しない。
 
-## GitHub-only planning
+## single-forge planning
 
-release planning / health / portfolioもGitHubを唯一の正本とする。GitHub Milestonesにscopeとtarget date、release-tracking Issueまたはcommitted release recordにgoal・health・blocker・decisionを記録し、PRとimmutable evidenceへlinkする。外部control planeやmirrorを要求しない。詳細は[GitHub-only source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)に従う。
+release planning / health / portfolioも選択したforgeを唯一の正本とする。GitHub Milestonesにscopeとtarget date、release-tracking Issueまたはcommitted release recordにgoal・health・blocker・decisionを記録し、PRとimmutable evidenceへlinkする。外部control planeやmirrorを要求しない。詳細は[single-forge source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)に従う。
 
 ## Sprint / release cycle
 
