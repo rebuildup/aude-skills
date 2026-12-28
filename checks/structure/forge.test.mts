@@ -84,10 +84,19 @@ test('CLI boundary separates canonical operations from projection health and unp
       const value = args[0] === 'repo' ? {nameWithOwner:repo,viewerPermission:'WRITE',objectFormat:'sha1',viewerCanAdminister:true} :
         args[0] === 'github-sync' ? {...native.sync,githubRepo:imported?repo:null} :
         args[0] === 'issue' ? {number:17,state:'OPEN'} : {...pr,number:21,state:'OPEN',['isCrossRepository']:false}
-      // Run the fixture out of process with the exact argument vector.
+      const target = mode==='native' ? repo : 'github.com/'+repo
+      const expected:Record<string,string[]> = {
+        repo:['repo','view',target,'--json',mode==='native' ?
+          'nameWithOwner,objectFormat,viewerCanAdminister':'nameWithOwner,viewerPermission'],
+        issue:['issue','view','17','-R',target,'--json','number,state'],
+        pr:['pr','view','21','-R',target,'--json','number,state,headRefName,headRefOid,baseRefName,baseRefOid,isCrossRepository'],
+      }
+      if (mode==='native') expected['github-sync']=['github-sync','status','-R',repo,
+        '--json','enabled,githubRepo,ready,paused,warnings']
+      assert(Object.hasOwn(expected,args[0]))
       return execFileSync(process.execPath,['-e',
         'const [expected,reply,...actual]=process.argv.slice(1);require("node:assert/strict").deepEqual(actual,JSON.parse(expected));process.stdout.write(reply)',
-        JSON.stringify(args),JSON.stringify(value),...args],{encoding:'utf8'})
+        JSON.stringify(expected[args[0]]),JSON.stringify(value),...args],{encoding:'utf8'})
     }
     const inspectWith = (action:string,data={})=>inspect(action,data,cli,()=>binding)
     for (published of ['',pr.baseRefOid]) {
