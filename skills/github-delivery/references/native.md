@@ -52,7 +52,11 @@ untrusted tests with owner credentials. Use a separate isolated test runtime.
    A main lane without its own plan remains blocked. Check active freeze and generation
    before every write and drain the queue. Keep a single writer until collection.
 3. For broker projects use `worker` with the exact broker Policy under broker in that
-   file. Set writer to the assigned worker ID and issue to its approved number. Use `recover` for an uncertain session, including during freeze. Otherwise
+   file. Set writer to the assigned worker ID and issue to its approved number. After a crash freeze writes, stop the previous supervisor and its entire runtime tree.
+   Confirm both externally, then set supervisorStopped, descendantsStopped and frozen
+   true, writer none on the protected recovery copy. Run `recover` on that file
+   from the trusted service. It can only revoke and audit. Serialize recovery,
+   retain any abandoned integration.lock and reconcile before reopening writes. Otherwise
    follow the numbered ticket procedure in [forge](forge.md). Open a Draft with fixes.
 4. When verify/ticket fails, use [the repair procedure](factory.md). Reconcile on
    resume. Never approve or merge from that worker. Collect fresh independent review,

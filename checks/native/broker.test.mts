@@ -1,5 +1,7 @@
 import {test, type TestContext} from 'node:test'
 import assert from 'node:assert/strict'
+import {recoverStopped} from '../../skills/github-delivery/scripts/profile.mts'
+import {mkdirSync,existsSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import {mkdtempSync,writeFileSync,readFileSync,readdirSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -64,7 +66,14 @@ test('policy-bound process handoff verifies read, revocation and audit without s
   await assert.rejects(dispatch({...p,assignment:extra},extra,signal))
   assert.equal(records(p),'')
   assert.deepEqual(await dispatch(p,p.assignment,signal),{id:'trial',state:'exited'})
-  assert.equal((await recover(p)).state,'revoked')
+  const lock=join(p.ledger,'integration.lock'),file=join(p.ledger,'recovery')
+  mkdirSync(lock)
+  const rescue={broker:p,repo:p.assignment.repo,issue:p.assignment.issue,writer:'none',frozen:true}
+  writeFileSync(file,JSON.stringify(rescue))
+  await assert.rejects(recoverStopped(file))
+  writeFileSync(file,JSON.stringify({...rescue,supervisorStopped:true,descendantsStopped:true}))
+  assert.equal((await recoverStopped(file)).state,'revoked')
+  assert(existsSync(lock))
   assert.equal((await recover(p)).state,'revoked')
   assert.match(records(p),/HTTP 401/)
   assert.doesNotMatch(records(p),/sensitive-value|untrusted memory/)

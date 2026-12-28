@@ -59,7 +59,23 @@ export async function fenced<T>(file:string,raw:string,work:()=>Promise<T>) {
   } finally {rmdirSync(lock)}
 }
 
+// Revocation only. The trusted service confirms process-tree termination and
+// serializes recovery. Never release an abandoned integration fence here.
+export async function recoverStopped(path:string) {
+  const control=JSON.parse(readFileSync(path,'utf8'))
+  assert(control.supervisorStopped===true && control.descendantsStopped===true &&
+    control.writer==='none' && control.frozen===true &&
+    control.broker.assignment.repo===control.repo && control.broker.assignment.issue===control.issue)
+  return recover(control.broker)
+}
 async function operate() {
+  if(process.argv[2]==='recover') {
+    const file=process.argv[3]
+    assert(isAbsolute(file))
+    const path=realpathSync(file), rel=relative(realpathSync('.'),path)
+    assert(isAbsolute(rel)||rel.startsWith('..'+sep))
+    return recoverStopped(path)
+  }
   const route=inspect()
   if(route.cli==='gh') return route
   const policy=JSON.parse(readFileSync('.config/forge.json','utf8'))
@@ -74,10 +90,7 @@ async function operate() {
   assert(isAbsolute(file) && (isAbsolute(rel)||rel.startsWith('..'+sep)))
   const raw=readFileSync(path,'utf8'), control=JSON.parse(raw)
   assert(control.repo===policy.repo && control.release===policy.release)
-  if(action==='recover') {
-    assert(control.broker.assignment.repo===policy.repo)
-    return fenced(path,raw,()=>recover(control.broker))
-  }
+  // Recovery is independent of checkout health, billing and the integration lock.
   const proof=control.proof
   assert(control.frozen===false && proof.release.sha===refs[policy.release])
   const expected=workflows({...policy,trust:'private-isolated'})
