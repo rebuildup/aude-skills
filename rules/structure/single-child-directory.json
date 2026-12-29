@@ -119,6 +119,11 @@
       "contract": "GitHub Actions repository layout"
     },
     {
+      "path": "patches/",
+      "reason": "A patches/ root groups per-upstream patch trees; a single patched upstream is a valid state and does not justify an extra grouping level.",
+      "contract": "upstream patch tree layout convention"
+    },
+    {
       "path": "constitution/",
       "reason": "The constitution directory holds the single mandated CONSTITUTION.md.",
       "contract": "organization constitution convention"
@@ -407,6 +412,21 @@
       "path": "**/__snapshots__/",
       "reason": "Test-runner snapshot directories (Vitest/Jest __snapshots__ adjacent to their test files) are tool-mandated locations; a suite with a single snapshot legitimately holds one entry.",
       "contract": "test tooling snapshot convention"
+    },
+    {
+      "path": "docs/results/**",
+      "reason": "Per-issue evidence trees group captures under single-child intermediate directories by generation contract.",
+      "contract": "evidence archive layout convention"
+    },
+    {
+      "path": "**/tests/",
+      "reason": "Test suite directories at any depth follow the language-idiomatic tests/ layout (e.g. adapter/tests/, crate tests/ targets); collapsing them would break the test-runner contract.",
+      "contract": "test suite layout convention"
+    },
+    {
+      "path": "**/tests/**",
+      "reason": "Test support subtrees (helpers, fixtures, common modules) follow the language-idiomatic tests/ layout and are owned by test tooling conventions.",
+      "contract": "test suite layout convention"
     }
   ],
   "examples": {

@@ -49,6 +49,11 @@
       "path": "plugins/*/mcp.json",
       "reason": "mcp.json is the agent-plugins.org MCP manifest name required by that specification; it intentionally coexists with the Claude .mcp.json.",
       "contract": "agent-plugins.org MCP manifest contract"
+    },
+    {
+      "path": "docs/results/**",
+      "reason": "Evidence capture series keep enumerated sibling names assigned by capture tooling (e.g., frames2/frames3 temporal variants referenced by reports).",
+      "contract": "evidence capture series contract"
     }
   ],
   "examples": {
