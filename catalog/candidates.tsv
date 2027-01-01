@@ -6,6 +6,7 @@ quality-gate	rebuildup/aude-skills	skills/quality-gate/SKILL.md	quality-gate	def
 design-refinement	rebuildup/aude-skills	skills/design-refinement/SKILL.md	design-before-build	default	auto	MIT	read	self	2026-10-17	aude-skillsの正本
 engineering-decisions	rebuildup/aude-skills	skills/engineering-decisions/SKILL.md	engineering-decisions	default	auto	MIT	read	self	2026-10-17	aude-skillsの正本
 correctness-assurance	rebuildup/aude-skills	skills/correctness-assurance/SKILL.md	correctness	default	auto	MIT	read	self	2026-10-17	aude-skillsの正本
+tla	aidenybai/tla-ts	skills/tla/SKILL.md	correctness	reference	auto	MIT	read	02de31be63b3f929ce98f95209c09ae1ec0b2e49	2026-12-20	モデル検査の具体的な利用経路のみ参照。correctness-assuranceと責務が重なるためSkillは導入しない。TLA-ts CLIは有限状態・時間的性質の保証が必要なprojectで条件付き選択。実行比較・既定化は未評価。
 lean-proof	leanprover/skills	skills/lean-proof/SKILL.md	lean4-proof	default	auto	Apache-2.0	read	7d3da028	2026-11-22	Lean 4公式。定理の作成・修正に限定。tactic逐次診断とproof cleanup、最終sorry無しを明記。correctness-assuranceの保証設計を置換しない
 mathlib-build	leanprover/skills	skills/mathlib-build/SKILL.md	mathlib-build	default	auto	Apache-2.0	read	7d3da028	2026-11-22	Lean 4公式。Mathlib本体のcache/targeted build用。Mathlibを依存として使う一般のLean projectへ一律導入しない
 code-naming	rebuildup/aude-skills	skills/code-naming/SKILL.md	code-naming	default	auto	MIT	read	self	2026-10-23	新規実装とリネームで参照箇所の明確さ・意味の区別・互換性を判断する正本
